@@ -1,11 +1,19 @@
 # GRC legal metamodel
 
-Local web explorer for `data/FADP_units_v15.yaml` (DSG / FADP and OPDo).
-The original YAML is left unchanged and read with `yaml.safe_load`.
+Local web explorer for two laws:
+
+| Law | Units | Labels |
+| --- | --- | --- |
+| FADP / DSG and OPDo | `data/FADP_units_v26.yaml` | `data/FADP_labels_v3.yaml` |
+| GDPR | `data/GDPR_units_v6.yaml` | `data/GDPR_labels_v3.yaml` |
+
+The YAML files are left unchanged and read with `yaml.safe_load`. Each law has
+two files: its units, and a labels file that explains the codes they use.
 
 ## Run the web app
 
-The app reads `data/FADP_units_v15.yaml` when `/api/model` is requested. To run
+The app reads the selected law's units and labels files when
+`/api/model?law=FADP` or `/api/model?law=GDPR` is requested. To run
 it in an environment with the project dependencies installed:
 
 ```sh
@@ -20,20 +28,29 @@ from `pyproject.toml`.
 
 ## Explore the model
 
-- **Level hierarchy** displays the YAML's 29-level chapter hierarchy as a
+- **Law** is the first control. Choose **FADP / DSG** or **GDPR**; the diagram,
+  table and every filter switch to that law's files. The choice is kept in the
+  URL (`?law=GDPR`), so a refresh or a shared link opens the same law.
+- The **Level**, **Layer**, **Concept** and **Test** filters list the codes from
+  the law's labels file, in that file's order, with the number of units for each.
+  Selecting a code shows its meaning from the labels file below the controls.
+- **Level hierarchy** displays the law's chapter hierarchy (29 levels for FADP,
+  26 for GDPR) as a
   Mermaid diagram. It is shown at 50% width to fit more of the hierarchy in
   view; scroll the diagram area to move through it. Hover over or keyboard-focus
-  a level to see its number, parent, matching-unit count, and up to eight
+  a level to see its number, parent, meaning, matching-unit count, and up to eight
   matching units. Levels with no directly assigned units are identified.
 - **Units and relations** groups matching units by `layer`. Choose 12, 24, or
   36 units per page and use **Previous/Next** to browse; edges are drawn only
   when both endpoints are on the current page. Box colors correspond to the
   layer legend, which updates with the page.
-- Filter by level or layer, or search unit ID, provision, or summary. Hover
-  over or keyboard-focus a diagram unit to preview its attributes. Expand the
+- Combine the filters, or search unit ID, provision, or summary. Hover over or
+  keyboard-focus a diagram unit to preview its attributes and the label meaning
+  of its level, layer, concept and test. Expand the
   unit's table row to inspect the full record.
 - **Download Mermaid** saves the source for the currently selected diagram.
-  Refresh the browser after editing the YAML to load the updated data.
+  **Download PNG** saves the currently displayed diagram as a 2× resolution
+  image. Refresh the browser after editing the YAML to load the updated data.
 
 Mermaid is loaded from jsDelivr, so browser internet access is required for
 diagrams. The API and table are served locally; if Mermaid cannot load, the
@@ -68,7 +85,8 @@ This is an explorer of the supplied model, not a legal reasoning engine. Edges
 show explicit reference fields, including `applies_if_all`, `applies_if_any`,
 `exception_to`, and `implements`. Relation types remain distinct; the UI does
 not evaluate their legal logic. The global applicability gate mentioned in the
-YAML comment is not expanded into synthetic edges. The table contains all
+YAML comment (and the labels' `Gate` relation) is not expanded into synthetic
+edges. The table contains all
 matching units, including those outside the current diagram page. Unresolved
 reference IDs, if present, remain in the API data.
 

@@ -32,6 +32,14 @@
     select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #72c8c0;outline-offset:2px}
     button {border-color:var(--teal);background:var(--teal);color:white;font-weight:700;cursor:pointer}
     button:hover {background:#066a65}
+    .download-button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .8rem;border:1px solid var(--teal);border-radius:8px;background:var(--teal);color:white;font-weight:700;text-decoration:none}
+    .download-button:hover {background:#066a65}
+    .download-button[aria-disabled=true] {opacity:.55;pointer-events:none}
+    .law-choice select {min-width:140px;border-color:var(--teal);font-weight:700}
+    .filter-help {display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:-.6rem 0 1.5rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:#fbfdfd;font-size:.86rem}
+    .filter-help[hidden] {display:none}
+    .filter-help dt {color:var(--teal);font-weight:700}
+    .filter-help dd {margin:0;color:#41596b}
     .section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:2rem 0 .8rem}
     #status {margin:.6rem 0;color:var(--muted);font-size:.88rem}
     .panel {position:relative;padding:.75rem;overflow:hidden}
@@ -65,26 +73,31 @@
     @media(max-width:700px) {
       body {padding:1.5rem 1rem 3rem}
       .controls {align-items:stretch}
-      .controls label,.controls select,.controls input,.controls button {width:100%}
+      .controls label,.controls select,.controls input,.controls button,.controls .download-button {width:100%}
       .section-heading {align-items:flex-start;flex-direction:column;gap:.2rem}
       #diagram {min-height:280px}
     }
   </style>
 </head>
 <body>
-  <p class="eyebrow">DSG / FADP · Structured legal knowledge</p>
+  <p class="eyebrow" id="eyebrow">Structured legal knowledge</p>
   <h1>Legal metamodel explorer</h1>
-  <p class="intro">Navigate the law by chapter, inspect implementation layers, and follow explicit relationships between FADP and OPDo provisions.</p>
+  <p class="intro">Choose a law, then navigate it by chapter, inspect implementation layers, and follow explicit relationships between its provisions. Filters and their explanations come from the law's labels file.</p>
   <div class="controls">
+    <label class="law-choice">Law<select id="law"><option value="FADP">FADP / DSG</option><option value="GDPR">GDPR</option></select></label>
     <label>View<select id="view"><option value="units">Units and relations</option><option value="levels">Level hierarchy</option></select></label>
     <label>Units per page<select id="page-size"><option value="12">12 · clearer</option><option value="24" selected>24 · balanced</option><option value="36">36 · denser</option></select></label>
     <label>Level<select id="level"><option value="">All levels</option></select></label>
     <label>Layer<select id="layer"><option value="">All layers</option></select></label>
+    <label>Concept<select id="concept"><option value="">All concepts</option></select></label>
+    <label>Test<select id="test"><option value="">All tests</option></select></label>
     <label>Search units<input id="search" type="search" placeholder="ID, provision or summary"></label>
     <button id="previous" type="button" aria-label="Previous diagram units">Previous</button>
     <button id="next" type="button" aria-label="Next diagram units">Next</button>
     <button id="download" type="button">Download Mermaid</button>
+    <a id="download-png" class="download-button" download="legal-metamodel.png" aria-disabled="true" tabindex="-1">Download PNG</a>
   </div>
+  <dl id="filter-help" class="filter-help" hidden></dl>
   <div class="section-heading">
     <h2>Explore the model</h2>
     <p id="status" role="status">Loading model…</p>

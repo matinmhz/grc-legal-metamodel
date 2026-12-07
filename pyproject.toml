@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "grc-legal-metamodel"
 version = "0.1.0"
-description = "Local web viewer for the layered FADP legal metamodel"
+description = "Local web viewer for the layered FADP and GDPR legal metamodels"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1",
