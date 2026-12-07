@@ -11,14 +11,14 @@ let loadToken = 0;
 const openGroups = new Set(['layers']);
 const layerColors = {
   ASSESSMENT: {fill:'#eeeaff',stroke:'#7662c4',text:'#30275d'},
-  CONDITION: {fill:'#e8f3ff',stroke:'#5387bd',text:'#203c5a'},
+  CONDITION: {fill:'#e4f3f3',stroke:'#3d8a8a',text:'#1d4545'},
   CONSEQUENCE: {fill:'#fff0df',stroke:'#c77b36',text:'#593512'},
   CONTROL: {fill:'#e5f5ec',stroke:'#4b9870',text:'#204532'},
-  CORE: {fill:'#dff3f1',stroke:'#278b83',text:'#174a46'},
+  CORE: {fill:'#e3ebf5',stroke:'#1e3a5f',text:'#13263f'},
   EVIDENCE: {fill:'#fff6d8',stroke:'#b28c25',text:'#51400d'},
   EXCEPTION: {fill:'#ffeaeb',stroke:'#c46670',text:'#5c2930'},
   IMPLEMENTATION: {fill:'#f1eafd',stroke:'#8a66b5',text:'#3d2c54'},
-  PROPERTY: {fill:'#edf1f3',stroke:'#74838d',text:'#34434c'},
+  PROPERTY: {fill:'#eef0f3',stroke:'#7b8592',text:'#343b45'},
 };
 // Labels go inside Mermaid quotes, where most characters show as typed. Swap only the
 // few that would end the quote, be read as an entity/markdown, or be shown escaped.
@@ -595,7 +595,9 @@ async function loadLaw(law) {
 try {
   try {
     ({default: mermaid} = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs'));
-    mermaid.initialize({startOnLoad:false, securityLevel:'strict', theme:'neutral', htmlLabels:false, flowchart:{htmlLabels:false}, maxEdges:2000});
+    mermaid.initialize({startOnLoad:false, securityLevel:'strict', theme:'base',
+      themeVariables:{primaryColor:'#f1f4f8', primaryBorderColor:'#9aabc2', primaryTextColor:'#1c2430', lineColor:'#7d8897',
+        clusterBkg:'#fafbfc', clusterBorder:'#d5dbe3', edgeLabelBackground:'#fafbfc', titleColor:'#46505e'}, htmlLabels:false, flowchart:{htmlLabels:false}, maxEdges:2000});
   } catch (error) { console.error(error); }
   for (const id of ['view', 'level', 'layer', 'concept', 'test', 'page-size']) $(id).addEventListener('change', () => {
     pageOffset = 0;
