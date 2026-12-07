@@ -6,6 +6,8 @@ let pngUrl;
 let pageSize = Number($('page-size').value);
 let pageOffset = 0;
 let selectedUnitId;
+let zoom = 0;
+let loadToken = 0;
 const openGroups = new Set(['layers']);
 const layerColors = {
   ASSESSMENT: {fill:'#eeeaff',stroke:'#7662c4',text:'#30275d'},
@@ -18,11 +20,28 @@ const layerColors = {
   IMPLEMENTATION: {fill:'#f1eafd',stroke:'#8a66b5',text:'#3d2c54'},
   PROPERTY: {fill:'#edf1f3',stroke:'#74838d',text:'#34434c'},
 };
-// Encode labels instead of inserting YAML values as Mermaid syntax or HTML.
-const label = value => Array.from(String(value), c => /[a-zA-Z0-9 _.,:-]/.test(c) ? c : `#${c.codePointAt(0)};`).join('');
+// Labels go inside Mermaid quotes, where most characters show as typed. Swap only the
+// few that would end the quote, be read as an entity/markdown, or be shown escaped.
+const labelSwaps = {'"': "'", '`': "'", '&': '＆', '<': '‹', '>': '›', '#': '＃', '*': '∗'};
+const label = value => String(value).replace(/\s+/g, ' ').replace(/["`&<>#*]/g, c => labelSwaps[c]);
+// Cut long summaries at a word boundary and mark the cut.
+const shorten = (text, max = 90) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(' ') > max * 0.6 ? cut.lastIndexOf(' ') : max).replace(/[\s,;:.]+$/, '')}…`;
+};
 const node = (id, text) => `${id}["${label(text)}"]`;
 const layerClass = layer => `layer_${layer.toLowerCase()}`;
 const meaning = (group, code) => data?.labels?.[group]?.[code]?.meaning || '';
+// A level and all its sub-levels, so a chapter filter also shows its sections' units.
+function levelWithChildren(level) {
+  const found = new Set([level]);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const l of data.levels) if (found.has(l.parent) && !found.has(l.level)) { found.add(l.level); grew = true; }
+  }
+  return found;
+}
 const filters = [['level', 'levels'], ['layer', 'layers'], ['concept', 'concepts'], ['test', 'tests']];
 const colorForLayer = layer => layerColors[layer] || {fill:'#edf1f3',stroke:'#74838d',text:'#34434c'};
 
@@ -67,9 +86,10 @@ function showTooltip(unit, x, y) {
   explained.textContent = filters
     .map(([field, group]) => meaning(group, unit[field]) && `${field} ${unit[field]}: ${meaning(group, unit[field])}`)
     .filter(Boolean).join('\n');
-  const attributes = document.createElement('pre');
-  attributes.textContent = JSON.stringify(unit, null, 2);
-  tooltip.append(title, provision, summary, explained, attributes);
+  const more = document.createElement('p');
+  more.className = 'tooltip-more';
+  more.textContent = 'Click for all labels and attributes.';
+  tooltip.append(title, provision, summary, explained, more);
   tooltip.hidden = false;
   positionTooltip(x, y);
 }
@@ -110,11 +130,24 @@ function connectLevelTooltips(svg, matches) {
     const level = levelsByToken.get(token);
     if (!level) continue;
 
-    const units = matches.filter(unit => unit.level === level.level);
+    const within = levelWithChildren(level.level);
+    const units = matches.filter(unit => within.has(unit.level));
+    const direct = units.filter(unit => unit.level === level.level).length;
     const tooltip = $('tooltip');
     const description = `${level.number} ${level.level}; ${units.length} matching units`;
     element.setAttribute('tabindex', '0');
-    element.setAttribute('aria-label', `${description}, focus or hover to inspect level details`);
+    element.setAttribute('aria-label', `${description}, press Enter to show its units`);
+    element.style.cursor = 'pointer';
+    const open = () => {
+      $('level').value = level.level;
+      $('view').value = 'units';
+      pageOffset = 0;
+      render();
+    };
+    element.addEventListener('click', open);
+    element.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+    });
     const nativeTitle = document.createElementNS('http://www.w3.org/2000/svg', 'title');
     nativeTitle.textContent = description;
     element.prepend(nativeTitle);
@@ -128,12 +161,14 @@ function connectLevelTooltips(svg, matches) {
       const explanation = document.createElement('p');
       explanation.textContent = meaning('levels', level.level);
       const count = document.createElement('p');
-      count.textContent = `${units.length} matching ${units.length === 1 ? 'unit' : 'units'}`;
+      count.textContent = `${units.length} matching ${units.length === 1 ? 'unit' : 'units'}` +
+        (within.size > 1 ? ` (${direct} in this level, ${units.length - direct} in its sub-levels)` : '') +
+        '. Click to show them as units.';
       const list = document.createElement('pre');
       list.textContent = units.length
         ? units.slice(0, 8).map(unit => `${unit.id} · ${unit.provision}`).join('\n') +
           (units.length > 8 ? `\n… and ${units.length - 8} more` : '')
-        : 'No units assigned directly to this level.';
+        : 'No matching units in this level.';
       tooltip.append(title, parent, explanation, count, list);
       tooltip.hidden = false;
       positionTooltip(x, y);
@@ -197,13 +232,18 @@ function render() {
     pngUrl = undefined;
   }
   $('diagram').classList.toggle('hierarchy-view', $('view').value === 'levels');
-  const term = $('search').value.toLowerCase();
+  const levelView = $('view').value === 'levels';
+  const term = $('search').value.trim().toLowerCase();
   renderFilterHelp();
+  const levels = $('level').value ? levelWithChildren($('level').value) : null;
   const matches = data.units.filter(u =>
-    filters.every(([field]) => !$(field).value || u[field] === $(field).value) &&
+    (!levels || levels.has(u.level)) &&
+    filters.every(([field]) => field === 'level' || !$(field).value || u[field] === $(field).value) &&
     `${u.id} ${u.provision || ''} ${u.summary}`.toLowerCase().includes(term));
   const visibleUnits = matches.slice(pageOffset, pageOffset + pageSize);
   renderLegend(visibleUnits);
+  $('page-size').closest('label').hidden = levelView;
+  $('diagram-action').textContent = levelView ? 'Click a level to show its units.' : 'Click a unit to see its labels.';
   $('previous').hidden = $('view').value !== 'units' || pageOffset === 0;
   $('next').hidden = $('view').value !== 'units' || pageOffset + pageSize >= matches.length;
   $('previous').disabled = pageOffset === 0;
@@ -226,8 +266,9 @@ function render() {
   if ($('view').value === 'levels') {
     const ids = new Map(data.levels.map((l,i) => [l.level, `L${i}`]));
     for (const l of data.levels) {
-      const count = matches.filter(u => u.level === l.level).length;
-      lines.push(node(ids.get(l.level), `${l.number} ${l.level} (${count} matching units)`));
+      const within = levelWithChildren(l.level);
+      const count = matches.filter(u => within.has(u.level)).length;
+      lines.push(node(ids.get(l.level), `${l.number} ${l.level} (${count} ${count === 1 ? 'unit' : 'units'})`));
       if (l.parent && ids.has(l.parent)) lines.push(`${ids.get(l.parent)} --> ${ids.get(l.level)}`);
     }
   } else {
@@ -235,7 +276,7 @@ function render() {
     const layers = [...new Set(visibleUnits.map(u => u.layer))];
     for (const [i, layer] of layers.entries()) {
       lines.push(`subgraph G${i}["${label(layer)}"]`);
-      for (const u of visibleUnits.filter(u => u.layer === layer)) lines.push(node(ids.get(u.id), `${u.id}: ${u.summary.slice(0, 70)}`));
+      for (const u of visibleUnits.filter(u => u.layer === layer)) lines.push(node(ids.get(u.id), `${u.id}: ${shorten(u.summary)}`));
       lines.push('end');
     }
     for (const e of data.edges) if (ids.has(e.source) && ids.has(e.target)) {
@@ -251,11 +292,16 @@ function render() {
   const start = matches.length ? pageOffset + 1 : 0;
   const end = Math.min(pageOffset + pageSize, matches.length);
   $('status').textContent = `${data.law} · ${data.units.length} units · ${data.levels.length} levels · ${data.edges.length} explicit relations · ${matches.length} matching units${$('view').value === 'units' ? ` · showing ${start}–${end}` : ''}`;
-  if (lines.length === 1) { $('diagram').textContent = 'No matching units.'; return; }
+  $('clear-filters').hidden = !activeFilters().length;
+  if (lines.length === 1) {
+    $('diagram').textContent = `No units match ${activeFilters().join(' + ') || 'the filters'}. Use Clear filters to start again.`;
+    return;
+  }
   if (!mermaid) { $('diagram').textContent = 'Mermaid could not load. Check internet access to cdn.jsdelivr.net, then refresh. The unit table and source remain available.'; return; }
   mermaid.render(`graph${current}`, source).then(({svg}) => {
     if (current === revision) {
       $('diagram').innerHTML = svg;
+      applyZoom();
       if ($('view').value === 'units') connectUnitTooltips($('diagram'), visibleUnits);
       else connectLevelTooltips($('diagram'), matches);
       createPngUrl($('diagram').querySelector('svg')).then(url => {
@@ -350,6 +396,7 @@ function renderLabels() {
         button.type = 'button'; button.className = 'ghost small';
         button.textContent = 'Show these units';
         button.addEventListener('click', () => {
+          clearFilters();
           $(field).value = code;
           pageOffset = 0;
           render();
@@ -398,6 +445,7 @@ function renderSelectedUnit() {
 }
 
 function selectUnit(unit) {
+  $('tooltip').hidden = true;
   selectedUnitId = unit?.id;
   for (const row of $('rows').children) row.classList.toggle('selected', row.dataset.unit === selectedUnitId);
   if (unit) {
@@ -450,6 +498,40 @@ function setLabelsOpen(open) {
   localStorage.setItem('labels-open', String(open));
 }
 
+// Zoom: 0 fits the diagram to the box; otherwise a scale of its natural size.
+function applyZoom() {
+  const svg = $('diagram').querySelector('svg');
+  $('zoom-level').textContent = zoom ? `${Math.round(zoom * 100)}%` : 'Fit';
+  if (!svg) return;
+  if (!zoom) {
+    svg.style.removeProperty('width');
+    svg.style.removeProperty('max-width');
+    return;
+  }
+  svg.style.setProperty('width', `${svg.viewBox.baseVal.width * zoom}px`, 'important');
+  svg.style.setProperty('max-width', 'none', 'important');
+}
+
+function changeZoom(step) {
+  const svg = $('diagram').querySelector('svg');
+  // Start from the size the diagram is drawn at now, so the first step is smooth.
+  const current = zoom || (svg ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width : 1);
+  zoom = step ? Math.min(3, Math.max(0.25, Math.round((current + step) * 4) / 4)) : 0;
+  applyZoom();
+}
+
+function activeFilters() {
+  const active = filters.filter(([field]) => $(field).value).map(([field]) => `${field} ${$(field).value}`);
+  if ($('search').value.trim()) active.push(`search "${$('search').value.trim()}"`);
+  return active;
+}
+
+function clearFilters() {
+  for (const [field] of filters) $(field).value = '';
+  $('search').value = '';
+  pageOffset = 0;
+}
+
 function renderFilterHelp() {
   const help = $('filter-help');
   help.replaceChildren();
@@ -477,7 +559,8 @@ function fillFilters() {
     for (const code of codes) {
       const option = document.createElement('option');
       option.value = code;
-      const count = data.units.filter(u => u[field] === code).length;
+      const within = field === 'level' ? levelWithChildren(code) : new Set([code]);
+      const count = data.units.filter(u => within.has(u[field])).length;
       option.textContent = `${field === 'level' && levelNumbers.has(code) ? `${levelNumbers.get(code)} ` : ''}${code} (${count})`;
       option.title = meaning(group, code);
       if (!used.has(code) && field !== 'level') option.disabled = true;
@@ -487,10 +570,14 @@ function fillFilters() {
 }
 
 async function loadLaw(law) {
+  const token = ++loadToken;
   $('status').textContent = `Loading ${law}…`;
   const response = await fetch(`/api/model?law=${encodeURIComponent(law)}`);
   if (!response.ok) throw new Error(`Model request failed (${response.status})`);
-  data = await response.json();
+  const loaded = await response.json();
+  // Ignore a slower answer for a law the user has already switched away from.
+  if (token !== loadToken) return;
+  data = loaded;
   $('eyebrow').textContent = `${data.name} · Structured legal knowledge`;
   $('search').value = '';
   pageOffset = 0;
@@ -513,6 +600,10 @@ try {
     pageSize = Number($('page-size').value);
     render();
   });
+  $('clear-filters').addEventListener('click', () => { clearFilters(); render(); });
+  $('zoom-in').addEventListener('click', () => changeZoom(0.25));
+  $('zoom-out').addEventListener('click', () => changeZoom(-0.25));
+  $('zoom-fit').addEventListener('click', () => changeZoom(0));
   $('labels-toggle').addEventListener('click', () => setLabelsOpen($('workspace').classList.contains('labels-closed')));
   $('labels-close').addEventListener('click', () => setLabelsOpen(false));
   $('labels-search').addEventListener('input', filterLabels);
@@ -536,7 +627,7 @@ try {
     const url = URL.createObjectURL(new Blob([$('source').textContent], {type:'text/plain'}));
     const a = document.createElement('a'); a.href = url; a.download = `${data.law}-metamodel.mmd`; a.click(); URL.revokeObjectURL(url);
   });
-  const requested = new URL(location.href).searchParams.get('law');
+  const requested = new URL(location.href).searchParams.get('law')?.toUpperCase();
   if ([...$('law').options].some(option => option.value === requested)) $('law').value = requested;
   await loadLaw($('law').value);
 } catch (error) { $('status').textContent = error.message; }

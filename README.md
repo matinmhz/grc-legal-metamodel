@@ -34,11 +34,18 @@ from `pyproject.toml`.
 - The **Level**, **Layer**, **Concept** and **Test** filters list the codes from
   the law's labels file, in that file's order, with the number of units for each.
   Selecting a code shows its meaning from the labels file below the controls.
+  A level includes its sub-levels, so choosing a chapter such as
+  `SCOPE_OF_APPLICATION` shows the units of all its sections; the count next to
+  each level includes them too. **Clear filters** resets every filter and the
+  search. Searches ignore leading and trailing spaces.
+- Use **−**, **+** and **Fit** above the diagram to zoom between 25% and 300%;
+  at a zoom above the box size, scroll the diagram area. The zoom is kept while
+  you page through units.
 - The **Labels** panel to the right of the diagram lists every category of
   the law's labels file (concepts, tests, relations, attributes, levels, layers,
   scope, overlap codes and more). Click a category to open or close it, search
   labels, or use **Open all/Close all**. **Show these units** on a level, layer,
-  concept or test applies it as a filter.
+  concept or test shows only those units (other filters are cleared first).
 - Click a diagram unit or a table row to show that unit's labels at the top of
   the panel, each with its meaning. Its categories open and its entries are
   highlighted, and clicking a label jumps to it in the list. **Hide labels** (or
@@ -50,7 +57,8 @@ from `pyproject.toml`.
   Mermaid diagram. It is shown at 50% width to fit more of the hierarchy in
   view; scroll the diagram area to move through it. Hover over or keyboard-focus
   a level to see its number, parent, meaning, matching-unit count, and up to eight
-  matching units. Levels with no directly assigned units are identified.
+  matching units. Counts include sub-levels. Click a level to show its units in
+  the **Units and relations** view.
 - **Units and relations** groups matching units by `layer`. Choose 12, 24, or
   36 units per page and use **Previous/Next** to browse; edges are drawn only
   when both endpoints are on the current page. Box colors correspond to the

@@ -45,6 +45,7 @@ def laws():
 
 @app.get("/api/model")
 def model(law: str = "FADP"):
+    law = law.upper()
     if law not in LAWS:
         raise HTTPException(status_code=404, detail=f"Unknown law: {law}")
     # Read on request so edits to the YAML are visible on browser refresh.

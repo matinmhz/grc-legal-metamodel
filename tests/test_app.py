@@ -38,3 +38,8 @@ def test_gdpr_model_uses_gdpr_files():
 
 def test_unknown_law_rejected():
     assert client.get("/api/model", params={"law": "XYZ"}).status_code == 404
+
+
+def test_law_name_is_case_insensitive():
+    model = client.get("/api/model", params={"law": "gdpr"}).json()
+    assert model["law"] == "GDPR"
