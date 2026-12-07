@@ -34,6 +34,17 @@ from `pyproject.toml`.
 - The **Level**, **Layer**, **Concept** and **Test** filters list the codes from
   the law's labels file, in that file's order, with the number of units for each.
   Selecting a code shows its meaning from the labels file below the controls.
+- The **Labels** panel to the right of the diagram lists every category of
+  the law's labels file (concepts, tests, relations, attributes, levels, layers,
+  scope, overlap codes and more). Click a category to open or close it, search
+  labels, or use **Open all/Close all**. **Show these units** on a level, layer,
+  concept or test applies it as a filter.
+- Click a diagram unit or a table row to show that unit's labels at the top of
+  the panel, each with its meaning. Its categories open and its entries are
+  highlighted, and clicking a label jumps to it in the list. **Hide labels** (or
+  ×) closes the panel so the diagram can use the full width; **Show labels**
+  opens it again. The browser remembers your choice. On narrow screens the panel
+  moves below the diagram.
 - **Level hierarchy** displays the law's chapter hierarchy (29 levels for FADP,
   26 for GDPR) as a
   Mermaid diagram. It is shown at 50% width to fit more of the hierarchy in

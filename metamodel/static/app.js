@@ -5,6 +5,8 @@ let revision = 0;
 let pngUrl;
 let pageSize = Number($('page-size').value);
 let pageOffset = 0;
+let selectedUnitId;
+const openGroups = new Set(['layers']);
 const layerColors = {
   ASSESSMENT: {fill:'#eeeaff',stroke:'#7662c4',text:'#30275d'},
   CONDITION: {fill:'#e8f3ff',stroke:'#5387bd',text:'#203c5a'},
@@ -81,7 +83,8 @@ function connectUnitTooltips(svg, visible) {
 
     const description = `${unit.id} · ${unit.provision || ''} · ${unit.summary}`;
     element.setAttribute('tabindex', '0');
-    element.setAttribute('aria-label', `${unit.id}, focus or hover to inspect attributes`);
+    element.setAttribute('aria-label', `${unit.id}, focus or hover to inspect attributes, press Enter to show its labels`);
+    element.style.cursor = 'pointer';
     const nativeTitle = document.createElementNS('http://www.w3.org/2000/svg', 'title');
     nativeTitle.textContent = description;
     element.prepend(nativeTitle);
@@ -93,6 +96,10 @@ function connectUnitTooltips(svg, visible) {
       showTooltip(unit, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
     });
     element.addEventListener('blur', () => { $('tooltip').hidden = true; });
+    element.addEventListener('click', () => selectUnit(unit));
+    element.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectUnit(unit); }
+    });
   }
 }
 
@@ -211,6 +218,9 @@ function render() {
     const summary = document.createElement('summary'); summary.textContent = 'Attributes';
     const pre = document.createElement('pre'); pre.textContent = JSON.stringify(u, null, 2);
     details.append(summary, pre); tr.children[1].append(details); $('rows').append(tr);
+    tr.dataset.unit = u.id;
+    tr.classList.toggle('selected', u.id === selectedUnitId);
+    tr.addEventListener('click', event => { if (!event.target.closest('details')) selectUnit(u); });
   }
   const lines = ['flowchart LR'];
   if ($('view').value === 'levels') {
@@ -265,6 +275,181 @@ function render() {
   }).catch(error => { if (current === revision) $('diagram').textContent = `Diagram error: ${error.message}`; });
 }
 
+// ---- Labels panel -------------------------------------------------------
+const groupTitle = key => key.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+const labelId = (group, code) => `label-${group}-${String(code).replace(/[^A-Za-z0-9_-]/g, '_')}`;
+const valueText = value => Array.isArray(value) ? value.join(', ')
+  : value && typeof value === 'object' ? JSON.stringify(value) : String(value);
+
+// Labels a unit uses: its codes, the relations it has, and the attributes it sets.
+function unitLabelRefs(unit) {
+  const refs = [];
+  for (const [field, group] of filters) {
+    if (unit[field] !== undefined) refs.push({group, code: unit[field], heading: groupTitle(field)});
+  }
+  for (const relation of data.relation_types) {
+    if (unit[relation]?.length) refs.push({group: 'relations', code: relation.toUpperCase(), heading: 'Relation', value: unit[relation]});
+  }
+  for (const code of Object.keys(data.labels?.attributes || {})) {
+    const field = code.toLowerCase();
+    if (unit[field] !== undefined) refs.push({group: 'attributes', code, heading: 'Attribute', value: unit[field]});
+  }
+  return refs;
+}
+
+function usageCount(group, code) {
+  const field = filters.find(([, g]) => g === group)?.[0];
+  if (field) return data.units.filter(u => u[field] === code).length;
+  if (group === 'relations') return data.edges.filter(e => e.relation === code.toLowerCase()).length;
+  if (group === 'attributes') return data.units.filter(u => u[code.toLowerCase()] !== undefined).length;
+  return undefined;
+}
+
+function renderLabels() {
+  $('labels-title').textContent = `Labels · ${data.law}`;
+  const container = $('label-groups');
+  container.replaceChildren();
+  for (const [group, entries] of Object.entries(data.labels || {})) {
+    if (!entries || typeof entries !== 'object') continue;
+    const details = document.createElement('details');
+    details.className = 'label-group';
+    details.dataset.group = group;
+    details.open = openGroups.has(group);
+    details.addEventListener('toggle', () => {
+      if ($('labels-search').value.trim()) return;
+      details.open ? openGroups.add(group) : openGroups.delete(group); });
+    const summary = document.createElement('summary');
+    const name = document.createElement('span'); name.textContent = groupTitle(group);
+    const count = document.createElement('span'); count.className = 'count'; count.textContent = Object.keys(entries).length;
+    summary.append(name, count);
+    details.append(summary);
+    const field = filters.find(([, g]) => g === group)?.[0];
+    for (const [code, entry] of Object.entries(entries)) {
+      const item = document.createElement('div');
+      item.className = 'label-item';
+      item.id = labelId(group, code);
+      item.dataset.code = code;
+      const head = document.createElement('div'); head.className = 'label-code';
+      const codeText = document.createElement('span'); codeText.textContent = code;
+      head.append(codeText);
+      const used = usageCount(group, code);
+      if (used !== undefined) {
+        const small = document.createElement('small');
+        small.textContent = group === 'relations' ? `${used} links` : `${used} units`;
+        head.append(small);
+      }
+      item.append(head);
+      const text = document.createElement('p'); text.textContent = entry?.meaning ?? valueText(entry);
+      item.append(text);
+      if (entry?.source) {
+        const source = document.createElement('p'); source.className = 'source'; source.textContent = `Source: ${entry.source}`;
+        item.append(source);
+      }
+      if (field && used) {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'ghost small';
+        button.textContent = 'Show these units';
+        button.addEventListener('click', () => {
+          $(field).value = code;
+          pageOffset = 0;
+          render();
+        });
+        item.append(button);
+      }
+      details.append(item);
+    }
+    container.append(details);
+  }
+  renderSelectedUnit();
+  filterLabels();
+}
+
+function renderSelectedUnit() {
+  const box = $('selected-unit');
+  box.replaceChildren();
+  for (const item of document.querySelectorAll('.label-item.related')) item.classList.remove('related');
+  const unit = data.units.find(u => u.id === selectedUnitId);
+  box.hidden = !unit;
+  if (!unit) return;
+  const head = document.createElement('div'); head.className = 'labels-head';
+  const title = document.createElement('h3'); title.textContent = `${unit.id} · ${unit.provision || ''}`;
+  const clear = document.createElement('button');
+  clear.type = 'button'; clear.className = 'ghost icon'; clear.textContent = '×';
+  clear.setAttribute('aria-label', 'Clear selected unit');
+  clear.addEventListener('click', () => selectUnit(undefined));
+  head.append(title, clear);
+  const summary = document.createElement('p'); summary.textContent = unit.summary;
+  const list = document.createElement('dl');
+  for (const ref of unitLabelRefs(unit)) {
+    const term = document.createElement('dt');
+    const jump = document.createElement('button');
+    jump.type = 'button';
+    jump.textContent = `${ref.heading}: ${ref.code}`;
+    jump.title = 'Show in the labels list';
+    jump.addEventListener('click', () => revealLabel(ref.group, ref.code));
+    term.append(jump);
+    if (ref.value !== undefined) term.append(` = ${valueText(ref.value)}`);
+    const definition = document.createElement('dd');
+    definition.textContent = meaning(ref.group, ref.code) || 'No label meaning given.';
+    list.append(term, definition);
+    document.getElementById(labelId(ref.group, ref.code))?.classList.add('related');
+  }
+  box.append(head, summary, list);
+}
+
+function selectUnit(unit) {
+  selectedUnitId = unit?.id;
+  for (const row of $('rows').children) row.classList.toggle('selected', row.dataset.unit === selectedUnitId);
+  if (unit) {
+    setLabelsOpen(true);
+    // Open the categories that hold this unit's labels.
+    for (const ref of unitLabelRefs(unit)) openGroups.add(ref.group);
+    for (const details of document.querySelectorAll('.label-group')) details.open = openGroups.has(details.dataset.group);
+  }
+  renderSelectedUnit();
+  if (unit) $('labels-panel').scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function revealLabel(group, code) {
+  const item = document.getElementById(labelId(group, code));
+  if (!item) return;
+  $('labels-search').value = '';
+  filterLabels();
+  item.closest('details').open = true;
+  for (const active of document.querySelectorAll('.label-item.active')) active.classList.remove('active');
+  item.classList.add('active');
+  item.scrollIntoView({block: 'center', behavior: 'smooth'});
+}
+
+function filterLabels() {
+  const term = $('labels-search').value.trim().toLowerCase();
+  for (const details of document.querySelectorAll('.label-group')) {
+    let shown = 0;
+    for (const item of details.querySelectorAll('.label-item')) {
+      const match = !term || item.textContent.toLowerCase().includes(term) || details.dataset.group.includes(term);
+      item.hidden = !match;
+      if (match) shown++;
+    }
+    details.hidden = shown === 0;
+    if (term) details.open = true;
+    else details.open = openGroups.has(details.dataset.group);
+  }
+}
+
+function setAllGroups(open) {
+  for (const details of document.querySelectorAll('.label-group')) {
+    details.open = open;
+    open ? openGroups.add(details.dataset.group) : openGroups.delete(details.dataset.group);
+  }
+}
+
+function setLabelsOpen(open) {
+  $('workspace').classList.toggle('labels-closed', !open);
+  $('labels-toggle').textContent = open ? 'Hide labels' : 'Show labels';
+  $('labels-toggle').setAttribute('aria-expanded', String(open));
+  localStorage.setItem('labels-open', String(open));
+}
+
 function renderFilterHelp() {
   const help = $('filter-help');
   help.replaceChildren();
@@ -310,6 +495,8 @@ async function loadLaw(law) {
   $('search').value = '';
   pageOffset = 0;
   fillFilters();
+  selectedUnitId = undefined;
+  renderLabels();
   const url = new URL(location.href);
   url.searchParams.set('law', law);
   history.replaceState(null, '', url);
@@ -326,6 +513,12 @@ try {
     pageSize = Number($('page-size').value);
     render();
   });
+  $('labels-toggle').addEventListener('click', () => setLabelsOpen($('workspace').classList.contains('labels-closed')));
+  $('labels-close').addEventListener('click', () => setLabelsOpen(false));
+  $('labels-search').addEventListener('input', filterLabels);
+  $('labels-expand').addEventListener('click', () => setAllGroups(true));
+  $('labels-collapse').addEventListener('click', () => setAllGroups(false));
+  setLabelsOpen(localStorage.getItem('labels-open') !== 'false');
   $('law').addEventListener('change', () => loadLaw($('law').value).catch(error => { $('status').textContent = error.message; }));
   $('search').addEventListener('input', () => {
     pageOffset = 0;

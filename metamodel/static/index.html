@@ -40,6 +40,44 @@
     .filter-help[hidden] {display:none}
     .filter-help dt {color:var(--teal);font-weight:700}
     .filter-help dd {margin:0;color:#41596b}
+    .workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:1rem;align-items:start}
+    .workspace.labels-closed {grid-template-columns:minmax(0,1fr)}
+    .workspace.labels-closed .labels-panel {display:none}
+    .panel-bar {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 .2rem .5rem}
+    .panel-bar .hint {margin:0}
+    button.ghost {min-height:36px;padding:.4rem .75rem;border-color:#cbd8de;background:#fff;color:var(--teal)}
+    button.ghost:hover {background:#eef6f5}
+    button.small {min-height:30px;padding:.2rem .6rem;font-size:.8rem}
+    button.icon {min-height:32px;width:32px;padding:0;font-size:1.3rem;line-height:1}
+    .labels-panel {position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;padding:1rem}
+    .labels-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+    .labels-panel input[type=search] {width:100%;min-width:0;margin:.7rem 0 .5rem}
+    .labels-actions {display:flex;gap:.5rem;margin-bottom:.4rem}
+    .label-group {margin:.35rem 0;border:1px solid var(--line);border-radius:10px;background:#fbfdfd}
+    .label-group > summary {display:flex;justify-content:space-between;padding:.55rem .75rem;color:var(--ink)}
+    .label-group > summary .count {color:var(--muted);font-weight:600}
+    .label-group[open] > summary {border-bottom:1px solid var(--line)}
+    .label-item {padding:.55rem .75rem;border-bottom:1px solid #edf2f4;font-size:.84rem}
+    .label-item:last-child {border-bottom:0}
+    .label-item.related {background:#e6f5f3;box-shadow:inset 3px 0 0 var(--teal)}
+    .label-item.active {background:#d3efeb}
+    .label-code {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;color:var(--teal);font-weight:750;overflow-wrap:anywhere}
+    .label-code small {color:var(--muted);font-weight:600;white-space:nowrap}
+    .label-item p {margin:.2rem 0 0;color:#41596b;line-height:1.5}
+    .label-item .source {color:var(--muted);font-size:.76rem}
+    .label-item button {margin-top:.35rem}
+    .selected-unit {margin:.6rem 0 .8rem;padding:.75rem;border:1px solid #9fd3cd;border-radius:10px;background:#f0faf8;font-size:.84rem}
+    .selected-unit h3 {margin:0;color:var(--teal);font-size:.95rem}
+    .selected-unit > p {margin:.2rem 0 .5rem;color:#41596b}
+    .selected-unit dl {display:grid;gap:.45rem;margin:0}
+    .selected-unit dt button {min-height:0;padding:0;border:0;background:none;color:var(--teal);font:inherit;font-weight:750;text-align:left;text-decoration:underline;cursor:pointer}
+    .selected-unit dd {margin:.1rem 0 0;color:#41596b}
+    #rows tr {cursor:pointer}
+    #rows tr.selected td {background:#eef8f6}
+    @media(max-width:1000px) {
+      .workspace {grid-template-columns:minmax(0,1fr)}
+      .labels-panel {position:static;max-height:none}
+    }
     .section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:2rem 0 .8rem}
     #status {margin:.6rem 0;color:var(--muted);font-size:.88rem}
     .panel {position:relative;padding:.75rem;overflow:hidden}
@@ -102,11 +140,30 @@
     <h2>Explore the model</h2>
     <p id="status" role="status">Loading model…</p>
   </div>
+  <div id="workspace" class="workspace">
   <section class="panel" aria-label="Metamodel diagram">
+    <div class="panel-bar">
+      <span class="hint">Click a unit to see its labels.</span>
+      <button id="labels-toggle" class="ghost" type="button" aria-controls="labels-panel" aria-expanded="true">Hide labels</button>
+    </div>
     <div id="diagram"></div>
     <div id="legend" class="legend" aria-label="Layer colors"></div>
-    <p class="diagram-hint">Hover over or focus a diagram unit to preview its attributes. Choose how many units to show, then use Previous/Next to browse; select a table row below to expand the full record.</p>
+    <p class="diagram-hint">Hover over or focus a diagram unit to preview its attributes; click it (or a table row) to show its labels on the right. Choose how many units to show, then use Previous/Next to browse.</p>
   </section>
+  <aside id="labels-panel" class="panel labels-panel" aria-label="Labels and explanations">
+    <div class="labels-head">
+      <h2 id="labels-title">Labels</h2>
+      <button id="labels-close" class="ghost icon" type="button" aria-label="Hide labels panel">×</button>
+    </div>
+    <input id="labels-search" type="search" placeholder="Search labels" aria-label="Search labels">
+    <div class="labels-actions">
+      <button id="labels-expand" class="ghost small" type="button">Open all</button>
+      <button id="labels-collapse" class="ghost small" type="button">Close all</button>
+    </div>
+    <section id="selected-unit" class="selected-unit" aria-live="polite" hidden></section>
+    <div id="label-groups"></div>
+  </aside>
+  </div>
   <div id="tooltip" class="tooltip" role="tooltip" aria-live="polite" hidden></div>
   <details><summary>Mermaid source</summary><pre id="source"></pre></details>
   <div class="section-heading units-heading">
