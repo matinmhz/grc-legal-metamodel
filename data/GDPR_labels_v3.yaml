@@ -1,0 +1,367 @@
+# Labels of GDPR_units_v6.xlsx (sheet Labels)
+columns:
+  Unit:
+    type: Column
+    meaning: Identifier of one smallest unit of the law, built from the provision. The letters and numbers of the provision are kept; where a unit splits a provision that has no letter or number at that point, a running number is added.
+  Provision:
+    type: Column
+    meaning: Article, paragraph and letter of the unit.
+    source: GDPR, Regulation (EU) 2016/679, OJ L 119, 4.5.2016, p. 1
+  Summary:
+    type: Column
+    meaning: Short phrase summarising the unit. It is not a quotation.
+  Concept:
+    type: Column
+    meaning: Role of the unit in the GRC model. One code per unit.
+  Test:
+    type: Column
+    meaning: How a company can check the unit. One code per unit.
+  Level:
+    type: Column (sheet Levels and Layers)
+    meaning: Part of the law that contains the unit, as a code. A unit that cites several articles is in the level of the first article cited in the Provision column. The hierarchy between levels is on the Level structure sheet.
+    source: GDPR chapter and section headings
+  Layer:
+    type: Column (sheet Levels and Layers)
+    meaning: 'Position of the unit in the structure of the model: the rule itself, what belongs to it, or what surrounds it. See the LAYERS block.'
+    source: Derived from the Relations sheet
+  Level structure:
+    type: Sheet
+    meaning: 'Levels with their number and parent level. The number gives the order of the levels in the law and their place in the tree: a sub-level carries the number of its parent followed by a point and its own rank.'
+    source: GDPR chapter and section headings
+  Overlaps:
+    type: Sheet
+    meaning: 'Units that rules of two or more articles use as a condition, exception, alternative or citation. One row per shared unit, one column per article that uses it; the cell gives the relation (codes below). Not counted: use by GDPR art. 2 (material scope) and by GDPR art. 4 (definitions that build on each other).'
+    source: Relations sheet
+concepts:
+  REQUIREMENT:
+    type: Concept
+    meaning: Rule the company must follow, condition for it to apply, or exception to it.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, p. 206
+  CONTROL_NAMED:
+    type: Concept
+    meaning: 'Control mechanism named or described in the law. Examples: GDPR arts 24(3), 25(2), 32(1)(a)-(d), 46(2).'
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 2, p. 208; GDPR arts 25, 32, 46
+  CONTROL_DEDUCED:
+    type: Concept
+    meaning: Control mechanism not named in the law, derived from a duty it helps to meet and to evidence.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 2, p. 208; used for GDPR-5-2-3 and GDPR-7-1-2
+  RISK:
+    type: Concept
+    meaning: Risk named in the law (a high risk, a risk factor) or an administrative fine of art. 83.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 3; GDPR art. 83
+  RISK_DERIVED_DUTY:
+    type: Concept
+    meaning: 'Sub-category of RISK for a fine whose duty arises from the offence provision itself. Not used in this workbook: each fine of art. 83 is linked to the duties it sanctions by SANCTIONED_BY.'
+    source: GDPR art. 83(4)-(6)
+  CRITERION:
+    type: Concept
+    meaning: Factor that the law lists for an assessment. It is not itself a risk.
+    source: GDPR arts 17(2), 24(1), 25(1), 32(1), 83(2)
+  LEGAL_EFFECT:
+    type: Concept
+    meaning: Legal effect that the law attaches to a fact or to a violation. It is neither a risk level nor a sanction.
+    source: GDPR arts 26(3), 28(4), 83(3)
+  FACT:
+    type: Concept
+    meaning: Situation or event stated in the law that switches a rule on, such as the use of a processor or a personal data breach likely to result in a high risk. Rules point to it as a condition. A request that switches a duty on is recorded in the attribute TRIGGER, not as a FACT.
+    source: Provision shown in the Provision column
+  ROLE:
+    type: Concept
+    meaning: Person or body that is accountable or must be named, such as the controller, the processor or the data protection officer.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 2; GDPR art. 4(7)-(8)
+  ISSUE:
+    type: Concept
+    meaning: Event that triggers duties, such as a personal data breach or a decision based solely on automated processing.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, p. 206; GDPR arts 4(12), 22(1)
+  EVIDENCE:
+    type: Concept
+    meaning: Document or record that an auditor can inspect, such as the record of processing activities, the breach documentation or the impact assessment.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 4; GDPR arts 30, 33(5), 35(7)
+  DEFINITION:
+    type: Concept
+    meaning: Legal term defined in the law. A definition orders nothing. It is a condition for the rules that use the term.
+    source: GDPR art. 4
+tests:
+  BOOLEAN:
+    type: Test
+    meaning: Answer is yes or no, found from facts such as a date, a number or the existence of a document.
+  PARTLY:
+    type: Test
+    meaning: Part of the answer is a fact, part needs a judgment.
+  ASSESSMENT:
+    type: Test
+    meaning: Answer needs a judgment. Terms such as appropriate, proportionate or high risk have no numeric value.
+  UNDEFINED:
+    type: Test
+    meaning: The law gives no fixed value, for example as quickly as possible.
+  NONE:
+    type: Test
+    meaning: Not a test for the company. The unit states a consequence.
+relations:
+  Gate:
+    type: Relation
+    meaning: GDPR-2-1 is the gate for every unit. It is true if the data are personal data (art. 4(1)), the operation is processing (art. 4(2)), the processing is within the material scope (art. 2(1)) and the Regulation applies by territory (GDPR-3, art. 3). It is not repeated for each unit.
+    source: GDPR arts 2(1) and 3
+  APPLIES_IF_ALL:
+    type: Relation
+    meaning: The From unit applies only if all To units linked by this relation are true. Where a unit has both APPLIES_IF_ALL and APPLIES_IF_ANY rows, every set is required.
+  APPLIES_IF_ANY:
+    type: Relation
+    meaning: The From unit applies if at least one To unit linked by this relation is true.
+  EXCEPTION_TO:
+    type: Relation
+    meaning: If the From unit is true, the To unit does not apply.
+  ALTERNATIVE_TO:
+    type: Relation
+    meaning: The From unit is another way to meet the same condition as the To unit. One of them is enough.
+    source: GDPR arts 37(4), 45-46, 49(1)
+  SERVES:
+    type: Relation
+    meaning: The From unit is a deduced control that helps to meet the To unit. Used for CONTROL_DEDUCED.
+    source: GDPR-5-2-3, GDPR-7-1-2
+  EVIDENCES:
+    type: Relation
+    meaning: 'The From unit is a record that documents the To unit. Not used in this workbook: records are linked by PART_OF or by APPLIES_IF.'
+  PART_OF:
+    type: Relation
+    meaning: The From unit is a content element or a feature of the To unit. It inherits the SANCTIONED_BY, ADDRESSEE and APPLIES_IF of the To unit and of the parents of the To unit; it carries its own row only where it differs. Where the To unit is a DEFINITION that lists categories, it is true if any From unit is true; the same holds where the To unit is a REQUIREMENT that lists alternative grounds (arts 2(1), 3, 6(1)).
+    source: 'GDPR arts 2(1), 3, 6(1), 9(1), 13(1), 14(1) (lists); inheritance: modelling rule'
+  INPUT_TO:
+    type: Relation
+    meaning: The From unit is a factor taken into account in the To unit, or in the assessment of the To unit.
+    source: GDPR arts 24(1), 32(1), 83(2)
+  IMPLEMENTS:
+    type: Relation
+    meaning: 'Not used in this workbook: the GDPR has no implementing ordinance in the model.'
+  EXAMPLE_OF:
+    type: Relation
+    meaning: The From unit is a case that the law lists for the To unit with the words in particular.
+    source: GDPR arts 32(1), 35(3), 46(2)
+  LIMITS:
+    type: Relation
+    meaning: The From unit narrows or qualifies the To unit. A deadline that qualifies a duty is linked to the duty by LIMITS. LIMITS is not inherited through PART_OF.
+  CITES:
+    type: Relation
+    meaning: The text of the From unit refers expressly to the To unit.
+  LEADS_TO:
+    type: Relation
+    meaning: The To unit states what follows from the From unit. Not used in this workbook.
+  SANCTIONED_BY:
+    type: Relation
+    meaning: A breach of the From unit is sanctioned by the To unit.
+    source: GDPR art. 83(4)-(6)
+attributes:
+  ADDRESSEE:
+    type: Attribute
+    meaning: 'Person bound by the unit, as the text names it. Values: CONTROLLER, PROCESSOR, CONTROLLER_PROCESSOR, REPRESENTATIVE, ANY_PERSON, PRIVATE_PERSON, BUSINESS, NOT_STATED. NOT_STATED means the text does not name who must act.'
+    source: 'CONTROLLER and PROCESSOR: GDPR art. 4(7) and 4(8); REPRESENTATIVE: GDPR art. 4(17)'
+  DEADLINE:
+    type: Attribute
+    meaning: Maximum time to act. UNDEFINED means the law gives no fixed value (for example without undue delay). AT_FIRST_COMMUNICATION, AT_FIRST_DISCLOSURE and AT_TIME_OF_COLLECTION state the latest moment.
+    source: GDPR arts 12(3), 13(1)-(2), 14(3), 33(1), 21(4)
+  DEADLINE_START:
+    type: Attribute
+    meaning: Event that starts the deadline. NOT_STATED means the text does not say.
+  RETENTION_MIN:
+    type: Attribute
+    meaning: 'Minimum time to keep a record. Not used in this workbook: the GDPR sets no minimum retention time.'
+  RETENTION_START:
+    type: Attribute
+    meaning: Event that starts the retention time. Not used in this workbook.
+  THRESHOLD:
+    type: Attribute
+    meaning: Numeric cut-off that decides whether the unit applies.
+    source: GDPR arts 8(1), 30(5)
+  REFERENCE_DATE:
+    type: Attribute
+    meaning: Date at which a threshold or rule is assessed. Not used in this workbook.
+  MAX_AMOUNT:
+    type: Attribute
+    meaning: 'Upper limit of a fine. Two rows per fine: the amount in euros and the share of total worldwide annual turnover of the preceding financial year; the higher of the two applies to an undertaking.'
+    source: GDPR art. 83(4)-(6)
+  FAULT:
+    type: Attribute
+    meaning: 'Degree of fault the offence requires. Not used in this workbook: art. 83 does not fix a degree of fault as a condition of the fine (intent or negligence is a criterion of art. 83(2)(b)).'
+    source: GDPR art. 83(2)(b)
+  PROSECUTION:
+    type: Attribute
+    meaning: Not used in this workbook.
+  FORM:
+    type: Attribute
+    meaning: 'Form in which the law admits the unit to be carried out. Values: WRITTEN, ORAL, ELECTRONIC. One row per admitted form; conditions on a form are in the unit summary.'
+    source: GDPR arts 12(1), 12(7), 15(3), 27(1), 28(9), 30(3)
+  TRIGGER:
+    type: Attribute
+    meaning: 'Request that switches the duty on, as the text states it. Values used: REQUEST_OF_DATA_SUBJECT, REQUEST_NOT_STATED (the text says "on request" without naming who asks).'
+    source: GDPR arts 12-22, 30(4), 31
+levels:
+  SCOPE_OF_APPLICATION:
+    type: Level
+    meaning: Matters and places to which the Regulation applies, and the exceptions.
+    source: GDPR arts 2-3
+  MATERIAL_SCOPE:
+    type: Level
+    meaning: Processing covered by the Regulation, and the processing it does not cover.
+    source: GDPR art. 2
+  TERRITORIAL_SCOPE:
+    type: Level
+    meaning: Application according to the place of establishment or of the data subjects.
+    source: GDPR art. 3
+  DEFINITIONS:
+    type: Level
+    meaning: Terms the Regulation defines.
+    source: GDPR art. 4
+  PRINCIPLES:
+    type: Level
+    meaning: Rules on how personal data must be processed.
+    source: GDPR arts 5-11
+  PROCESSING_PRINCIPLES:
+    type: Level
+    meaning: Lawfulness, fairness, transparency, purpose limitation, minimisation, accuracy, storage limitation, integrity and accountability.
+    source: GDPR art. 5
+  LAWFULNESS_OF_PROCESSING:
+    type: Level
+    meaning: Legal grounds for processing and further processing.
+    source: GDPR art. 6
+  CONSENT:
+    type: Level
+    meaning: Conditions for consent, including the consent of a child.
+    source: GDPR arts 7-8
+  SPECIAL_CATEGORIES:
+    type: Level
+    meaning: Special categories of data and criminal conviction data.
+    source: GDPR arts 9-10
+  NO_IDENTIFICATION:
+    type: Level
+    meaning: Processing that does not require identification of the data subject.
+    source: GDPR art. 11
+  DATA_SUBJECT_RIGHTS:
+    type: Level
+    meaning: Rights of the data subject and their restrictions.
+    source: GDPR arts 12-23
+  TRANSPARENCY_AND_MODALITIES:
+    type: Level
+    meaning: Transparent information, communication and modalities for exercising the rights.
+    source: GDPR art. 12
+  INFORMATION_AND_ACCESS:
+    type: Level
+    meaning: Information to the data subject and right of access.
+    source: GDPR arts 13-15
+  RECTIFICATION_AND_ERASURE:
+    type: Level
+    meaning: Rectification, erasure, restriction, notification to recipients and portability.
+    source: GDPR arts 16-20
+  OBJECTION_AND_AUTOMATED_DECISIONS:
+    type: Level
+    meaning: Right to object and automated individual decision-making.
+    source: GDPR arts 21-22
+  RESTRICTIONS:
+    type: Level
+    meaning: Restriction of the rights by Union or Member State law.
+    source: GDPR art. 23
+  CONTROLLER_AND_PROCESSOR:
+    type: Level
+    meaning: Duties of controllers and processors.
+    source: GDPR arts 24-43
+  GENERAL_OBLIGATIONS:
+    type: Level
+    meaning: Responsibility, design and default, joint controllers, representative, processor, records and cooperation.
+    source: GDPR arts 24-31
+  SECURITY_OF_PERSONAL_DATA:
+    type: Level
+    meaning: Security of processing and breach notification.
+    source: GDPR arts 32-34
+  IMPACT_ASSESSMENT:
+    type: Level
+    meaning: Impact assessment and prior consultation.
+    source: GDPR arts 35-36
+  DATA_PROTECTION_OFFICER:
+    type: Level
+    meaning: Designation, position and tasks of the officer.
+    source: GDPR arts 37-39
+  CODES_AND_CERTIFICATION:
+    type: Level
+    meaning: Codes of conduct, monitoring bodies, certification and certification bodies.
+    source: GDPR arts 40-43
+  TRANSFERS:
+    type: Level
+    meaning: Transfers of personal data to third countries or international organisations.
+    source: GDPR arts 44-49
+  TRANSFER_PRINCIPLES:
+    type: Level
+    meaning: General principle, adequacy decision, appropriate safeguards, binding corporate rules and foreign judgments.
+    source: GDPR arts 44-48
+  TRANSFER_DEROGATIONS:
+    type: Level
+    meaning: Derogations for specific situations.
+    source: GDPR art. 49
+  ADMINISTRATIVE_FINES:
+    type: Level
+    meaning: Criteria and upper limits of administrative fines.
+    source: GDPR art. 83
+layers:
+  CORE:
+    type: Layer
+    meaning: Requirement that stands by itself and has no relation of the kinds below.
+    source: Relations sheet
+  PROPERTY:
+    type: Layer
+    meaning: Requirement that is a content element, feature, example or qualification of another requirement (PART_OF, EXAMPLE_OF, LIMITS).
+    source: Relations sheet
+  EXCEPTION:
+    type: Layer
+    meaning: Requirement that is an exception or an alternative to another requirement (EXCEPTION_TO, ALTERNATIVE_TO).
+    source: Relations sheet
+  IMPLEMENTATION:
+    type: Layer
+    meaning: Not used in this workbook.
+  CONDITION:
+    type: Layer
+    meaning: Definition, fact, role or event that switches a rule on, or a requirement listed within the provision only as a condition of another unit of the same provision.
+    source: Relations sheet
+  ASSESSMENT:
+    type: Layer
+    meaning: Risk or criterion used in an assessment.
+    source: Relations sheet
+  CONTROL:
+    type: Layer
+    meaning: Control mechanism named in the law.
+    source: Relations sheet
+  EVIDENCE:
+    type: Layer
+    meaning: Record that documents a requirement or a control.
+    source: Relations sheet
+  CONSEQUENCE:
+    type: Layer
+    meaning: Legal effect, or administrative fine of art. 83.
+    source: Relations sheet
+scope:
+  Provisions covered:
+    type: Scope
+    meaning: GDPR arts 2 to 49 (except the paragraphs listed below) and art. 83. Duties and rights of controllers and processors, public and private. Fines are modelled as RISK units linked to the duties they sanction (art. 83(4)-(5)).
+    source: GDPR, Regulation (EU) 2016/679, OJ L 119, 4.5.2016, p. 1
+  Provisions not covered:
+    type: Scope
+    meaning: 'Recitals. Arts 1, 50 to 82 and 84 to 99. Paragraphs addressed to Member States, supervisory authorities, the Board or the Commission: arts 6(2), 8(3), 9(4), 12(8), 23(2), 28(7)-(8), 35(4)-(6), 36(2) and (4)-(5), 40(1), (3) and (6)-(11), 41(1)-(3) and (5), 42(1)-(2), (5) and (8), 43(3) and (6)-(9), 45(2)-(9), 46(4)-(5), 47(3), 49(5), 83(1) and (7)-(9). Definitions of art. 4(16) and 4(21)-(24). Fines of art. 83(5)(d)-(e) and 83(6) are listed but no duty of the model is linked to them.'
+    source: GDPR, Regulation (EU) 2016/679, OJ L 119, 4.5.2016, p. 1
+overlap_codes:
+  ALL:
+    type: Overlap code
+    meaning: 'Relation APPLIES_IF_ALL: the unit is a condition that must be met.'
+    source: Relations sheet
+  ANY:
+    type: Overlap code
+    meaning: 'Relation APPLIES_IF_ANY: the unit is one of several alternative conditions.'
+    source: Relations sheet
+  EXC:
+    type: Overlap code
+    meaning: 'Relation EXCEPTION_TO: the unit is an exception to a rule of the article.'
+    source: Relations sheet
+  ALT:
+    type: Overlap code
+    meaning: 'Relation ALTERNATIVE_TO: the unit is an alternative to a rule of the article.'
+    source: Relations sheet
+  CIT:
+    type: Overlap code
+    meaning: 'Relation CITES: a rule of the article refers to the unit.'
+    source: Relations sheet

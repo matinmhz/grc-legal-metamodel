@@ -1,0 +1,4071 @@
+# Generated from GDPR_units_v6.xlsx (sheets Units, Relations, Attributes, Levels and Layers, Level structure). Gate: GDPR-2-1 applies to every unit.
+units:
+- id: GDPR-2-1
+  provision: GDPR 2(1)
+  summary: Regulation applies to the processing of personal data by automated means, or in a filing system
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: MATERIAL_SCOPE
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-4-1, GDPR-4-2, GDPR-3]
+- id: GDPR-2-1-1
+  provision: GDPR 2(1)
+  summary: Processing wholly or partly by automated means
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: MATERIAL_SCOPE
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-2-1]
+- id: GDPR-2-1-2
+  provision: GDPR 2(1)
+  summary: Non-automated processing of data that form, or are intended to form, part of a filing system
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: MATERIAL_SCOPE
+  layer: PROPERTY
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-4-6]
+  part_of: [GDPR-2-1]
+- id: GDPR-2-2-a
+  provision: GDPR 2(2)(a)
+  summary: 'Excluded: activity outside the scope of Union law'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: MATERIAL_SCOPE
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-2-1]
+- id: GDPR-2-2-b
+  provision: GDPR 2(2)(b)
+  summary: 'Excluded: Member States carrying out activities under Chapter 2 of Title V TEU'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: MATERIAL_SCOPE
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-2-1]
+- id: GDPR-2-2-c
+  provision: GDPR 2(2)(c)
+  summary: 'Excluded: natural person in a purely personal or household activity'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: MATERIAL_SCOPE
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-2-1]
+- id: GDPR-2-2-d
+  provision: GDPR 2(2)(d)
+  summary: 'Excluded: competent authorities for criminal offences, penalties and threats to public security'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: MATERIAL_SCOPE
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-2-1]
+- id: GDPR-2-3
+  provision: GDPR 2(3)
+  summary: 'Union institutions, bodies, offices and agencies: Regulation (EC) No 45/2001 applies'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: MATERIAL_SCOPE
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-2-1]
+- id: GDPR-2-4
+  provision: GDPR 2(4)
+  summary: Without prejudice to the liability rules of intermediary service providers in Directive 2000/31/EC
+  concept: REQUIREMENT
+  test: PARTLY
+  level: MATERIAL_SCOPE
+  layer: PROPERTY
+  addressee: NOT_STATED
+  limits: [GDPR-2-1]
+- {id: GDPR-3, provision: GDPR 3, summary: Regulation applies by territory in one of the cases of art. 3(1) to (3), concept: REQUIREMENT, test: BOOLEAN, level: TERRITORIAL_SCOPE, layer: CORE, addressee: NOT_STATED}
+- id: GDPR-3-1
+  provision: GDPR 3(1)
+  summary: Processing in the context of the activities of an establishment of a controller or processor in the Union
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TERRITORIAL_SCOPE
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-3]
+- id: GDPR-3-2-a
+  provision: GDPR 3(2)(a)
+  summary: Controller or processor not established in the Union offers goods or services to data subjects in the Union
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TERRITORIAL_SCOPE
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-3]
+- id: GDPR-3-2-b
+  provision: GDPR 3(2)(b)
+  summary: Controller or processor not established in the Union monitors the behaviour of data subjects in the Union
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TERRITORIAL_SCOPE
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-3]
+- id: GDPR-3-3
+  provision: GDPR 3(3)
+  summary: Controller not established in the Union, in a place where Member State law applies by public international law
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TERRITORIAL_SCOPE
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-3]
+- {id: GDPR-4-1, provision: GDPR 4(1), summary: 'Personal data: information on an identified or identifiable natural person (the data subject)', concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- id: GDPR-4-2
+  provision: GDPR 4(2)
+  summary: 'Processing: any operation on personal data (collection, storage, use, disclosure, erasure...)'
+  concept: DEFINITION
+  test: BOOLEAN
+  level: DEFINITIONS
+  layer: CONDITION
+  applies_if_all: [GDPR-4-1]
+- id: GDPR-4-3
+  provision: GDPR 4(3)
+  summary: 'Restriction of processing: marking stored data to limit their future processing'
+  concept: DEFINITION
+  test: BOOLEAN
+  level: DEFINITIONS
+  layer: CONDITION
+  applies_if_all: [GDPR-4-1]
+- id: GDPR-4-4
+  provision: GDPR 4(4)
+  summary: 'Profiling: automated evaluation of personal aspects'
+  concept: DEFINITION
+  test: PARTLY
+  level: DEFINITIONS
+  layer: CONDITION
+  applies_if_all: [GDPR-4-1]
+- id: GDPR-4-5
+  provision: GDPR 4(5)
+  summary: 'Pseudonymisation: data cannot be attributed to a data subject without separately kept additional information'
+  concept: DEFINITION
+  test: PARTLY
+  level: DEFINITIONS
+  layer: CONDITION
+  applies_if_all: [GDPR-4-2]
+- {id: GDPR-4-6, provision: GDPR 4(6), summary: 'Filing system: structured set of personal data accessible by specific criteria', concept: DEFINITION, test: BOOLEAN, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-7, provision: GDPR 4(7), summary: 'Controller: determines, alone or jointly, the purposes and means of processing', concept: ROLE, test: BOOLEAN, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-8, provision: GDPR 4(8), summary: 'Processor: processes personal data on behalf of the controller', concept: ROLE, test: BOOLEAN, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-9, provision: GDPR 4(9), summary: 'Recipient: person or body to which the data are disclosed, whether a third party or not', concept: DEFINITION, test: BOOLEAN, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-10, provision: GDPR 4(10), summary: 'Third party: person or body other than the data subject, controller, processor and persons authorised under their direct authority', concept: DEFINITION, test: BOOLEAN, level: DEFINITIONS, layer: CONDITION}
+- id: GDPR-4-11
+  provision: GDPR 4(11)
+  summary: 'Consent: freely given, specific, informed and unambiguous indication of the data subject''s wishes'
+  concept: DEFINITION
+  test: ASSESSMENT
+  level: DEFINITIONS
+  layer: CONDITION
+  applies_if_all: [GDPR-4-11-1, GDPR-4-11-2, GDPR-4-11-3, GDPR-4-11-4]
+- {id: GDPR-4-11-1, provision: GDPR 4(11), summary: Consent is freely given, concept: DEFINITION, test: ASSESSMENT, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-11-2, provision: GDPR 4(11), summary: Consent is specific, concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-11-3, provision: GDPR 4(11), summary: Consent is informed, concept: DEFINITION, test: ASSESSMENT, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-11-4, provision: GDPR 4(11), summary: 'Consent is an unambiguous indication, by a statement or a clear affirmative action', concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-12, provision: GDPR 4(12), summary: 'Personal data breach: security breach leading to accidental or unlawful destruction, loss, alteration, unauthorised disclosure of or access to data', concept: ISSUE, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-13, provision: GDPR 4(13), summary: 'Genetic data: inherited or acquired genetic characteristics giving unique information on physiology or health', concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-14, provision: GDPR 4(14), summary: 'Biometric data: data from specific technical processing of physical, physiological or behavioural characteristics that allow or confirm unique identification', concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-15, provision: GDPR 4(15), summary: 'Data concerning health: data on physical or mental health, including health care services, revealing health status', concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-17, provision: GDPR 4(17), summary: 'Representative: person established in the Union, designated in writing under art. 27 by a controller or processor', concept: ROLE, test: BOOLEAN, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-18, provision: GDPR 4(18), summary: 'Enterprise: natural or legal person engaged in an economic activity, whatever its legal form', concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-19, provision: GDPR 4(19), summary: 'Group of undertakings: a controlling undertaking and its controlled undertakings', concept: DEFINITION, test: BOOLEAN, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-20, provision: GDPR 4(20), summary: 'Binding corporate rules: data protection policies for transfers within a group of undertakings or enterprises engaged in a joint economic activity', concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-25, provision: GDPR 4(25), summary: 'Information society service: service defined in Directive (EU) 2015/1535, art. 1(1)(b)', concept: DEFINITION, test: PARTLY, level: DEFINITIONS, layer: CONDITION}
+- {id: GDPR-4-26, provision: GDPR 4(26), summary: 'International organisation: organisation governed by public international law, or a body set up by agreement between countries', concept: DEFINITION, test: BOOLEAN, level: DEFINITIONS, layer: CONDITION}
+- id: GDPR-5-1
+  provision: GDPR 5(1)
+  summary: Personal data are processed in accordance with the principles of art. 5(1)
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: PROCESSING_PRINCIPLES
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-4-1, GDPR-4-2]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-5-1-a
+  provision: GDPR 5(1)(a)
+  summary: Lawful, fair and transparent processing
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: PROCESSING_PRINCIPLES
+  layer: PROPERTY
+  part_of: [GDPR-5-1]
+- id: GDPR-5-1-b
+  provision: GDPR 5(1)(b)
+  summary: 'Purpose limitation: specified, explicit and legitimate purposes; no incompatible further processing'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: PROCESSING_PRINCIPLES
+  layer: PROPERTY
+  part_of: [GDPR-5-1]
+- id: GDPR-5-1-c
+  provision: GDPR 5(1)(c)
+  summary: 'Data minimisation: adequate, relevant and limited to what is necessary'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: PROCESSING_PRINCIPLES
+  layer: PROPERTY
+  part_of: [GDPR-5-1]
+- id: GDPR-5-1-d
+  provision: GDPR 5(1)(d)
+  summary: 'Accuracy: accurate and kept up to date; inaccurate data erased or rectified without delay'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: PROCESSING_PRINCIPLES
+  layer: PROPERTY
+  part_of: [GDPR-5-1]
+- id: GDPR-5-1-e
+  provision: GDPR 5(1)(e)
+  summary: 'Storage limitation: identification possible for no longer than necessary'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: PROCESSING_PRINCIPLES
+  layer: PROPERTY
+  part_of: [GDPR-5-1]
+- id: GDPR-5-1-f
+  provision: GDPR 5(1)(f)
+  summary: 'Integrity and confidentiality: appropriate security, including protection against unlawful processing and accidental loss'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: PROCESSING_PRINCIPLES
+  layer: PROPERTY
+  part_of: [GDPR-5-1]
+- id: GDPR-5-1-b-2
+  provision: GDPR 5(1)(b)
+  summary: Further processing for archiving in the public interest, scientific or historical research or statistics is, in accordance with art. 89(1), not incompatible with the initial purposes
+  concept: REQUIREMENT
+  test: PARTLY
+  level: PROCESSING_PRINCIPLES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-5-1-b]
+- id: GDPR-5-1-e-2
+  provision: GDPR 5(1)(e)
+  summary: Longer storage allowed solely for archiving in the public interest, research or statistics, with appropriate safeguards
+  concept: REQUIREMENT
+  test: PARTLY
+  level: PROCESSING_PRINCIPLES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-5-1-e]
+- id: GDPR-5-2-1
+  provision: GDPR 5(2)
+  summary: Controller is responsible for compliance with art. 5(1)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: PROCESSING_PRINCIPLES
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-5-2-2
+  provision: GDPR 5(2)
+  summary: Controller is able to demonstrate compliance with art. 5(1)
+  concept: REQUIREMENT
+  test: PARTLY
+  level: PROCESSING_PRINCIPLES
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-5-2-3
+  provision: GDPR 5(2)
+  summary: Record of the measures and decisions that show compliance with each principle
+  concept: CONTROL_DEDUCED
+  test: BOOLEAN
+  level: PROCESSING_PRINCIPLES
+  layer: CONTROL
+  serves: [GDPR-5-2-2]
+- id: GDPR-6-1
+  provision: GDPR 6(1)
+  summary: Processing is lawful only if at least one of the six grounds applies
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-4-2]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-6-1-a
+  provision: GDPR 6(1)(a)
+  summary: 'Ground: the data subject has consented to processing for one or more specific purposes'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: PROPERTY
+  cites: [GDPR-4-11]
+  part_of: [GDPR-6-1]
+- id: GDPR-6-1-b
+  provision: GDPR 6(1)(b)
+  summary: 'Ground: necessary for a contract with the data subject or pre-contractual steps at their request'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: LAWFULNESS_OF_PROCESSING
+  layer: PROPERTY
+  part_of: [GDPR-6-1]
+- id: GDPR-6-1-c
+  provision: GDPR 6(1)(c)
+  summary: 'Ground: necessary for compliance with a legal obligation of the controller'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: LAWFULNESS_OF_PROCESSING
+  layer: PROPERTY
+  part_of: [GDPR-6-1]
+- id: GDPR-6-1-d
+  provision: GDPR 6(1)(d)
+  summary: 'Ground: necessary to protect the vital interests of the data subject or another natural person'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: LAWFULNESS_OF_PROCESSING
+  layer: PROPERTY
+  part_of: [GDPR-6-1]
+- id: GDPR-6-1-e
+  provision: GDPR 6(1)(e)
+  summary: 'Ground: necessary for a task in the public interest or in the exercise of official authority vested in the controller'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: LAWFULNESS_OF_PROCESSING
+  layer: PROPERTY
+  part_of: [GDPR-6-1]
+- id: GDPR-6-1-f
+  provision: GDPR 6(1)(f)
+  summary: 'Ground: necessary for the legitimate interests of the controller or a third party'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: PROPERTY
+  applies_if_all: [GDPR-6-1-f-1, GDPR-6-1-f-2]
+  part_of: [GDPR-6-1]
+- {id: GDPR-6-1-f-1, provision: GDPR 6(1)(f), summary: 'Legitimate interests: processing is necessary for them', concept: REQUIREMENT, test: ASSESSMENT, level: LAWFULNESS_OF_PROCESSING, layer: CONDITION, addressee: NOT_STATED}
+- {id: GDPR-6-1-f-2, provision: GDPR 6(1)(f), summary: 'Legitimate interests: not overridden by the interests or fundamental rights and freedoms of the data subject, in particular a child', concept: REQUIREMENT, test: ASSESSMENT, level: LAWFULNESS_OF_PROCESSING, layer: CONDITION, addressee: NOT_STATED}
+- id: GDPR-6-1-f-3
+  provision: GDPR 6(1)(f)
+  summary: Legitimate interests do not apply to processing by public authorities in the performance of their tasks
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: LAWFULNESS_OF_PROCESSING
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-6-1-f]
+- id: GDPR-6-3
+  provision: GDPR 6(3)
+  summary: The basis for processing under 6(1)(c) and (e) is laid down by Union law or Member State law
+  concept: REQUIREMENT
+  test: PARTLY
+  level: LAWFULNESS_OF_PROCESSING
+  layer: PROPERTY
+  addressee: NOT_STATED
+  limits: [GDPR-6-1-c, GDPR-6-1-e]
+- {id: FACT-6-4, provision: GDPR 6(4), summary: Processing for another purpose than collection is not based on consent or on a Union or Member State law under art. 23(1), concept: FACT, test: ASSESSMENT, level: LAWFULNESS_OF_PROCESSING, layer: CONDITION}
+- id: GDPR-6-4
+  provision: GDPR 6(4)
+  summary: 'Further processing for another purpose: check compatibility with the initial purpose, taking the listed factors into account'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7, FACT-6-4]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-6-4-a
+  provision: GDPR 6(4)(a)
+  summary: 'Compatibility factor: link between the purposes'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: ASSESSMENT
+  input_to: [GDPR-6-4]
+- id: GDPR-6-4-b
+  provision: GDPR 6(4)(b)
+  summary: 'Compatibility factor: context of collection, in particular the relationship between data subject and controller'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: ASSESSMENT
+  input_to: [GDPR-6-4]
+- id: GDPR-6-4-c
+  provision: GDPR 6(4)(c)
+  summary: 'Compatibility factor: nature of the data, in particular special categories and criminal data'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: ASSESSMENT
+  input_to: [GDPR-6-4]
+- id: GDPR-6-4-d
+  provision: GDPR 6(4)(d)
+  summary: 'Compatibility factor: possible consequences for data subjects'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: ASSESSMENT
+  input_to: [GDPR-6-4]
+- id: GDPR-6-4-e
+  provision: GDPR 6(4)(e)
+  summary: 'Compatibility factor: existence of appropriate safeguards, such as encryption or pseudonymisation'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: LAWFULNESS_OF_PROCESSING
+  layer: ASSESSMENT
+  input_to: [GDPR-6-4]
+- {id: FACT-7-1, provision: GDPR 7(1), summary: Processing is based on the data subject's consent (art. 6(1)(a) or art. 9(2)(a)), concept: FACT, test: BOOLEAN, level: CONSENT, layer: CONDITION}
+- {id: FACT-7-2, provision: GDPR 7(2), summary: Consent is given in a written declaration that also concerns other matters, concept: FACT, test: BOOLEAN, level: CONSENT, layer: CONDITION}
+- id: GDPR-7-1
+  provision: GDPR 7(1)
+  summary: Controller is able to demonstrate that the data subject consented
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CONSENT
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-7-1]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-7-1-2
+  provision: GDPR 7(1)
+  summary: Record of each consent (who, when, for what)
+  concept: CONTROL_DEDUCED
+  test: BOOLEAN
+  level: CONSENT
+  layer: CONTROL
+  serves: [GDPR-7-1]
+- id: GDPR-7-2-1
+  provision: GDPR 7(2)
+  summary: The request for consent is clearly distinguishable from other matters, intelligible, easily accessible, in clear and plain language
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CONSENT
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [FACT-7-2]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-7-2-2
+  provision: GDPR 7(2)
+  summary: Any part of the declaration that infringes the Regulation is not binding
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: CONSENT
+  layer: CONSEQUENCE
+  applies_if_all: [FACT-7-2]
+- id: GDPR-7-3-1
+  provision: GDPR 7(3)
+  summary: The data subject has the right to withdraw consent at any time
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CONSENT
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [FACT-7-1]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-7-3-2
+  provision: GDPR 7(3)
+  summary: Withdrawal does not affect the lawfulness of processing before the withdrawal
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: CONSENT
+  layer: CONSEQUENCE
+  limits: [GDPR-7-3-1]
+- id: GDPR-7-3-3
+  provision: GDPR 7(3)
+  summary: Before giving consent, the data subject is informed of the right to withdraw
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CONSENT
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [FACT-7-1]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-7-3-4
+  provision: GDPR 7(3)
+  summary: Withdrawing is as easy as giving consent
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CONSENT
+  layer: PROPERTY
+  addressee: NOT_STATED
+  limits: [GDPR-7-3-1]
+  sanctioned_by: [GDPR-83-5-a]
+- id: GDPR-7-4
+  provision: GDPR 7(4)
+  summary: 'Freely given: utmost account of whether a contract or service is made conditional on unnecessary consent'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: CONSENT
+  layer: ASSESSMENT
+  input_to: [GDPR-4-11-1]
+- id: FACT-8-1
+  provision: GDPR 8(1)
+  summary: Consent under art. 6(1)(a) for information society services offered directly to a child
+  concept: FACT
+  test: PARTLY
+  level: CONSENT
+  layer: CONDITION
+  cites: [GDPR-4-25]
+- id: GDPR-8-1-1
+  provision: GDPR 8(1)
+  summary: 'Child aged at least 16: processing is lawful on the child''s consent'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CONSENT
+  layer: CORE
+  addressee: NOT_STATED
+  threshold: AT_LEAST 16 YEARS
+  applies_if_all: [FACT-8-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-8-1-2
+  provision: GDPR 8(1)
+  summary: 'Child under 16: processing is lawful only if consent is given or authorised by the holder of parental responsibility'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CONSENT
+  layer: CORE
+  addressee: NOT_STATED
+  threshold: UNDER 16 YEARS
+  applies_if_all: [FACT-8-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-8-1-3
+  provision: GDPR 8(1)
+  summary: Member States may provide a lower age, not below 13 years
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CONSENT
+  layer: PROPERTY
+  addressee: NOT_STATED
+  threshold: AT_LEAST 13 YEARS
+  limits: [GDPR-8-1-1, GDPR-8-1-2]
+- id: GDPR-8-2
+  provision: GDPR 8(2)
+  summary: Controller makes reasonable efforts to verify that the holder of parental responsibility consented or authorised, given available technology
+  concept: CONTROL_NAMED
+  test: ASSESSMENT
+  level: CONSENT
+  layer: CONTROL
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-8-1-2]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-9-1-1
+  provision: GDPR 9(1)
+  summary: Processing of special categories of personal data is prohibited
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SPECIAL_CATEGORIES
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-9-1-2]
+  sanctioned_by: [GDPR-83-5-a]
+- {id: GDPR-9-1-2, provision: GDPR 9(1), summary: 'Special categories of personal data: any of the eight categories of art. 9(1)', concept: DEFINITION, test: BOOLEAN, level: SPECIAL_CATEGORIES, layer: CONDITION}
+- id: GDPR-9-1-2-1
+  provision: GDPR 9(1)(1)
+  summary: 'Special category: data revealing racial or ethnic origin'
+  concept: DEFINITION
+  test: BOOLEAN
+  level: SPECIAL_CATEGORIES
+  layer: CONDITION
+  part_of: [GDPR-9-1-2]
+- id: GDPR-9-1-2-2
+  provision: GDPR 9(1)(2)
+  summary: 'Special category: data revealing political opinions'
+  concept: DEFINITION
+  test: BOOLEAN
+  level: SPECIAL_CATEGORIES
+  layer: CONDITION
+  part_of: [GDPR-9-1-2]
+- id: GDPR-9-1-2-3
+  provision: GDPR 9(1)(3)
+  summary: 'Special category: data revealing religious or philosophical beliefs'
+  concept: DEFINITION
+  test: BOOLEAN
+  level: SPECIAL_CATEGORIES
+  layer: CONDITION
+  part_of: [GDPR-9-1-2]
+- id: GDPR-9-1-2-4
+  provision: GDPR 9(1)(4)
+  summary: 'Special category: data revealing trade union membership'
+  concept: DEFINITION
+  test: BOOLEAN
+  level: SPECIAL_CATEGORIES
+  layer: CONDITION
+  part_of: [GDPR-9-1-2]
+- id: GDPR-9-1-2-5
+  provision: GDPR 9(1)(5)
+  summary: 'Special category: genetic data'
+  concept: DEFINITION
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: CONDITION
+  cites: [GDPR-4-13]
+  part_of: [GDPR-9-1-2]
+- id: GDPR-9-1-2-6
+  provision: GDPR 9(1)(6)
+  summary: 'Special category: biometric data for the purpose of uniquely identifying a natural person'
+  concept: DEFINITION
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: CONDITION
+  cites: [GDPR-4-14]
+  part_of: [GDPR-9-1-2]
+- id: GDPR-9-1-2-7
+  provision: GDPR 9(1)(7)
+  summary: 'Special category: data concerning health'
+  concept: DEFINITION
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: CONDITION
+  cites: [GDPR-4-15]
+  part_of: [GDPR-9-1-2]
+- id: GDPR-9-1-2-8
+  provision: GDPR 9(1)(8)
+  summary: 'Special category: data concerning a natural person''s sex life or sexual orientation'
+  concept: DEFINITION
+  test: BOOLEAN
+  level: SPECIAL_CATEGORIES
+  layer: CONDITION
+  part_of: [GDPR-9-1-2]
+- id: GDPR-9-2-a
+  provision: GDPR 9(2)(a)
+  summary: 'Exception: explicit consent of the data subject for one or more specified purposes'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-9-1-1]
+- id: GDPR-9-2-a-2
+  provision: GDPR 9(2)(a)
+  summary: Consent cannot lift the prohibition where Union or Member State law so provides
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SPECIAL_CATEGORIES
+  layer: PROPERTY
+  addressee: NOT_STATED
+  limits: [GDPR-9-2-a]
+- id: GDPR-9-2-b
+  provision: GDPR 9(2)(b)
+  summary: 'Exception: employment, social security and social protection obligations and rights, authorised by law or collective agreement with safeguards'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-9-1-1]
+- id: GDPR-9-2-c
+  provision: GDPR 9(2)(c)
+  summary: 'Exception: vital interests, where the data subject is physically or legally incapable of consenting'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-9-1-1]
+- id: GDPR-9-2-d
+  provision: GDPR 9(2)(d)
+  summary: 'Exception: not-for-profit body with a political, philosophical, religious or trade union aim, with safeguards'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-9-2-d-1, GDPR-9-2-d-2]
+  exception_to: [GDPR-9-1-1]
+- {id: GDPR-9-2-d-1, provision: GDPR 9(2)(d), summary: 'Body exception: processing relates solely to members, former members or persons in regular contact with the body', concept: REQUIREMENT, test: BOOLEAN, level: SPECIAL_CATEGORIES, layer: CONDITION, addressee: NOT_STATED}
+- {id: GDPR-9-2-d-2, provision: GDPR 9(2)(d), summary: 'Body exception: data are not disclosed outside the body without the consent of the data subjects', concept: REQUIREMENT, test: BOOLEAN, level: SPECIAL_CATEGORIES, layer: CONDITION, addressee: NOT_STATED}
+- id: GDPR-9-2-e
+  provision: GDPR 9(2)(e)
+  summary: 'Exception: data manifestly made public by the data subject'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-9-1-1]
+- id: GDPR-9-2-f
+  provision: GDPR 9(2)(f)
+  summary: 'Exception: establishment, exercise or defence of legal claims, or courts acting in their judicial capacity'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-9-1-1]
+- id: GDPR-9-2-g
+  provision: GDPR 9(2)(g)
+  summary: 'Exception: substantial public interest, on the basis of proportionate Union or Member State law with suitable safeguards'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-9-1-1]
+- id: GDPR-9-2-h
+  provision: GDPR 9(2)(h)
+  summary: 'Exception: preventive or occupational medicine, diagnosis, health or social care, on the basis of law or a contract with a health professional'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-9-3]
+  exception_to: [GDPR-9-1-1]
+- id: GDPR-9-2-i
+  provision: GDPR 9(2)(i)
+  summary: 'Exception: public interest in public health, on the basis of law providing suitable measures, in particular professional secrecy'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-9-1-1]
+- id: GDPR-9-2-j
+  provision: GDPR 9(2)(j)
+  summary: 'Exception: archiving in the public interest, scientific or historical research or statistics, on the basis of law (art. 89(1))'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SPECIAL_CATEGORIES
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-9-1-1]
+- {id: GDPR-9-3, provision: GDPR 9(3), summary: Health-related processing under 9(2)(h) is by or under the responsibility of a professional bound by professional secrecy, concept: REQUIREMENT, test: BOOLEAN, level: SPECIAL_CATEGORIES, layer: CONDITION, addressee: NOT_STATED}
+- {id: FACT-10-1, provision: GDPR 10, summary: 'Personal data relate to criminal convictions and offences or related security measures, processed under art. 6(1)', concept: FACT, test: BOOLEAN, level: SPECIAL_CATEGORIES, layer: CONDITION}
+- id: GDPR-10-1
+  provision: GDPR 10
+  summary: 'Criminal conviction data: processed only under the control of official authority, or when authorised by law with appropriate safeguards'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SPECIAL_CATEGORIES
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [FACT-10-1]
+- {id: GDPR-10-2, provision: GDPR 10, summary: Any comprehensive register of criminal convictions is kept only under the control of official authority, concept: REQUIREMENT, test: BOOLEAN, level: SPECIAL_CATEGORIES, layer: CORE, addressee: NOT_STATED}
+- {id: FACT-11-1, provision: GDPR 11(1), summary: 'The purposes of processing do not, or no longer, require the identification of the data subject', concept: FACT, test: ASSESSMENT, level: NO_IDENTIFICATION, layer: CONDITION}
+- {id: FACT-11-2, provision: GDPR 11(2), summary: The controller demonstrates that it is not in a position to identify the data subject, concept: FACT, test: PARTLY, level: NO_IDENTIFICATION, layer: CONDITION}
+- {id: FACT-11-3, provision: GDPR 11(2), summary: 'The data subject, for the purpose of exercising their rights under arts 15 to 20, provides additional information enabling their identification', concept: FACT, test: BOOLEAN, level: NO_IDENTIFICATION, layer: CONDITION}
+- id: GDPR-11-1
+  provision: GDPR 11(1)
+  summary: Controller is not obliged to keep, acquire or process additional information to identify the data subject solely to comply with the Regulation
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: NO_IDENTIFICATION
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-11-1]
+- id: GDPR-11-2-1
+  provision: GDPR 11(2)
+  summary: Controller informs the data subject that it cannot identify them, if possible
+  concept: REQUIREMENT
+  test: PARTLY
+  level: NO_IDENTIFICATION
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-11-2, FACT-11-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-11-2-2
+  provision: GDPR 11(2)
+  summary: Arts 15 to 20 do not apply
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: NO_IDENTIFICATION
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  applies_if_all: [FACT-11-2, FACT-11-1]
+  exception_to: [GDPR-15-1-1, GDPR-15-3-1, GDPR-16-1, GDPR-17-1-1, GDPR-18-1, GDPR-19-1, GDPR-20-1-1, GDPR-15-1-2, GDPR-15-2, GDPR-16-2, GDPR-17-2-1, GDPR-18-2-1, GDPR-18-3, GDPR-19-3, GDPR-20-1-2]
+- id: GDPR-11-2-3
+  provision: GDPR 11(2)
+  summary: Arts 15 to 20 apply again if the data subject provides additional information enabling identification
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: NO_IDENTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  applies_if_all: [FACT-11-3]
+  limits: [GDPR-11-2-2]
+- id: GDPR-12-1-1
+  provision: GDPR 12(1)
+  summary: Provide the information of arts 13-14 and communications of arts 15-22 and 34 in a concise, transparent, intelligible and easily accessible form, in clear and plain language
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-12-1-2
+  provision: GDPR 12(1)
+  summary: Particular care for information addressed specifically to a child
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  addressee: CONTROLLER
+  limits: [GDPR-12-1-1]
+- id: GDPR-12-1-3
+  provision: GDPR 12(1)
+  summary: Information is provided in writing or by other means, including electronic means where appropriate
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  addressee: CONTROLLER
+  form: [WRITTEN, ELECTRONIC]
+  limits: [GDPR-12-1-1]
+- id: GDPR-12-1-4
+  provision: GDPR 12(1)
+  summary: On request of the data subject, information may be given orally if identity is proven by other means
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  addressee: CONTROLLER
+  form: ORAL
+  trigger: REQUEST_OF_DATA_SUBJECT
+  limits: [GDPR-12-1-3]
+- id: GDPR-12-2-1
+  provision: GDPR 12(2)
+  summary: Facilitate the exercise of the data subject's rights under arts 15-22
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: CORE
+  addressee: CONTROLLER
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-12-2-2
+  provision: GDPR 12(2)
+  summary: Where the data subject provides additional information enabling identification (art. 11(2)), do not refuse to act on a request under arts 15-22
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-11-1, FACT-11-3]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-12-2-3
+  provision: GDPR 12(2)
+  summary: Refusal allowed if the controller still demonstrates that it is not in a position to identify the data subject
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  applies_if_all: [FACT-11-2]
+  exception_to: [GDPR-12-2-2]
+- {id: FACT-12-3, provision: GDPR 12(3), summary: The controller extends the period for answering the request (complexity or number of requests), concept: FACT, test: ASSESSMENT, level: TRANSPARENCY_AND_MODALITIES, layer: CONDITION}
+- id: GDPR-12-3-1
+  provision: GDPR 12(3)
+  summary: Provide the data subject with information on the action taken on a request under arts 15-22
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: CORE
+  addressee: CONTROLLER
+  trigger: REQUEST_OF_DATA_SUBJECT
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-12-3-2
+  provision: GDPR 12(3)
+  summary: Without undue delay
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits: [GDPR-12-3-1]
+- id: GDPR-12-3-3
+  provision: GDPR 12(3)
+  summary: In any event within one month of receipt of the request
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: 1 MONTH
+  deadline_start: RECEIPT_OF_REQUEST
+  limits: [GDPR-12-3-1]
+- id: GDPR-12-3-4
+  provision: GDPR 12(3)
+  summary: Period may be extended by two further months where necessary, given the complexity and number of requests
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  deadline: 2 MONTHS
+  deadline_start: EXPIRY_OF_FIRST_MONTH
+  applies_if_all: [FACT-12-3]
+  exception_to: [GDPR-12-3-3]
+- id: GDPR-12-3-5
+  provision: GDPR 12(3)
+  summary: Inform the data subject of the extension within one month of receipt, with the reasons for the delay
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: CORE
+  addressee: CONTROLLER
+  deadline: 1 MONTH
+  deadline_start: RECEIPT_OF_REQUEST
+  applies_if_all: [FACT-12-3]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-12-3-6
+  provision: GDPR 12(3)
+  summary: If the request is made electronically, answer electronically where possible, unless the data subject requests otherwise
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  addressee: CONTROLLER
+  form: ELECTRONIC
+  limits: [GDPR-12-3-1]
+- {id: FACT-12-4, provision: GDPR 12(4), summary: The controller does not take action on the request, concept: FACT, test: BOOLEAN, level: TRANSPARENCY_AND_MODALITIES, layer: CONDITION}
+- id: GDPR-12-4-1
+  provision: GDPR 12(4)
+  summary: Inform the data subject that no action is taken
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-12-4]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-12-4-2
+  provision: GDPR 12(4)
+  summary: Without delay and at the latest within one month of receipt of the request
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: 1 MONTH
+  deadline_start: RECEIPT_OF_REQUEST
+  limits: [GDPR-12-4-1]
+- id: GDPR-12-4-3
+  provision: GDPR 12(4)
+  summary: The notice states the reasons for not taking action
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  part_of: [GDPR-12-4-1]
+- id: GDPR-12-4-4
+  provision: GDPR 12(4)
+  summary: The notice states the possibility of lodging a complaint with a supervisory authority and seeking a judicial remedy
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  part_of: [GDPR-12-4-1]
+- {id: FACT-12-5, provision: GDPR 12(5), summary: 'The requests are manifestly unfounded or excessive, in particular because of their repetitive character', concept: FACT, test: ASSESSMENT, level: TRANSPARENCY_AND_MODALITIES, layer: CONDITION}
+- id: GDPR-12-5-1
+  provision: GDPR 12(5)
+  summary: Information, communications and actions under arts 13-22 and 34 are free of charge
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: CORE
+  addressee: CONTROLLER
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-12-5-2
+  provision: GDPR 12(5)(a)
+  summary: May charge a reasonable fee that takes the administrative costs into account
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  alternative_to: [GDPR-12-5-3]
+  applies_if_all: [FACT-12-5]
+  exception_to: [GDPR-12-5-1]
+- id: GDPR-12-5-3
+  provision: GDPR 12(5)(b)
+  summary: May refuse to act on the request
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  applies_if_all: [FACT-12-5]
+  exception_to: [GDPR-15-1-1, GDPR-15-3-1, GDPR-16-1, GDPR-17-1-1, GDPR-18-1, GDPR-20-1-1, GDPR-15-1-2, GDPR-16-2, GDPR-20-1-2, GDPR-21-1-2, GDPR-21-3, GDPR-19-3]
+- id: GDPR-12-5-4
+  provision: GDPR 12(5)
+  summary: The controller bears the burden of demonstrating that the request is manifestly unfounded or excessive
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: PROPERTY
+  addressee: CONTROLLER
+  limits: [GDPR-12-5-2, GDPR-12-5-3]
+- {id: FACT-12-6, provision: GDPR 12(6), summary: The controller has reasonable doubts about the identity of the person making a request under arts 15-21, concept: FACT, test: ASSESSMENT, level: TRANSPARENCY_AND_MODALITIES, layer: CONDITION}
+- id: GDPR-12-6
+  provision: GDPR 12(6)
+  summary: May request additional information necessary to confirm the identity of the data subject
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSPARENCY_AND_MODALITIES
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-12-6]
+  sanctioned_by: [GDPR-83-5-b]
+- {id: GDPR-12-7, provision: GDPR 12(7), summary: Information under arts 13-14 may be combined with machine-readable standardised icons, concept: CONTROL_NAMED, test: PARTLY, level: TRANSPARENCY_AND_MODALITIES, layer: CONTROL, addressee: CONTROLLER}
+- {id: FACT-13-1, provision: GDPR 13(1), summary: Personal data are collected from the data subject, concept: FACT, test: BOOLEAN, level: INFORMATION_AND_ACCESS, layer: CONDITION}
+- {id: FACT-13-3, provision: GDPR 13(3), summary: The controller intends to process the data further for another purpose, concept: FACT, test: BOOLEAN, level: INFORMATION_AND_ACCESS, layer: CONDITION}
+- id: GDPR-13-1
+  provision: GDPR 13(1)
+  summary: At the time of collection from the data subject, provide the information of art. 13(1)
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-13-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-13-1-a
+  provision: GDPR 13(1)(a)
+  summary: 'Inform: Identity and contact details of the controller and, where applicable, of its representative'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-1]
+- id: GDPR-13-1-b
+  provision: GDPR 13(1)(b)
+  summary: 'Inform: Contact details of the data protection officer, where applicable'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-1]
+- id: GDPR-13-1-c
+  provision: GDPR 13(1)(c)
+  summary: 'Inform: Purposes of the processing and its legal basis'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-1]
+- id: GDPR-13-1-d
+  provision: GDPR 13(1)(d)
+  summary: 'Inform: Where art. 6(1)(f) applies: the legitimate interests pursued'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-1]
+- id: GDPR-13-1-e
+  provision: GDPR 13(1)(e)
+  summary: 'Inform: Recipients or categories of recipients, if any'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-1]
+- id: GDPR-13-1-f
+  provision: GDPR 13(1)(f)
+  summary: 'Inform: Where applicable: intended transfer to a third country or international organisation, adequacy decision or safeguards and how to obtain a copy'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-1]
+- id: GDPR-13-1-1
+  provision: GDPR 13(1)
+  summary: At the time when the personal data are obtained
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: AT_TIME_OF_COLLECTION
+  deadline_start: NOT_STATED
+  limits: [GDPR-13-1]
+- id: GDPR-13-2
+  provision: GDPR 13(2)
+  summary: At the time of collection, also provide the further information of art. 13(2) needed for fair and transparent processing
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-13-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-13-2-a
+  provision: GDPR 13(2)(a)
+  summary: 'Inform: Storage period or the criteria used to determine it'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-2]
+- id: GDPR-13-2-b
+  provision: GDPR 13(2)(b)
+  summary: 'Inform: Existence of the rights of access, rectification, erasure, restriction, objection and data portability'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-2]
+- id: GDPR-13-2-c
+  provision: GDPR 13(2)(c)
+  summary: 'Inform: Where based on consent: the right to withdraw consent at any time'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  applies_if_all: [FACT-7-1]
+  part_of: [GDPR-13-2]
+- id: GDPR-13-2-d
+  provision: GDPR 13(2)(d)
+  summary: 'Inform: Right to lodge a complaint with a supervisory authority'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-2]
+- id: GDPR-13-2-e
+  provision: GDPR 13(2)(e)
+  summary: 'Inform: Whether provision of the data is a statutory or contractual requirement, whether the data subject must provide it and the consequences of not doing so'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-2]
+- id: GDPR-13-2-f
+  provision: GDPR 13(2)(f)
+  summary: 'Inform: Existence of automated decision-making including profiling under art. 22(1) and (4), and in those cases meaningful information on the logic, significance and consequences'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-13-2]
+- id: GDPR-13-2-1
+  provision: GDPR 13(2)
+  summary: At the time when the personal data are obtained
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: AT_TIME_OF_COLLECTION
+  deadline_start: NOT_STATED
+  limits: [GDPR-13-2]
+- id: GDPR-13-3
+  provision: GDPR 13(3)
+  summary: Before further processing for another purpose, inform the data subject of that purpose and of any relevant further information of art. 13(2)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-13-3]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-13-4
+  provision: GDPR 13(4)
+  summary: Art. 13(1)-(3) do not apply where and insofar as the data subject already has the information
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-13-1, GDPR-13-2, GDPR-13-3]
+- {id: FACT-14-1, provision: GDPR 14(1), summary: Personal data have not been obtained from the data subject, concept: FACT, test: BOOLEAN, level: INFORMATION_AND_ACCESS, layer: CONDITION}
+- {id: FACT-14-3-b, provision: GDPR 14(3)(b), summary: The data are to be used for communication with the data subject, concept: FACT, test: BOOLEAN, level: INFORMATION_AND_ACCESS, layer: CONDITION}
+- {id: FACT-14-3-c, provision: GDPR 14(3)(c), summary: Disclosure to another recipient is envisaged, concept: FACT, test: BOOLEAN, level: INFORMATION_AND_ACCESS, layer: CONDITION}
+- {id: FACT-14-4, provision: GDPR 14(4), summary: The controller intends to process the data further for another purpose, concept: FACT, test: BOOLEAN, level: INFORMATION_AND_ACCESS, layer: CONDITION}
+- id: GDPR-14-1
+  provision: GDPR 14(1)
+  summary: Where the data have not been obtained from the data subject, provide the information of art. 14(1)
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-14-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-14-1-a
+  provision: GDPR 14(1)(a)
+  summary: 'Inform: Identity and contact details of the controller and, where applicable, of its representative'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-1]
+- id: GDPR-14-1-b
+  provision: GDPR 14(1)(b)
+  summary: 'Inform: Contact details of the data protection officer, where applicable'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-1]
+- id: GDPR-14-1-c
+  provision: GDPR 14(1)(c)
+  summary: 'Inform: Purposes of the processing and its legal basis'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-1]
+- id: GDPR-14-1-d
+  provision: GDPR 14(1)(d)
+  summary: 'Inform: Categories of personal data concerned'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-1]
+- id: GDPR-14-1-e
+  provision: GDPR 14(1)(e)
+  summary: 'Inform: Recipients or categories of recipients, if any'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-1]
+- id: GDPR-14-1-f
+  provision: GDPR 14(1)(f)
+  summary: 'Inform: Where applicable: intended transfer to a recipient in a third country or international organisation, adequacy decision or safeguards and how to obtain a copy'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-1]
+- id: GDPR-14-2
+  provision: GDPR 14(2)
+  summary: Also provide the further information of art. 14(2) needed for fair and transparent processing
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-14-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-14-2-a
+  provision: GDPR 14(2)(a)
+  summary: 'Inform: Storage period or the criteria used to determine it'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-2]
+- id: GDPR-14-2-b
+  provision: GDPR 14(2)(b)
+  summary: 'Inform: Where art. 6(1)(f) applies: the legitimate interests pursued'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-2]
+- id: GDPR-14-2-c
+  provision: GDPR 14(2)(c)
+  summary: 'Inform: Existence of the rights of access, rectification, erasure, restriction, objection and data portability'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-2]
+- id: GDPR-14-2-d
+  provision: GDPR 14(2)(d)
+  summary: 'Inform: Where based on consent: the right to withdraw consent at any time'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  applies_if_all: [FACT-7-1]
+  part_of: [GDPR-14-2]
+- id: GDPR-14-2-e
+  provision: GDPR 14(2)(e)
+  summary: 'Inform: Right to lodge a complaint with a supervisory authority'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-2]
+- id: GDPR-14-2-f
+  provision: GDPR 14(2)(f)
+  summary: 'Inform: Source of the data and, if applicable, whether they come from publicly accessible sources'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-2]
+- id: GDPR-14-2-g
+  provision: GDPR 14(2)(g)
+  summary: 'Inform: Existence of automated decision-making including profiling under art. 22(1) and (4), and in those cases meaningful information on the logic, significance and consequences'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-14-2]
+- id: GDPR-14-3-a
+  provision: GDPR 14(3)(a)
+  summary: Within a reasonable period after obtaining the data, at the latest within one month
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: 1 MONTH
+  deadline_start: RECEIPT_OF_DATA
+  limits: [GDPR-14-1, GDPR-14-2]
+- id: GDPR-14-3-b
+  provision: GDPR 14(3)(b)
+  summary: 'If the data are used for communication with the data subject: at the latest at the first communication'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: AT_FIRST_COMMUNICATION
+  deadline_start: NOT_STATED
+  applies_if_all: [FACT-14-3-b]
+  limits: [GDPR-14-1, GDPR-14-2]
+- id: GDPR-14-3-c
+  provision: GDPR 14(3)(c)
+  summary: 'If disclosure to another recipient is envisaged: at the latest when the data are first disclosed'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: AT_FIRST_DISCLOSURE
+  deadline_start: NOT_STATED
+  applies_if_all: [FACT-14-3-c]
+  limits: [GDPR-14-1, GDPR-14-2]
+- id: GDPR-14-4
+  provision: GDPR 14(4)
+  summary: Before further processing for another purpose, inform the data subject of that purpose and of any relevant further information of art. 14(2)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-14-4]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-14-5-a
+  provision: GDPR 14(5)(a)
+  summary: Art. 14(1)-(4) do not apply where the data subject already has the information
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-14-1, GDPR-14-2, GDPR-14-4]
+- id: GDPR-14-5-b
+  provision: GDPR 14(5)(b)
+  summary: Art. 14(1)-(4) do not apply where informing is impossible, involves disproportionate effort, or would seriously impair the objectives of the processing
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: INFORMATION_AND_ACCESS
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-14-1, GDPR-14-2, GDPR-14-4]
+- id: GDPR-14-5-b-2
+  provision: GDPR 14(5)(b)
+  summary: In such cases take appropriate measures to protect the data subject's rights, freedoms and legitimate interests, including making the information public
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-14-5-b]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-14-5-c
+  provision: GDPR 14(5)(c)
+  summary: Art. 14(1)-(4) do not apply where Union or Member State law expressly lays down obtaining or disclosure and provides appropriate measures
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-14-1, GDPR-14-2, GDPR-14-4]
+- id: GDPR-14-5-d
+  provision: GDPR 14(5)(d)
+  summary: Art. 14(1)-(4) do not apply where the data must remain confidential under an obligation of professional secrecy
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-14-1, GDPR-14-2, GDPR-14-4]
+- {id: FACT-15-2, provision: GDPR 15(2), summary: Personal data are transferred to a third country or an international organisation, concept: FACT, test: BOOLEAN, level: INFORMATION_AND_ACCESS, layer: CONDITION}
+- {id: FACT-15-1, provision: GDPR 15(1), summary: Personal data concerning the data subject are being processed, concept: FACT, test: BOOLEAN, level: INFORMATION_AND_ACCESS, layer: CONDITION}
+- id: GDPR-15-1-1
+  provision: GDPR 15(1)
+  summary: Confirm to the data subject whether personal data concerning them are processed
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-15-1-2
+  provision: GDPR 15(1)
+  summary: 'Where data are processed: give access to the data and the information of art. 15(1)'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7, FACT-15-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-15-1-a
+  provision: GDPR 15(1)(a)
+  summary: 'Access answer contains: Purposes of the processing'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-15-1-2]
+- id: GDPR-15-1-b
+  provision: GDPR 15(1)(b)
+  summary: 'Access answer contains: Categories of personal data concerned'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-15-1-2]
+- id: GDPR-15-1-c
+  provision: GDPR 15(1)(c)
+  summary: 'Access answer contains: Recipients or categories of recipients, in particular in third countries or international organisations'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-15-1-2]
+- id: GDPR-15-1-d
+  provision: GDPR 15(1)(d)
+  summary: 'Access answer contains: Where possible, the storage period or the criteria used to determine it'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-15-1-2]
+- id: GDPR-15-1-e
+  provision: GDPR 15(1)(e)
+  summary: 'Access answer contains: Existence of the right to request rectification, erasure or restriction, or to object'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-15-1-2]
+- id: GDPR-15-1-f
+  provision: GDPR 15(1)(f)
+  summary: 'Access answer contains: Right to lodge a complaint with a supervisory authority'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-15-1-2]
+- id: GDPR-15-1-g
+  provision: GDPR 15(1)(g)
+  summary: 'Access answer contains: Where not collected from the data subject: any available information on the source'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  applies_if_all: [FACT-14-1]
+  part_of: [GDPR-15-1-2]
+- id: GDPR-15-1-h
+  provision: GDPR 15(1)(h)
+  summary: 'Access answer contains: Existence of automated decision-making including profiling under art. 22(1) and (4), and in those cases meaningful information on the logic, significance and consequences'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  part_of: [GDPR-15-1-2]
+- id: GDPR-15-2
+  provision: GDPR 15(2)
+  summary: 'Where data are transferred to a third country or international organisation: inform of the appropriate safeguards under art. 46'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-15-2]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-15-3-1
+  provision: GDPR 15(3)
+  summary: Provide a copy of the personal data undergoing processing
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7, FACT-15-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-15-3-2
+  provision: GDPR 15(3)
+  summary: For further copies requested by the data subject, may charge a reasonable fee based on administrative costs
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: INFORMATION_AND_ACCESS
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-12-5-1]
+- id: GDPR-15-3-3
+  provision: GDPR 15(3)
+  summary: If the request is made electronically, unless otherwise requested, the information is given in a commonly used electronic form
+  concept: REQUIREMENT
+  test: PARTLY
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  form: ELECTRONIC
+  limits: [GDPR-15-3-1]
+- id: GDPR-15-4
+  provision: GDPR 15(4)
+  summary: The right to a copy does not adversely affect the rights and freedoms of others
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: INFORMATION_AND_ACCESS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  limits: [GDPR-15-3-1]
+- id: GDPR-16-1
+  provision: GDPR 16
+  summary: Rectify inaccurate personal data of the data subject
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-16-2
+  provision: GDPR 16
+  summary: Complete incomplete personal data, taking the purposes into account, including by a supplementary statement
+  concept: REQUIREMENT
+  test: PARTLY
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-16-3
+  provision: GDPR 16
+  summary: Without undue delay
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: RECTIFICATION_AND_ERASURE
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits: [GDPR-16-1]
+- {id: FACT-17-1-a, provision: GDPR 17(1)(a), summary: 'Erasure ground: Data are no longer necessary for the purposes for which they were collected or processed', concept: FACT, test: ASSESSMENT, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-17-1-b, provision: GDPR 17(1)(b), summary: 'Erasure ground: Consent is withdrawn and there is no other legal ground for the processing', concept: FACT, test: PARTLY, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-17-1-c, provision: GDPR 17(1)(c), summary: 'Erasure ground: The data subject objects under art. 21(1) and there are no overriding legitimate grounds, or objects under art. 21(2)', concept: FACT, test: PARTLY, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-17-1-d, provision: GDPR 17(1)(d), summary: 'Erasure ground: The data have been unlawfully processed', concept: FACT, test: ASSESSMENT, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-17-1-e, provision: GDPR 17(1)(e), summary: 'Erasure ground: Erasure is required for compliance with a legal obligation under Union or Member State law', concept: FACT, test: BOOLEAN, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-17-1-f, provision: GDPR 17(1)(f), summary: 'Erasure ground: The data were collected in relation to information society services offered to a child (art. 8(1))', concept: FACT, test: PARTLY, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-17-2, provision: GDPR 17(2), summary: The controller has made the personal data public and must erase them under art. 17(1), concept: FACT, test: BOOLEAN, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- id: GDPR-17-1-1
+  provision: GDPR 17(1)
+  summary: Erase personal data where one of the six grounds applies
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_any: [FACT-17-1-a, FACT-17-1-b, FACT-17-1-c, FACT-17-1-d, FACT-17-1-e, FACT-17-1-f]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-17-1-2
+  provision: GDPR 17(1)
+  summary: Without undue delay
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: RECTIFICATION_AND_ERASURE
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits: [GDPR-17-1-1]
+- id: GDPR-17-2-1
+  provision: GDPR 17(2)
+  summary: Take reasonable steps, including technical measures, to inform controllers processing the data that the data subject requested erasure of links, copies or replications
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-17-2]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-17-2-2
+  provision: GDPR 17(2)
+  summary: Reasonable steps take account of available technology and cost of implementation
+  concept: CRITERION
+  test: ASSESSMENT
+  level: RECTIFICATION_AND_ERASURE
+  layer: ASSESSMENT
+  input_to: [GDPR-17-2-1]
+- id: GDPR-17-3-a
+  provision: GDPR 17(3)(a)
+  summary: 'Exception: exercising the right of freedom of expression and information'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-17-1-1, GDPR-17-2-1]
+- id: GDPR-17-3-b
+  provision: GDPR 17(3)(b)
+  summary: 'Exception: compliance with a legal obligation, or a task in the public interest or official authority'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-17-1-1, GDPR-17-2-1]
+- id: GDPR-17-3-c
+  provision: GDPR 17(3)(c)
+  summary: 'Exception: public interest in public health under art. 9(2)(h) and (i) and art. 9(3)'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-17-1-1, GDPR-17-2-1]
+- id: GDPR-17-3-d
+  provision: GDPR 17(3)(d)
+  summary: 'Exception: archiving, research or statistics, where erasure would render impossible or seriously impair the objectives (art. 89(1))'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-17-1-1, GDPR-17-2-1]
+- id: GDPR-17-3-e
+  provision: GDPR 17(3)(e)
+  summary: 'Exception: establishment, exercise or defence of legal claims'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-17-1-1, GDPR-17-2-1]
+- {id: FACT-18-1-a, provision: GDPR 18(1)(a), summary: 'Restriction ground: the data subject contests the accuracy, for a period enabling verification', concept: FACT, test: BOOLEAN, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-18-1-b, provision: GDPR 18(1)(b), summary: 'Restriction ground: processing is unlawful and the data subject opposes erasure and requests restriction instead', concept: FACT, test: BOOLEAN, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-18-1-c, provision: GDPR 18(1)(c), summary: 'Restriction ground: the controller no longer needs the data but the data subject needs them for legal claims', concept: FACT, test: PARTLY, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-18-1-d, provision: GDPR 18(1)(d), summary: 'Restriction ground: the data subject objected under art. 21(1), pending verification of the controller''s grounds', concept: FACT, test: BOOLEAN, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- id: GDPR-18-1
+  provision: GDPR 18(1)
+  summary: Restrict processing where one of the four grounds applies
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_any: [FACT-18-1-a, FACT-18-1-b, FACT-18-1-c, FACT-18-1-d]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-18-2-1
+  provision: GDPR 18(2)
+  summary: Restricted data are, apart from storage, processed only in the cases listed
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-18-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-18-2-a
+  provision: GDPR 18(2)
+  summary: Restricted data may be processed with the data subject's consent
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-18-2-1]
+- id: GDPR-18-2-b
+  provision: GDPR 18(2)
+  summary: Restricted data may be processed for the establishment, exercise or defence of legal claims
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-18-2-1]
+- id: GDPR-18-2-c
+  provision: GDPR 18(2)
+  summary: Restricted data may be processed for the protection of the rights of another natural or legal person
+  concept: REQUIREMENT
+  test: PARTLY
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-18-2-1]
+- id: GDPR-18-2-d
+  provision: GDPR 18(2)
+  summary: Restricted data may be processed for reasons of important public interest of the Union or a Member State
+  concept: REQUIREMENT
+  test: PARTLY
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-18-2-1]
+- id: GDPR-18-3
+  provision: GDPR 18(3)
+  summary: Inform the data subject before the restriction is lifted
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-18-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-19-1
+  provision: GDPR 19
+  summary: Communicate each rectification, erasure or restriction to each recipient to whom the data were disclosed
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_any: [GDPR-16-1, GDPR-17-1-1, GDPR-18-1, GDPR-16-2]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-19-2
+  provision: GDPR 19
+  summary: No communication if it proves impossible or involves disproportionate effort
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-19-1]
+- id: GDPR-19-3
+  provision: GDPR 19
+  summary: Inform the data subject about those recipients if the data subject requests it
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  sanctioned_by: [GDPR-83-5-b]
+- {id: FACT-20-1-a, provision: GDPR 20(1)(a), summary: Processing is based on consent (art. 6(1)(a) or 9(2)(a)) or on a contract (art. 6(1)(b)), concept: FACT, test: BOOLEAN, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- {id: FACT-20-1-b, provision: GDPR 20(1)(b), summary: Processing is carried out by automated means, concept: FACT, test: BOOLEAN, level: RECTIFICATION_AND_ERASURE, layer: CONDITION}
+- id: GDPR-20-1-1
+  provision: GDPR 20(1)
+  summary: Provide the data the data subject has provided in a structured, commonly used and machine-readable format
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-20-1-a, FACT-20-1-b]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-20-1-2
+  provision: GDPR 20(1)
+  summary: Allow the data subject to transmit those data to another controller without hindrance
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: RECTIFICATION_AND_ERASURE
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-20-1-a, FACT-20-1-b]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-20-2
+  provision: GDPR 20(2)
+  summary: Direct transmission from one controller to another, where technically feasible
+  concept: REQUIREMENT
+  test: PARTLY
+  level: RECTIFICATION_AND_ERASURE
+  layer: PROPERTY
+  addressee: CONTROLLER
+  limits: [GDPR-20-1-2]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-20-3
+  provision: GDPR 20(3)
+  summary: The right does not apply to processing necessary for a task in the public interest or in the exercise of official authority
+  concept: REQUIREMENT
+  test: PARTLY
+  level: RECTIFICATION_AND_ERASURE
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-20-1-1, GDPR-20-1-2]
+- id: GDPR-20-4
+  provision: GDPR 20(4)
+  summary: The right does not adversely affect the rights and freedoms of others
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: RECTIFICATION_AND_ERASURE
+  layer: PROPERTY
+  addressee: CONTROLLER
+  limits: [GDPR-20-1-1, GDPR-20-1-2]
+- {id: FACT-21-1, provision: GDPR 21(1), summary: 'The data subject objects, on grounds of their particular situation, to processing under art. 6(1)(e) or (f)', concept: FACT, test: BOOLEAN, level: OBJECTION_AND_AUTOMATED_DECISIONS, layer: CONDITION}
+- {id: FACT-21-2, provision: GDPR 21(2), summary: Personal data are processed for direct marketing purposes, concept: FACT, test: BOOLEAN, level: OBJECTION_AND_AUTOMATED_DECISIONS, layer: CONDITION}
+- {id: FACT-21-3, provision: GDPR 21(3), summary: The data subject objects to processing for direct marketing, concept: FACT, test: BOOLEAN, level: OBJECTION_AND_AUTOMATED_DECISIONS, layer: CONDITION}
+- id: GDPR-21-1-1
+  provision: GDPR 21(1)
+  summary: The data subject may object at any time, on grounds of their particular situation, to processing under art. 6(1)(e) or (f), including profiling
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: NOT_STATED
+  trigger: REQUEST_OF_DATA_SUBJECT
+  applies_if_any: [GDPR-6-1-e, GDPR-6-1-f]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-21-1-2
+  provision: GDPR 21(1)
+  summary: The controller no longer processes the data after the objection
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-21-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-21-1-3
+  provision: GDPR 21(1)
+  summary: Unless the controller demonstrates compelling legitimate grounds overriding the data subject's interests, or legal claims
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-21-1-2]
+- id: GDPR-21-2
+  provision: GDPR 21(2)
+  summary: The data subject may object at any time to processing for direct marketing, including related profiling
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: NOT_STATED
+  trigger: REQUEST_OF_DATA_SUBJECT
+  applies_if_all: [FACT-21-2]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-21-3
+  provision: GDPR 21(3)
+  summary: After an objection to direct marketing, the data are no longer processed for that purpose
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-21-3]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-21-4-1
+  provision: GDPR 21(4)
+  summary: Explicitly bring the right to object under art. 21(1) and (2) to the attention of the data subject
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: CONTROLLER
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-21-4-2
+  provision: GDPR 21(4)
+  summary: At the latest at the time of the first communication with the data subject
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: AT_FIRST_COMMUNICATION
+  deadline_start: NOT_STATED
+  limits: [GDPR-21-4-1]
+- id: GDPR-21-4-3
+  provision: GDPR 21(4)
+  summary: The right is presented clearly and separately from any other information
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: PROPERTY
+  part_of: [GDPR-21-4-1]
+- id: GDPR-21-5
+  provision: GDPR 21(5)
+  summary: For information society services, the data subject may object by automated means using technical specifications
+  concept: REQUIREMENT
+  test: PARTLY
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: NOT_STATED
+  form: ELECTRONIC
+  cites: [GDPR-4-25]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-21-6
+  provision: GDPR 21(6)
+  summary: The data subject may object to processing for scientific or historical research or statistics, unless necessary for a public interest task
+  concept: REQUIREMENT
+  test: PARTLY
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: NOT_STATED
+  trigger: REQUEST_OF_DATA_SUBJECT
+  sanctioned_by: [GDPR-83-5-b]
+- {id: GDPR-22-1-1, provision: GDPR 22(1), summary: 'Decision based solely on automated processing, including profiling, with legal effects or similarly significant effects', concept: ISSUE, test: ASSESSMENT, level: OBJECTION_AND_AUTOMATED_DECISIONS, layer: CONDITION}
+- id: GDPR-22-1-2
+  provision: GDPR 22(1)
+  summary: The data subject has the right not to be subject to such a decision
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-22-1-1]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-22-2-a
+  provision: GDPR 22(2)(a)
+  summary: 'Exception: the decision is necessary for entering into or performing a contract between the data subject and a controller'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-22-1-2]
+- id: GDPR-22-2-b
+  provision: GDPR 22(2)(b)
+  summary: 'Exception: the decision is authorised by Union or Member State law with suitable safeguards'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-22-1-2]
+- id: GDPR-22-2-c
+  provision: GDPR 22(2)(c)
+  summary: 'Exception: the decision is based on the data subject''s explicit consent'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-22-1-2]
+- id: GDPR-22-3-1
+  provision: GDPR 22(3)
+  summary: In the contract and consent cases, implement suitable measures to safeguard the data subject's rights, freedoms and legitimate interests
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_any: [GDPR-22-2-a, GDPR-22-2-c]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-22-3-a
+  provision: GDPR 22(3)
+  summary: 'Safeguard: right to obtain human intervention by the controller'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: PROPERTY
+  part_of: [GDPR-22-3-1]
+- id: GDPR-22-3-b
+  provision: GDPR 22(3)
+  summary: 'Safeguard: right to express a point of view'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: PROPERTY
+  part_of: [GDPR-22-3-1]
+- id: GDPR-22-3-c
+  provision: GDPR 22(3)
+  summary: 'Safeguard: right to contest the decision'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: PROPERTY
+  part_of: [GDPR-22-3-1]
+- id: GDPR-22-4-1
+  provision: GDPR 22(4)
+  summary: Decisions under art. 22(2) are not based on special categories of personal data
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [GDPR-9-1-2]
+  applies_if_any: [GDPR-22-2-a, GDPR-22-2-b, GDPR-22-2-c]
+  sanctioned_by: [GDPR-83-5-b]
+- id: GDPR-22-4-2
+  provision: GDPR 22(4)
+  summary: Unless art. 9(2)(a) or (g) applies and suitable safeguards are in place
+  concept: REQUIREMENT
+  test: PARTLY
+  level: OBJECTION_AND_AUTOMATED_DECISIONS
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  applies_if_any: [GDPR-9-2-a, GDPR-9-2-g]
+  exception_to: [GDPR-22-4-1]
+- id: GDPR-23-1
+  provision: GDPR 23(1)
+  summary: Union or Member State law may restrict the scope of arts 12-22, 34 and art. 5 where it respects the essence of rights and is necessary and proportionate for one of ten listed objectives
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: RESTRICTIONS
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-12-1-1, GDPR-15-1-1, GDPR-16-1, GDPR-17-1-1, GDPR-18-1, GDPR-19-1, GDPR-20-1-1, GDPR-21-1-2, GDPR-22-1-2, GDPR-34-1-1, GDPR-12-2-1, GDPR-12-3-1, GDPR-12-4-1, GDPR-12-5-1, GDPR-13-1, GDPR-13-2, GDPR-13-3, GDPR-14-1, GDPR-14-2, GDPR-14-4, GDPR-21-1-1, GDPR-21-2, GDPR-21-4-1, GDPR-5-1, GDPR-15-1-2, GDPR-15-2, GDPR-15-3-1, GDPR-16-2, GDPR-17-2-1, GDPR-18-2-1, GDPR-18-3, GDPR-19-3, GDPR-20-1-2]
+- id: GDPR-24-1-1
+  provision: GDPR 24(1)
+  summary: Implement appropriate technical and organisational measures to ensure and demonstrate that processing complies with the Regulation
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+- id: GDPR-24-1-2
+  provision: GDPR 24(1)
+  summary: Measures depend on the nature, scope, context and purposes of the processing
+  concept: CRITERION
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: ASSESSMENT
+  input_to: [GDPR-24-1-1]
+- id: GDPR-24-1-3
+  provision: GDPR 24(1)
+  summary: Measures depend on the risks of varying likelihood and severity for the rights and freedoms of natural persons
+  concept: RISK
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: ASSESSMENT
+  input_to: [GDPR-24-1-1]
+- id: GDPR-24-1-4
+  provision: GDPR 24(1)
+  summary: Measures are reviewed and updated where necessary
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  addressee: CONTROLLER
+  limits: [GDPR-24-1-1]
+- id: GDPR-24-2
+  provision: GDPR 24(2)
+  summary: Where proportionate, the measures include appropriate data protection policies
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-24-1-1]
+- id: GDPR-24-3
+  provision: GDPR 24(3)
+  summary: 'Optional: adherence to an approved code of conduct or certification mechanism as an element to demonstrate compliance'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: CONTROL
+  addressee: CONTROLLER
+  cites: [GDPR-40-1, GDPR-42-1]
+- id: GDPR-25-1-1
+  provision: GDPR 25(1)
+  summary: Implement appropriate technical and organisational measures, at the time of determining the means and at the time of processing, designed to implement the data protection principles and integrate the necessary safeguards
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  cites: [GDPR-5-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-25-1-2
+  provision: GDPR 25(1)
+  summary: Measures take account of the state of the art, the cost of implementation, the nature, scope, context and purposes of the processing and the risks to rights and freedoms
+  concept: CRITERION
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: ASSESSMENT
+  input_to: [GDPR-25-1-1]
+- id: GDPR-25-2-1
+  provision: GDPR 25(2)
+  summary: Implement measures ensuring that, by default, only the personal data necessary for each specific purpose are processed
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: CONTROL
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-25-2-2
+  provision: GDPR 25(2)
+  summary: The obligation covers the amount of data collected, the extent of processing, the storage period and accessibility
+  concept: REQUIREMENT
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-25-2-1]
+- id: GDPR-25-2-3
+  provision: GDPR 25(2)
+  summary: By default, data are not made accessible without the individual's intervention to an indefinite number of natural persons
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-25-2-1]
+- id: GDPR-25-3
+  provision: GDPR 25(3)
+  summary: 'Optional: an approved certification mechanism as an element to demonstrate compliance with art. 25(1)-(2)'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: CONTROL
+  addressee: CONTROLLER
+  cites: [GDPR-42-1]
+- id: FACT-26-1
+  provision: GDPR 26(1)
+  summary: Two or more controllers jointly determine the purposes and means of processing (joint controllers)
+  concept: FACT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CONDITION
+  cites: [GDPR-4-7]
+- id: GDPR-26-1-1
+  provision: GDPR 26(1)
+  summary: Joint controllers determine their respective responsibilities for compliance in a transparent manner, by an arrangement between them
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-26-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-26-1-2
+  provision: GDPR 26(1)
+  summary: The arrangement covers in particular the exercise of data subject rights and the duties to provide the information of arts 13-14
+  concept: REQUIREMENT
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-26-1-1]
+- id: GDPR-26-1-3
+  provision: GDPR 26(1)
+  summary: Unless, and in so far as, the responsibilities are determined by Union or Member State law
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-26-1-1]
+- id: GDPR-26-1-4
+  provision: GDPR 26(1)
+  summary: The arrangement may designate a contact point for data subjects
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-26-1-1]
+- id: GDPR-26-2-1
+  provision: GDPR 26(2)
+  summary: The arrangement duly reflects the respective roles and relationships of the joint controllers vis-a-vis the data subjects
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-26-1-1]
+- id: GDPR-26-2-2
+  provision: GDPR 26(2)
+  summary: The essence of the arrangement is made available to the data subject
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [FACT-26-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-26-3
+  provision: GDPR 26(3)
+  summary: Irrespective of the arrangement, the data subject may exercise their rights against each of the controllers
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: GENERAL_OBLIGATIONS
+  layer: CONSEQUENCE
+  limits: [GDPR-26-1-1]
+- id: GDPR-27-1
+  provision: GDPR 27(1)
+  summary: Where art. 3(2) applies, designate in writing a representative in the Union
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  form: WRITTEN
+  applies_if_any: [GDPR-3-2-a, GDPR-3-2-b]
+  cites: [GDPR-4-17]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-27-2-a
+  provision: GDPR 27(2)(a)
+  summary: 'Exception: processing that is occasional, not on a large scale of special categories or criminal data, and unlikely to result in a risk'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  exception_to: [GDPR-27-1]
+- id: GDPR-27-2-b
+  provision: GDPR 27(2)(b)
+  summary: 'Exception: a public authority or body'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  exception_to: [GDPR-27-1]
+- id: GDPR-27-3
+  provision: GDPR 27(3)
+  summary: The representative is established in a Member State where the data subjects concerned are
+  concept: REQUIREMENT
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-27-1]
+- id: GDPR-27-4
+  provision: GDPR 27(4)
+  summary: The representative is mandated to be addressed, in addition to or instead of the controller or processor, on all issues related to processing
+  concept: REQUIREMENT
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-27-1]
+- id: GDPR-27-5
+  provision: GDPR 27(5)
+  summary: The designation is without prejudice to legal actions against the controller or processor themselves
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: GENERAL_OBLIGATIONS
+  layer: CONSEQUENCE
+  limits: [GDPR-27-1]
+- id: FACT-28-1
+  provision: GDPR 28(1)
+  summary: Processing is to be carried out on behalf of a controller
+  concept: FACT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CONDITION
+  cites: [GDPR-4-8]
+- {id: FACT-28-2, provision: GDPR 28(2), summary: The controller's authorisation to engage another processor is general, concept: FACT, test: BOOLEAN, level: GENERAL_OBLIGATIONS, layer: CONDITION}
+- {id: FACT-28-4, provision: GDPR 28(4), summary: A processor engages another processor for specific processing activities on behalf of the controller, concept: FACT, test: BOOLEAN, level: GENERAL_OBLIGATIONS, layer: CONDITION}
+- id: GDPR-28-1
+  provision: GDPR 28(1)
+  summary: Use only processors that provide sufficient guarantees to implement appropriate measures so that processing meets the Regulation and protects data subjects' rights
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-28-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-28-2-1
+  provision: GDPR 28(2)
+  summary: Do not engage another processor without prior specific or general written authorisation of the controller
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: PROCESSOR
+  form: WRITTEN
+  applies_if_all: [GDPR-4-8]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-28-2-2
+  provision: GDPR 28(2)
+  summary: Under general authorisation, inform the controller of intended additions or replacements of processors, so that it can object
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: PROCESSOR
+  applies_if_all: [FACT-28-2]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-28-3-1
+  provision: GDPR 28(3)
+  summary: Processing by a processor is governed by a contract or other legal act binding the processor with regard to the controller
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all: [FACT-28-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-28-3-2
+  provision: GDPR 28(3)
+  summary: The contract sets out the subject-matter, duration, nature and purpose of the processing, the type of data, the categories of data subjects and the obligations and rights of the controller
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-a-1
+  provision: GDPR 28(3)(a)
+  summary: The processor processes the data only on documented instructions from the controller, including for transfers to third countries or international organisations
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-a-2
+  provision: GDPR 28(3)(a)
+  summary: Unless required by Union or Member State law to which the processor is subject
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EXCEPTION
+  addressee: PROCESSOR
+  exception_to: [GDPR-28-3-a-1]
+- id: GDPR-28-3-a-3
+  provision: GDPR 28(3)(a)
+  summary: In that case, the processor informs the controller of the legal requirement before processing
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: PROCESSOR
+  applies_if_all: [GDPR-28-3-a-2]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-28-3-a-4
+  provision: GDPR 28(3)(a)
+  summary: Unless that law prohibits the information on important grounds of public interest
+  concept: REQUIREMENT
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: EXCEPTION
+  addressee: PROCESSOR
+  exception_to: [GDPR-28-3-a-3]
+- id: GDPR-28-3-b
+  provision: GDPR 28(3)(b)
+  summary: The processor ensures that authorised persons are committed to confidentiality or under a statutory duty of confidentiality
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-c
+  provision: GDPR 28(3)(c)
+  summary: The processor takes all measures required by art. 32
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  cites: [GDPR-32-1-1]
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-d
+  provision: GDPR 28(3)(d)
+  summary: The processor respects the conditions for engaging another processor (art. 28(2) and (4))
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  cites: [GDPR-28-2-1, GDPR-28-4-1]
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-e
+  provision: GDPR 28(3)(e)
+  summary: The processor assists the controller, as far as possible, in responding to data subject requests under Chapter III
+  concept: REQUIREMENT
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-f
+  provision: GDPR 28(3)(f)
+  summary: The processor assists the controller in complying with arts 32 to 36
+  concept: REQUIREMENT
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-g-1
+  provision: GDPR 28(3)(g)
+  summary: At the controller's choice, the processor deletes or returns all the data after the end of the services, and deletes existing copies
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-g-2
+  provision: GDPR 28(3)(g)
+  summary: Unless Union or Member State law requires storage of the data
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EXCEPTION
+  addressee: PROCESSOR
+  exception_to: [GDPR-28-3-g-1]
+- id: GDPR-28-3-h-1
+  provision: GDPR 28(3)(h)
+  summary: The processor makes available all information necessary to demonstrate compliance and allows audits and inspections by the controller or its auditor
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  part_of: [GDPR-28-3-1]
+- id: GDPR-28-3-h-2
+  provision: GDPR 28(3)(h)
+  summary: The processor immediately informs the controller if, in its opinion, an instruction infringes data protection provisions
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  addressee: PROCESSOR
+  part_of: [GDPR-28-3-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-28-3-h-3
+  provision: GDPR 28(3)(h)
+  summary: Immediately
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  addressee: PROCESSOR
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits: [GDPR-28-3-h-2]
+- id: GDPR-28-4-1
+  provision: GDPR 28(4)
+  summary: Impose on the other processor, by contract or other legal act, the same data protection obligations as in the contract with the controller
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: PROCESSOR
+  applies_if_all: [FACT-28-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-28-4-2
+  provision: GDPR 28(4)
+  summary: The initial processor remains fully liable to the controller for the other processor's obligations
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: GENERAL_OBLIGATIONS
+  layer: CONSEQUENCE
+  applies_if_all: [FACT-28-4]
+- id: GDPR-28-5
+  provision: GDPR 28(5)
+  summary: 'Optional: adherence to an approved code of conduct or certification mechanism as an element to demonstrate sufficient guarantees'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: CONTROL
+  addressee: PROCESSOR
+  cites: [GDPR-40-1, GDPR-42-1]
+- {id: GDPR-28-6, provision: GDPR 28(6), summary: 'Optional: the contract may be based, in whole or in part, on standard contractual clauses', concept: CONTROL_NAMED, test: PARTLY, level: GENERAL_OBLIGATIONS, layer: CONTROL, addressee: NOT_STATED}
+- id: GDPR-28-9
+  provision: GDPR 28(9)
+  summary: The contract or other legal act is in writing, including in electronic form
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  addressee: NOT_STATED
+  form: [WRITTEN, ELECTRONIC]
+  limits: [GDPR-28-3-1]
+- id: GDPR-28-10
+  provision: GDPR 28(10)
+  summary: A processor that determines the purposes and means of processing is considered a controller in respect of that processing
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: GENERAL_OBLIGATIONS
+  layer: CONSEQUENCE
+  cites: [GDPR-4-7]
+- id: GDPR-29-1
+  provision: GDPR 29
+  summary: The processor and any person acting under the authority of the controller or processor with access to the data process them only on the controller's instructions
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: ANY_PERSON
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-29-2
+  provision: GDPR 29
+  summary: Unless required by Union or Member State law
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EXCEPTION
+  addressee: ANY_PERSON
+  exception_to: [GDPR-29-1]
+- id: GDPR-30-1-1
+  provision: GDPR 30(1)
+  summary: Controller keeps a record of processing activities under its responsibility
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-7]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-30-1-2
+  provision: GDPR 30(1)
+  summary: Where applicable, the controller's representative keeps the record
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  addressee: REPRESENTATIVE
+  applies_if_all: [GDPR-27-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-30-1-a
+  provision: GDPR 30(1)(a)
+  summary: Controller's record states name and contact details of the controller and, where applicable, the joint controller, representative and data protection officer
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-1-1]
+- id: GDPR-30-1-b
+  provision: GDPR 30(1)(b)
+  summary: Controller's record states the purposes of the processing
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-1-1]
+- id: GDPR-30-1-c
+  provision: GDPR 30(1)(c)
+  summary: Controller's record states categories of data subjects and of personal data
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-1-1]
+- id: GDPR-30-1-d
+  provision: GDPR 30(1)(d)
+  summary: Controller's record states categories of recipients, including in third countries or international organisations
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-1-1]
+- id: GDPR-30-1-e
+  provision: GDPR 30(1)(e)
+  summary: Controller's record states transfers to third countries or international organisations, identification and safeguards documentation, where applicable
+  concept: EVIDENCE
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-1-1]
+- id: GDPR-30-1-f
+  provision: GDPR 30(1)(f)
+  summary: Controller's record states time limits for erasure of the categories of data, where possible
+  concept: EVIDENCE
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-1-1]
+- id: GDPR-30-1-g
+  provision: GDPR 30(1)(g)
+  summary: Controller's record states a general description of the security measures, where possible
+  concept: EVIDENCE
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-1-1]
+- id: GDPR-30-2-1
+  provision: GDPR 30(2)
+  summary: Processor keeps a record of all categories of processing carried out on behalf of a controller
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  addressee: PROCESSOR
+  applies_if_all: [GDPR-4-8]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-30-2-2
+  provision: GDPR 30(2)
+  summary: Where applicable, the processor's representative keeps the record
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  addressee: REPRESENTATIVE
+  applies_if_all: [GDPR-27-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-30-2-a
+  provision: GDPR 30(2)(a)
+  summary: Processor's record states name and contact details of the processor, of each controller, of representatives and of the data protection officer
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-2-1]
+- id: GDPR-30-2-b
+  provision: GDPR 30(2)(b)
+  summary: Processor's record states the categories of processing carried out for each controller
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-2-1]
+- id: GDPR-30-2-c
+  provision: GDPR 30(2)(c)
+  summary: Processor's record states transfers to third countries or international organisations, identification and safeguards documentation, where applicable
+  concept: EVIDENCE
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-2-1]
+- id: GDPR-30-2-d
+  provision: GDPR 30(2)(d)
+  summary: Processor's record states a general description of the security measures, where possible
+  concept: EVIDENCE
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: EVIDENCE
+  part_of: [GDPR-30-2-1]
+- id: GDPR-30-3
+  provision: GDPR 30(3)
+  summary: The records are in writing, including in electronic form
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  addressee: CONTROLLER_PROCESSOR
+  form: [WRITTEN, ELECTRONIC]
+  limits: [GDPR-30-1-1, GDPR-30-2-1]
+- id: GDPR-30-4
+  provision: GDPR 30(4)
+  summary: Make the record available to the supervisory authority on request
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  trigger: REQUEST_NOT_STATED
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-30-5-1
+  provision: GDPR 30(5)
+  summary: 'Exempt: enterprise or organisation employing fewer than 250 persons'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  threshold: FEWER_THAN 250 PERSONS
+  cites: [GDPR-4-18]
+  exception_to: [GDPR-30-1-1, GDPR-30-2-1]
+- id: GDPR-30-5-2
+  provision: GDPR 30(5)
+  summary: No exemption if the processing is likely to result in a risk, is not occasional, or includes special categories or criminal conviction data
+  concept: REQUIREMENT
+  test: PARTLY
+  level: GENERAL_OBLIGATIONS
+  layer: PROPERTY
+  addressee: CONTROLLER_PROCESSOR
+  threshold: FEWER_THAN 250 PERSONS
+  applies_if_any: [GDPR-30-5-2-a, GDPR-30-5-2-b, GDPR-9-1-2, FACT-10-1]
+  limits: [GDPR-30-5-1]
+- {id: GDPR-30-5-2-a, provision: GDPR 30(5), summary: Processing is likely to result in a risk to the rights and freedoms of data subjects, concept: RISK, test: ASSESSMENT, level: GENERAL_OBLIGATIONS, layer: ASSESSMENT}
+- {id: GDPR-30-5-2-b, provision: GDPR 30(5), summary: Processing is not occasional, concept: REQUIREMENT, test: ASSESSMENT, level: GENERAL_OBLIGATIONS, layer: CONDITION, addressee: NOT_STATED}
+- id: GDPR-31
+  provision: GDPR 31
+  summary: Cooperate, on request, with the supervisory authority in the performance of its tasks
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: GENERAL_OBLIGATIONS
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  trigger: REQUEST_NOT_STATED
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-32-1-1
+  provision: GDPR 32(1)
+  summary: Implement appropriate technical and organisational measures to ensure a level of security appropriate to the risk
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-4-7, GDPR-4-8]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-32-1-2
+  provision: GDPR 32(1)
+  summary: Measures take account of the state of the art, the costs of implementation and the nature, scope, context and purposes of the processing
+  concept: CRITERION
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: ASSESSMENT
+  input_to: [GDPR-32-1-1]
+- id: GDPR-32-1-3
+  provision: GDPR 32(1)
+  summary: Measures take account of the risk of varying likelihood and severity for the rights and freedoms of natural persons
+  concept: RISK
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: ASSESSMENT
+  input_to: [GDPR-32-1-1]
+- id: GDPR-32-1-a
+  provision: GDPR 32(1)(a)
+  summary: 'Security measure, as appropriate: Pseudonymisation and encryption of personal data'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  cites: [GDPR-4-5]
+  example_of: [GDPR-32-1-1]
+- id: GDPR-32-1-b
+  provision: GDPR 32(1)(b)
+  summary: 'Security measure, as appropriate: Ability to ensure the ongoing confidentiality, integrity, availability and resilience of systems and services'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  example_of: [GDPR-32-1-1]
+- id: GDPR-32-1-c
+  provision: GDPR 32(1)(c)
+  summary: 'Security measure, as appropriate: Ability to restore availability of and access to the data in a timely manner after an incident'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  example_of: [GDPR-32-1-1]
+- id: GDPR-32-1-d
+  provision: GDPR 32(1)(d)
+  summary: 'Security measure, as appropriate: Process for regularly testing, assessing and evaluating the effectiveness of the measures'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  example_of: [GDPR-32-1-1]
+- id: GDPR-32-2
+  provision: GDPR 32(2)
+  summary: In assessing the level of security, account is taken of the risks from accidental or unlawful destruction, loss, alteration, unauthorised disclosure of or access to data
+  concept: RISK
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: ASSESSMENT
+  cites: [GDPR-4-12]
+  input_to: [GDPR-32-1-1]
+- id: GDPR-32-3
+  provision: GDPR 32(3)
+  summary: 'Optional: adherence to an approved code of conduct or certification mechanism as an element to demonstrate compliance with art. 32(1)'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  cites: [GDPR-40-1, GDPR-42-1]
+- id: GDPR-32-4-1
+  provision: GDPR 32(4)
+  summary: Take steps to ensure that persons acting under the authority of the controller or processor with access to the data process them only on the controller's instructions
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-32-4-2
+  provision: GDPR 32(4)
+  summary: Unless required to do so by Union or Member State law
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  exception_to: [GDPR-32-4-1]
+- id: FACT-33-1
+  provision: GDPR 33(1)
+  summary: A personal data breach is likely to result in a risk to the rights and freedoms of natural persons
+  concept: FACT
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CONDITION
+  cites: [GDPR-4-12]
+- id: GDPR-33-1-1
+  provision: GDPR 33(1)
+  summary: Notify the personal data breach to the competent supervisory authority
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-12, FACT-33-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-33-1-2
+  provision: GDPR 33(1)
+  summary: Without undue delay and, where feasible, not later than 72 hours after becoming aware of the breach
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: 72 HOURS
+  deadline_start: AWARENESS_OF_BREACH
+  limits: [GDPR-33-1-1]
+- id: GDPR-33-1-3
+  provision: GDPR 33(1)
+  summary: If notification is not made within 72 hours, it is accompanied by reasons for the delay
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  addressee: CONTROLLER
+  limits: [GDPR-33-1-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-33-2-1
+  provision: GDPR 33(2)
+  summary: Processor notifies the controller of a personal data breach
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CORE
+  addressee: PROCESSOR
+  applies_if_all: [GDPR-4-12]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-33-2-2
+  provision: GDPR 33(2)
+  summary: Without undue delay after becoming aware of the breach
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  addressee: PROCESSOR
+  deadline: UNDEFINED
+  deadline_start: AWARENESS_OF_BREACH
+  limits: [GDPR-33-2-1]
+- id: GDPR-33-3-1
+  provision: GDPR 33(3)
+  summary: The notification contains at least the items listed in art. 33(3)(a)-(d)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-33-1-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-33-3-a
+  provision: GDPR 33(3)(a)
+  summary: 'Notification content: Describe the nature of the breach, with categories and approximate numbers of data subjects and records concerned where possible'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  part_of: [GDPR-33-3-1]
+- id: GDPR-33-3-b
+  provision: GDPR 33(3)(b)
+  summary: 'Notification content: Communicate the name and contact details of the data protection officer or other contact point'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  part_of: [GDPR-33-3-1]
+- id: GDPR-33-3-c
+  provision: GDPR 33(3)(c)
+  summary: 'Notification content: Describe the likely consequences of the breach'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  part_of: [GDPR-33-3-1]
+- id: GDPR-33-3-d
+  provision: GDPR 33(3)(d)
+  summary: 'Notification content: Describe the measures taken or proposed to address the breach, including mitigation'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  part_of: [GDPR-33-3-1]
+- id: GDPR-33-4
+  provision: GDPR 33(4)
+  summary: Where not possible to provide all information at the same time, it may be provided in phases without undue further delay
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits: [GDPR-33-3-1]
+- id: GDPR-33-5-1
+  provision: GDPR 33(5)
+  summary: 'Document any personal data breaches: facts, effects and remedial action taken'
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: EVIDENCE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-12]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-33-5-2
+  provision: GDPR 33(5)
+  summary: The documentation enables the supervisory authority to verify compliance with art. 33
+  concept: CRITERION
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: ASSESSMENT
+  input_to: [GDPR-33-5-1]
+- {id: FACT-34-1, provision: GDPR 34(1), summary: The personal data breach is likely to result in a high risk to the rights and freedoms of natural persons, concept: FACT, test: ASSESSMENT, level: SECURITY_OF_PERSONAL_DATA, layer: CONDITION}
+- id: GDPR-34-1-1
+  provision: GDPR 34(1)
+  summary: Communicate the personal data breach to the data subject
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-4-12, FACT-34-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-34-1-2
+  provision: GDPR 34(1)
+  summary: Without undue delay
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits: [GDPR-34-1-1]
+- id: GDPR-34-2-1
+  provision: GDPR 34(2)
+  summary: The communication describes the nature of the breach in clear and plain language
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  part_of: [GDPR-34-1-1]
+- id: GDPR-34-2-2
+  provision: GDPR 34(2)
+  summary: The communication contains at least the information of art. 33(3)(b), (c) and (d)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: PROPERTY
+  cites: [GDPR-33-3-b, GDPR-33-3-c, GDPR-33-3-d]
+  part_of: [GDPR-34-1-1]
+- id: GDPR-34-3-a
+  provision: GDPR 34(3)(a)
+  summary: 'Exception: appropriate protection measures (e.g. encryption) were applied to the affected data, rendering them unintelligible to unauthorised persons'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-34-1-1]
+- id: GDPR-34-3-b
+  provision: GDPR 34(3)(b)
+  summary: 'Exception: subsequent measures ensure the high risk is no longer likely to materialise'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-34-1-1]
+- id: GDPR-34-3-c-1
+  provision: GDPR 34(3)(c)
+  summary: 'Exception: the communication would involve disproportionate effort'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-34-1-1]
+- id: GDPR-34-3-c-2
+  provision: GDPR 34(3)(c)
+  summary: In that case, make a public communication or similar measure informing data subjects in an equally effective manner
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: SECURITY_OF_PERSONAL_DATA
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-34-3-c-1]
+  sanctioned_by: [GDPR-83-4-a]
+- {id: FACT-35-1, provision: GDPR 35(1), summary: 'A type of processing, in particular using new technologies, is likely to result in a high risk to the rights and freedoms of natural persons', concept: FACT, test: ASSESSMENT, level: IMPACT_ASSESSMENT, layer: CONDITION}
+- id: GDPR-35-1-1
+  provision: GDPR 35(1)
+  summary: Prior to the processing, carry out an assessment of the impact of the envisaged processing on the protection of personal data
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-35-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-35-1-2
+  provision: GDPR 35(1)
+  summary: Taking into account the nature, scope, context and purposes of the processing
+  concept: CRITERION
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: ASSESSMENT
+  input_to: [FACT-35-1]
+- id: GDPR-35-1-3
+  provision: GDPR 35(1)
+  summary: A single assessment may address a set of similar processing operations presenting similar high risks
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: PROPERTY
+  part_of: [GDPR-35-1-1]
+- id: GDPR-35-2
+  provision: GDPR 35(2)
+  summary: Seek the advice of the data protection officer, where designated, when carrying out the assessment
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-35-1-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-35-3-a
+  provision: GDPR 35(3)(a)
+  summary: 'Impact assessment is required in particular for: Systematic and extensive evaluation of personal aspects based on automated processing, including profiling, on which decisions with legal or similarly significant effects are based'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: IMPACT_ASSESSMENT
+  layer: PROPERTY
+  addressee: CONTROLLER
+  cites: [GDPR-22-1-1]
+  example_of: [GDPR-35-1-1]
+- id: GDPR-35-3-b
+  provision: GDPR 35(3)(b)
+  summary: 'Impact assessment is required in particular for: Large-scale processing of special categories of data or of criminal conviction and offence data'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: IMPACT_ASSESSMENT
+  layer: PROPERTY
+  addressee: CONTROLLER
+  cites: [GDPR-9-1-2, FACT-10-1]
+  example_of: [GDPR-35-1-1]
+- id: GDPR-35-3-c
+  provision: GDPR 35(3)(c)
+  summary: 'Impact assessment is required in particular for: Systematic monitoring of a publicly accessible area on a large scale'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: IMPACT_ASSESSMENT
+  layer: PROPERTY
+  addressee: CONTROLLER
+  example_of: [GDPR-35-1-1]
+- id: GDPR-35-7-1
+  provision: GDPR 35(7)
+  summary: The assessment contains at least the items listed in art. 35(7)(a)-(d)
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  addressee: CONTROLLER
+  part_of: [GDPR-35-1-1]
+- id: GDPR-35-7-a
+  provision: GDPR 35(7)(a)
+  summary: 'Assessment content: Systematic description of the envisaged processing operations and purposes, including any legitimate interest pursued'
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-35-7-1]
+- id: GDPR-35-7-b
+  provision: GDPR 35(7)(b)
+  summary: 'Assessment content: Assessment of the necessity and proportionality of the processing in relation to the purposes'
+  concept: EVIDENCE
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-35-7-1]
+- id: GDPR-35-7-c
+  provision: GDPR 35(7)(c)
+  summary: 'Assessment content: Assessment of the risks to the rights and freedoms of data subjects'
+  concept: EVIDENCE
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-35-7-1]
+- id: GDPR-35-7-d
+  provision: GDPR 35(7)(d)
+  summary: 'Assessment content: Measures envisaged to address the risks, including safeguards and security measures, demonstrating compliance'
+  concept: EVIDENCE
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-35-7-1]
+- id: GDPR-35-8
+  provision: GDPR 35(8)
+  summary: Compliance with approved codes of conduct is taken into due account in assessing the impact of the processing
+  concept: CRITERION
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: ASSESSMENT
+  cites: [GDPR-40-1]
+  input_to: [GDPR-35-7-c]
+- id: GDPR-35-9
+  provision: GDPR 35(9)
+  summary: Where appropriate, seek the views of data subjects or their representatives on the intended processing
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-35-1-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-35-10
+  provision: GDPR 35(10)
+  summary: Paragraphs 1 to 7 do not apply where processing under art. 6(1)(c) or (e) has a legal basis whose adoption was accompanied by a general impact assessment, unless Member States deem a new one necessary
+  concept: REQUIREMENT
+  test: PARTLY
+  level: IMPACT_ASSESSMENT
+  layer: EXCEPTION
+  addressee: CONTROLLER
+  exception_to: [GDPR-35-1-1]
+- id: GDPR-35-11
+  provision: GDPR 35(11)
+  summary: Where necessary, review whether processing is performed in accordance with the assessment, at least when the risk changes
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: IMPACT_ASSESSMENT
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-35-1-1]
+  sanctioned_by: [GDPR-83-4-a]
+- {id: FACT-36-1, provision: GDPR 36(1), summary: An impact assessment under art. 35 indicates that the processing would result in a high risk in the absence of mitigating measures by the controller, concept: FACT, test: ASSESSMENT, level: IMPACT_ASSESSMENT, layer: CONDITION}
+- id: GDPR-36-1
+  provision: GDPR 36(1)
+  summary: Consult the supervisory authority prior to the processing
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: CONDITION
+  addressee: CONTROLLER
+  applies_if_all: [FACT-36-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-36-3-1
+  provision: GDPR 36(3)
+  summary: When consulting, provide the supervisory authority with the items listed in art. 36(3)(a)-(f)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-36-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-36-3-a
+  provision: GDPR 36(3)(a)
+  summary: 'Consultation file: Responsibilities of the controller, joint controllers and processors, in particular within a group of undertakings, where applicable'
+  concept: EVIDENCE
+  test: PARTLY
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-36-3-1]
+- id: GDPR-36-3-b
+  provision: GDPR 36(3)(b)
+  summary: 'Consultation file: Purposes and means of the intended processing'
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-36-3-1]
+- id: GDPR-36-3-c
+  provision: GDPR 36(3)(c)
+  summary: 'Consultation file: Measures and safeguards provided to protect data subjects'' rights and freedoms'
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-36-3-1]
+- id: GDPR-36-3-d
+  provision: GDPR 36(3)(d)
+  summary: 'Consultation file: Contact details of the data protection officer, where applicable'
+  concept: EVIDENCE
+  test: PARTLY
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-36-3-1]
+- id: GDPR-36-3-e
+  provision: GDPR 36(3)(e)
+  summary: 'Consultation file: The impact assessment of art. 35'
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  cites: [GDPR-35-1-1]
+  part_of: [GDPR-36-3-1]
+- id: GDPR-36-3-f
+  provision: GDPR 36(3)(f)
+  summary: 'Consultation file: Any other information requested by the supervisory authority'
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: IMPACT_ASSESSMENT
+  layer: EVIDENCE
+  part_of: [GDPR-36-3-1]
+- id: GDPR-37-1
+  provision: GDPR 37(1)
+  summary: Designate a data protection officer in the cases of art. 37(1)(a)-(c)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1-a, GDPR-37-1-b, GDPR-37-1-c]
+  sanctioned_by: [GDPR-83-4-a]
+- {id: GDPR-37-1-a, provision: GDPR 37(1)(a), summary: 'Processing is carried out by a public authority or body, except courts acting in their judicial capacity', concept: FACT, test: BOOLEAN, level: DATA_PROTECTION_OFFICER, layer: CONDITION}
+- {id: GDPR-37-1-b, provision: GDPR 37(1)(b), summary: 'Core activities consist of processing operations which, by nature, scope or purposes, require regular and systematic monitoring of data subjects on a large scale', concept: FACT, test: ASSESSMENT, level: DATA_PROTECTION_OFFICER, layer: CONDITION}
+- id: GDPR-37-1-c
+  provision: GDPR 37(1)(c)
+  summary: Core activities consist of large-scale processing of special categories of data or of criminal conviction and offence data
+  concept: FACT
+  test: ASSESSMENT
+  level: DATA_PROTECTION_OFFICER
+  layer: CONDITION
+  cites: [GDPR-9-1-2, FACT-10-1]
+- id: GDPR-37-2
+  provision: GDPR 37(2)
+  summary: A group of undertakings may appoint a single data protection officer if easily accessible from each establishment
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: CONTROLLER_PROCESSOR
+  part_of: [GDPR-37-1]
+- id: GDPR-37-3
+  provision: GDPR 37(3)
+  summary: Public authorities or bodies may designate a single data protection officer for several of them, considering structure and size
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: CONTROLLER_PROCESSOR
+  part_of: [GDPR-37-1]
+- id: GDPR-37-4
+  provision: GDPR 37(4)
+  summary: In other cases, controllers, processors or their associations may, or where Union or Member State law requires shall, designate a data protection officer
+  concept: REQUIREMENT
+  test: PARTLY
+  level: DATA_PROTECTION_OFFICER
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-37-1]
+- id: GDPR-37-5
+  provision: GDPR 37(5)
+  summary: Designate the officer on the basis of professional qualities, in particular expert knowledge of data protection law and practices and ability to fulfil the art. 39 tasks
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-37-6
+  provision: GDPR 37(6)
+  summary: The officer may be a staff member or fulfil the tasks under a service contract
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: CONTROLLER_PROCESSOR
+  part_of: [GDPR-37-1]
+- id: GDPR-37-7-1
+  provision: GDPR 37(7)
+  summary: Publish the contact details of the data protection officer
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-37-7-2
+  provision: GDPR 37(7)
+  summary: Communicate the contact details of the data protection officer to the supervisory authority
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-38-1
+  provision: GDPR 38(1)
+  summary: Ensure the officer is involved, properly and in a timely manner, in all issues relating to the protection of personal data
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-38-2
+  provision: GDPR 38(2)
+  summary: Support the officer by providing the resources necessary, access to personal data and processing operations, and means to maintain expert knowledge
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-38-3-1
+  provision: GDPR 38(3)
+  summary: Ensure the officer receives no instructions regarding the exercise of the tasks
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-38-3-2
+  provision: GDPR 38(3)
+  summary: The officer is not dismissed or penalised for performing the tasks
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-38-3-3
+  provision: GDPR 38(3)
+  summary: The officer reports directly to the highest management level
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- {id: GDPR-38-4, provision: GDPR 38(4), summary: Data subjects may contact the officer on all issues related to the processing of their data and the exercise of their rights, concept: LEGAL_EFFECT, test: NONE, level: DATA_PROTECTION_OFFICER, layer: CONSEQUENCE}
+- id: GDPR-38-5
+  provision: GDPR 38(5)
+  summary: The officer is bound by secrecy or confidentiality concerning the tasks, in accordance with Union or Member State law
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: NOT_STATED
+  sanctioned_by: [GDPR-83-4-a]
+- {id: GDPR-38-6-1, provision: GDPR 38(6), summary: The officer may fulfil other tasks and duties, concept: REQUIREMENT, test: BOOLEAN, level: DATA_PROTECTION_OFFICER, layer: CORE, addressee: CONTROLLER_PROCESSOR}
+- id: GDPR-38-6-2
+  provision: GDPR 38(6)
+  summary: Ensure that other tasks and duties do not result in a conflict of interests
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: CONTROLLER_PROCESSOR
+  limits: [GDPR-38-6-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-39-1-1
+  provision: GDPR 39(1)
+  summary: The officer has at least the tasks listed in art. 39(1)(a)-(e)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_any: [GDPR-37-1, GDPR-37-4]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-39-1-a
+  provision: GDPR 39(1)(a)
+  summary: 'Officer task: Inform and advise the controller or processor and employees of their obligations'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-39-1-1]
+- id: GDPR-39-1-b
+  provision: GDPR 39(1)(b)
+  summary: 'Officer task: Monitor compliance, including assignment of responsibilities, awareness-raising, training and related audits'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-39-1-1]
+- id: GDPR-39-1-c
+  provision: GDPR 39(1)(c)
+  summary: 'Officer task: Provide advice on the impact assessment and monitor its performance'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-39-1-1]
+- id: GDPR-39-1-d
+  provision: GDPR 39(1)(d)
+  summary: 'Officer task: Cooperate with the supervisory authority'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-39-1-1]
+- id: GDPR-39-1-e
+  provision: GDPR 39(1)(e)
+  summary: 'Officer task: Act as contact point for the supervisory authority, including on prior consultation'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: DATA_PROTECTION_OFFICER
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-39-1-1]
+- id: GDPR-39-2
+  provision: GDPR 39(2)
+  summary: In performing the tasks, the officer has due regard to the risk associated with processing, taking into account nature, scope, context and purposes
+  concept: CRITERION
+  test: ASSESSMENT
+  level: DATA_PROTECTION_OFFICER
+  layer: ASSESSMENT
+  input_to: [GDPR-39-1-1]
+- id: GDPR-40-1
+  provision: GDPR 40
+  summary: Code of conduct specifying the application of the Regulation, prepared by an association or body representing categories of controllers or processors and approved by the supervisory authority
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: CODES_AND_CERTIFICATION
+  layer: CONTROL
+  addressee: NOT_STATED
+  cites: [GDPR-40-2]
+- id: GDPR-40-2
+  provision: GDPR 40(2)
+  summary: Associations and bodies representing categories of controllers or processors may prepare, amend or extend codes of conduct on the topics of art. 40(2)(a)-(k)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-40-1]
+- id: GDPR-40-4
+  provision: GDPR 40(4)
+  summary: A code of conduct contains mechanisms enabling the monitoring body to carry out mandatory monitoring of compliance by the controllers or processors applying it
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  cites: [GDPR-41-1]
+  part_of: [GDPR-40-1]
+- id: GDPR-40-5
+  provision: GDPR 40(5)
+  summary: A draft code, amendment or extension is submitted to the competent supervisory authority, which approves it if it provides sufficient appropriate safeguards
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-40-1]
+- id: GDPR-41-1
+  provision: GDPR 41(1)
+  summary: Compliance with a code may be monitored by a body with an appropriate level of expertise, accredited by the competent supervisory authority
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: CODES_AND_CERTIFICATION
+  layer: CONTROL
+  addressee: NOT_STATED
+  exception_to: [GDPR-41-6]
+  part_of: [GDPR-40-1]
+- id: GDPR-41-2
+  provision: GDPR 41(2)
+  summary: 'Accreditation criteria: demonstrated independence and expertise, procedures to assess eligibility and monitor compliance, complaint-handling procedures, and absence of conflict of interests'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: CODES_AND_CERTIFICATION
+  layer: ASSESSMENT
+  input_to: [GDPR-41-1]
+- id: GDPR-41-4
+  provision: GDPR 41(4)
+  summary: The monitoring body takes appropriate action in cases of infringement of the code, including suspension or exclusion, and informs the supervisory authority
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-41-1]
+  sanctioned_by: [GDPR-83-4-c]
+- id: GDPR-41-6
+  provision: GDPR 41(6)
+  summary: Art. 41 does not apply to processing carried out by public authorities and bodies
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: EXCEPTION
+  addressee: NOT_STATED
+  exception_to: [GDPR-41-1]
+- id: GDPR-42-1
+  provision: GDPR 42
+  summary: Data protection certification mechanism, seal or mark, issued by an accredited certification body or the competent supervisory authority, to demonstrate compliance of processing operations
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: CODES_AND_CERTIFICATION
+  layer: CONTROL
+  addressee: NOT_STATED
+  cites: [GDPR-42-3]
+- id: GDPR-42-3
+  provision: GDPR 42(3)
+  summary: Certification is voluntary and available via a transparent process
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-42-1]
+- id: GDPR-42-4
+  provision: GDPR 42(4)
+  summary: Certification does not reduce the responsibility of the controller or processor for compliance
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: CODES_AND_CERTIFICATION
+  layer: CONSEQUENCE
+  limits: [GDPR-42-1]
+- id: GDPR-42-6
+  provision: GDPR 42(6)
+  summary: The controller or processor submitting to certification provides the certification body or authority with all information and access necessary for the procedure
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_all: [GDPR-42-1]
+  sanctioned_by: [GDPR-83-4-a]
+- id: GDPR-42-7
+  provision: GDPR 42(7)
+  summary: Certification is issued for a maximum of three years and may be renewed under the same conditions
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-42-1]
+- id: GDPR-43-1
+  provision: GDPR 43(1)
+  summary: Certification bodies with an appropriate level of expertise, accredited by the competent supervisory authority or the national accreditation body, issue and renew certification
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-42-1]
+  sanctioned_by: [GDPR-83-4-b]
+- id: GDPR-43-2
+  provision: GDPR 43(2)
+  summary: 'Accreditation criteria: independence and expertise, respect of approved criteria, procedures for issuing, review and withdrawal, complaint-handling procedures, and absence of conflict of interests'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: CODES_AND_CERTIFICATION
+  layer: ASSESSMENT
+  input_to: [GDPR-43-1]
+- id: GDPR-43-4
+  provision: GDPR 43(4)
+  summary: Certification bodies are responsible for the proper assessment leading to certification or withdrawal, without prejudice to the controller's or processor's responsibility; accreditation lasts at most five years and may be renewed
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-43-1]
+  sanctioned_by: [GDPR-83-4-b]
+- id: GDPR-43-5
+  provision: GDPR 43(5)
+  summary: Certification bodies provide the competent supervisory authority with the reasons for granting or withdrawing certification
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CODES_AND_CERTIFICATION
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-43-1]
+  sanctioned_by: [GDPR-83-4-b]
+- {id: FACT-44-1, provision: GDPR 44, summary: 'Personal data undergoing processing or intended for processing after transfer are transferred to a third country or an international organisation, including onward transfers', concept: FACT, test: BOOLEAN, level: TRANSFER_PRINCIPLES, layer: CONDITION}
+- id: GDPR-44-1
+  provision: GDPR 44
+  summary: Transfer only if the conditions of Chapter V are complied with by the controller and processor
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_PRINCIPLES
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_all: [FACT-44-1]
+  applies_if_any: [GDPR-45-1, GDPR-46-1, GDPR-49-1-1]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-44-2
+  provision: GDPR 44
+  summary: All provisions of Chapter V are applied so that the level of protection guaranteed by the Regulation is not undermined
+  concept: CRITERION
+  test: ASSESSMENT
+  level: TRANSFER_PRINCIPLES
+  layer: ASSESSMENT
+  input_to: [GDPR-44-1]
+- id: GDPR-45-1
+  provision: GDPR 45(1)
+  summary: A transfer may take place where the Commission has decided that the third country, territory, sector or international organisation ensures an adequate level of protection; no specific authorisation is required
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_PRINCIPLES
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-46-1]
+  applies_if_all: [FACT-44-1]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-46-1
+  provision: GDPR 46(1)
+  summary: Absent an adequacy decision, transfer only if appropriate safeguards are provided and enforceable data subject rights and effective legal remedies are available
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSFER_PRINCIPLES
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-45-1]
+  applies_if_all: [FACT-44-1]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-46-2-a
+  provision: GDPR 46(2)(a)
+  summary: 'Safeguard without authorisation: legally binding and enforceable instrument between public authorities or bodies'
+  concept: CONTROL_NAMED
+  test: BOOLEAN
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  example_of: [GDPR-46-1]
+- id: GDPR-46-2-b
+  provision: GDPR 46(2)(b)
+  summary: 'Safeguard without authorisation: binding corporate rules under art. 47'
+  concept: CONTROL_NAMED
+  test: BOOLEAN
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  cites: [GDPR-47-1-1]
+  example_of: [GDPR-46-1]
+- id: GDPR-46-2-c
+  provision: GDPR 46(2)(c)
+  summary: 'Safeguard without authorisation: standard data protection clauses adopted by the Commission'
+  concept: CONTROL_NAMED
+  test: BOOLEAN
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  example_of: [GDPR-46-1]
+- id: GDPR-46-2-d
+  provision: GDPR 46(2)(d)
+  summary: 'Safeguard without authorisation: standard data protection clauses adopted by a supervisory authority and approved by the Commission'
+  concept: CONTROL_NAMED
+  test: BOOLEAN
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  example_of: [GDPR-46-1]
+- id: GDPR-46-2-e
+  provision: GDPR 46(2)(e)
+  summary: 'Safeguard without authorisation: approved code of conduct with binding and enforceable commitments of the recipient'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  cites: [GDPR-40-1]
+  example_of: [GDPR-46-1]
+- id: GDPR-46-2-f
+  provision: GDPR 46(2)(f)
+  summary: 'Safeguard without authorisation: approved certification mechanism with binding and enforceable commitments of the recipient'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  cites: [GDPR-42-1]
+  example_of: [GDPR-46-1]
+- id: GDPR-46-3-a
+  provision: GDPR 46(3)(a)
+  summary: 'Safeguard subject to authorisation of the competent supervisory authority: contractual clauses between the parties'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  example_of: [GDPR-46-1]
+- id: GDPR-46-3-b
+  provision: GDPR 46(3)(b)
+  summary: 'Safeguard subject to authorisation of the competent supervisory authority: provisions in administrative arrangements between public authorities or bodies with enforceable data subject rights'
+  concept: CONTROL_NAMED
+  test: PARTLY
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: CONTROLLER_PROCESSOR
+  example_of: [GDPR-46-1]
+- id: GDPR-47-1-1
+  provision: GDPR 47(1)
+  summary: 'Binding corporate rules approved by the competent supervisory authority: legally binding and enforced by every member of the group, expressly conferring enforceable rights on data subjects, and containing the elements of art. 47(2)'
+  concept: CONTROL_NAMED
+  test: ASSESSMENT
+  level: TRANSFER_PRINCIPLES
+  layer: CONTROL
+  addressee: NOT_STATED
+  cites: [GDPR-47-2]
+- id: GDPR-47-2
+  provision: GDPR 47(2)
+  summary: Binding corporate rules specify at least the elements listed in art. 47(2)(a)-(n)
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSFER_PRINCIPLES
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of: [GDPR-47-1-1]
+- id: GDPR-48-1
+  provision: GDPR 48
+  summary: A judgment or administrative decision of a third country requiring a transfer or disclosure is recognised or enforceable only if based on an international agreement in force between that country and the Union or a Member State, without prejudice to other grounds under Chapter V
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_PRINCIPLES
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_all: [FACT-44-1]
+  sanctioned_by: [GDPR-83-5-c]
+- {id: FACT-49-1, provision: GDPR 49(1), summary: 'There is no adequacy decision (art. 45(3)) and no appropriate safeguards (art. 46, including binding corporate rules)', concept: FACT, test: BOOLEAN, level: TRANSFER_DEROGATIONS, layer: CONDITION}
+- id: GDPR-49-1-1
+  provision: GDPR 49(1)
+  summary: Transfer only on one of the conditions listed in art. 49(1)(a)-(g)
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_DEROGATIONS
+  layer: CORE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_all: [FACT-44-1, FACT-49-1]
+  applies_if_any: [GDPR-49-1-a, GDPR-49-1-b, GDPR-49-1-c, GDPR-49-1-d, GDPR-49-1-e, GDPR-49-1-f, GDPR-49-1-g]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-49-1-a
+  provision: GDPR 49(1)(a)
+  summary: 'Derogation: explicit consent of the data subject after being informed of the possible risks of the absence of adequacy decision and safeguards'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_DEROGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-49-1-1]
+- id: GDPR-49-1-b
+  provision: GDPR 49(1)(b)
+  summary: 'Derogation: transfer necessary for performing a contract between the data subject and the controller or for pre-contractual measures at the data subject''s request'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSFER_DEROGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-49-1-1]
+- id: GDPR-49-1-c
+  provision: GDPR 49(1)(c)
+  summary: 'Derogation: transfer necessary for concluding or performing a contract in the interest of the data subject between the controller and another person'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSFER_DEROGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-49-1-1]
+- id: GDPR-49-1-d
+  provision: GDPR 49(1)(d)
+  summary: 'Derogation: transfer necessary for important reasons of public interest'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSFER_DEROGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-49-1-1]
+- id: GDPR-49-1-e
+  provision: GDPR 49(1)(e)
+  summary: 'Derogation: transfer necessary for the establishment, exercise or defence of legal claims'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSFER_DEROGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-49-1-1]
+- id: GDPR-49-1-f
+  provision: GDPR 49(1)(f)
+  summary: 'Derogation: transfer necessary to protect vital interests where the data subject is physically or legally incapable of consent'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSFER_DEROGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-49-1-1]
+- id: GDPR-49-1-g
+  provision: GDPR 49(1)(g)
+  summary: 'Derogation: transfer from a public register, within the conditions of Union or Member State law for consultation'
+  concept: REQUIREMENT
+  test: PARTLY
+  level: TRANSFER_DEROGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  alternative_to: [GDPR-49-1-1]
+- {id: FACT-49-1-h, provision: GDPR 49(1) second subparagraph, summary: None of the derogations of art. 49(1)(a) to (g) is applicable, concept: FACT, test: BOOLEAN, level: TRANSFER_DEROGATIONS, layer: CONDITION}
+- id: GDPR-49-1-h-1
+  provision: GDPR 49(1)
+  summary: 'Last resort: a transfer that cannot rest on art. 45 or 46 or a derogation may take place only if not repetitive, concerning a limited number of data subjects, and necessary for compelling legitimate interests of the controller not overridden by the data subject''s interests'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSFER_DEROGATIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [FACT-44-1, FACT-49-1, FACT-49-1-h]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-49-1-h-2
+  provision: GDPR 49(1)
+  summary: 'Last resort: the controller assesses all the circumstances of the transfer and provides suitable safeguards on that basis'
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: TRANSFER_DEROGATIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-49-1-h-1]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-49-1-h-3
+  provision: GDPR 49(1)
+  summary: 'Last resort: the controller informs the supervisory authority of the transfer'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_DEROGATIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-49-1-h-1]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-49-1-h-4
+  provision: GDPR 49(1)
+  summary: 'Last resort: in addition to arts 13-14, the controller informs the data subject of the transfer and of the compelling legitimate interests pursued'
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_DEROGATIONS
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all: [GDPR-49-1-h-1]
+  cites: [GDPR-13-1, GDPR-14-1]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-49-2
+  provision: GDPR 49(2)
+  summary: A register transfer does not involve the entirety of the data or entire categories; where the register is for persons with a legitimate interest, transfer only at their request or if they are the recipients
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_DEROGATIONS
+  layer: PROPERTY
+  addressee: CONTROLLER_PROCESSOR
+  limits: [GDPR-49-1-g]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-49-3
+  provision: GDPR 49(3)
+  summary: Derogations (a), (b), (c) and the last-resort derogation do not apply to activities of public authorities in the exercise of public powers
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_DEROGATIONS
+  layer: EXCEPTION
+  addressee: CONTROLLER_PROCESSOR
+  exception_to: [GDPR-49-1-a, GDPR-49-1-b, GDPR-49-1-c, GDPR-49-1-h-1]
+- id: GDPR-49-4
+  provision: GDPR 49(4)
+  summary: The public interest under art. 49(1)(d) is recognised in Union law or the law of the Member State to which the controller is subject
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: TRANSFER_DEROGATIONS
+  layer: PROPERTY
+  addressee: CONTROLLER_PROCESSOR
+  limits: [GDPR-49-1-d]
+- id: GDPR-49-6
+  provision: GDPR 49(6)
+  summary: Document the assessment and the suitable safeguards of the last-resort derogation in the records of art. 30
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: TRANSFER_DEROGATIONS
+  layer: EVIDENCE
+  addressee: CONTROLLER_PROCESSOR
+  applies_if_all: [GDPR-49-1-h-1]
+  cites: [GDPR-30-1-1]
+  sanctioned_by: [GDPR-83-5-c]
+- id: GDPR-83-4-a
+  provision: GDPR 83(4)(a)
+  summary: 'Fine up to EUR 10 million or, for an undertaking, up to 2% of total worldwide annual turnover of the preceding financial year, whichever is higher: breach of the obligations of the controller and processor under arts 8, 11, 25 to 39, 42 and 43'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: CONTROLLER_PROCESSOR
+  max_amount: [EUR 10000000, 2 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-4-b
+  provision: GDPR 83(4)(b)
+  summary: 'Fine up to EUR 10 million or, for an undertaking, up to 2% of total worldwide annual turnover, whichever is higher: breach of the obligations of the certification body under arts 42 and 43'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: NOT_STATED
+  max_amount: [EUR 10000000, 2 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-4-c
+  provision: GDPR 83(4)(c)
+  summary: 'Fine up to EUR 10 million or, for an undertaking, up to 2% of total worldwide annual turnover, whichever is higher: breach of the obligations of the monitoring body under art. 41(4)'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: NOT_STATED
+  max_amount: [EUR 10000000, 2 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-5-a
+  provision: GDPR 83(5)(a)
+  summary: 'Fine up to EUR 20 million or, for an undertaking, up to 4% of total worldwide annual turnover, whichever is higher: breach of the basic principles for processing, including conditions for consent, under arts 5, 6, 7 and 9'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: CONTROLLER_PROCESSOR
+  max_amount: [EUR 20000000, 4 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-5-b
+  provision: GDPR 83(5)(b)
+  summary: 'Fine up to EUR 20 million or, for an undertaking, up to 4% of total worldwide annual turnover, whichever is higher: breach of the data subjects'' rights under arts 12 to 22'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: CONTROLLER_PROCESSOR
+  max_amount: [EUR 20000000, 4 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-5-c
+  provision: GDPR 83(5)(c)
+  summary: 'Fine up to EUR 20 million or, for an undertaking, up to 4% of total worldwide annual turnover, whichever is higher: breach of the rules on transfers to a recipient in a third country or an international organisation under arts 44 to 49'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: CONTROLLER_PROCESSOR
+  max_amount: [EUR 20000000, 4 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-5-d
+  provision: GDPR 83(5)(d)
+  summary: 'Fine up to EUR 20 million or, for an undertaking, up to 4% of total worldwide annual turnover, whichever is higher: breach of obligations under Member State law adopted under Chapter IX'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: CONTROLLER_PROCESSOR
+  max_amount: [EUR 20000000, 4 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-5-e
+  provision: GDPR 83(5)(e)
+  summary: 'Fine up to EUR 20 million or, for an undertaking, up to 4% of total worldwide annual turnover, whichever is higher: non-compliance with an order or limitation of the supervisory authority under art. 58(2), or failure to provide access in violation of art. 58(1)'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: CONTROLLER_PROCESSOR
+  max_amount: [EUR 20000000, 4 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-6
+  provision: GDPR 83(6)
+  summary: 'Fine up to EUR 20 million or, for an undertaking, up to 4% of total worldwide annual turnover, whichever is higher: non-compliance with an order of the supervisory authority under art. 58(2)'
+  concept: RISK
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  addressee: CONTROLLER_PROCESSOR
+  max_amount: [EUR 20000000, 4 PERCENT OF TOTAL WORLDWIDE ANNUAL TURNOVER OF THE PRECEDING FINANCIAL YEAR]
+- id: GDPR-83-2-1
+  provision: GDPR 83(2)
+  summary: The decision whether to fine, and the amount, is taken in each case with due regard to the criteria of art. 83(2)(a)-(k)
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  limits: [GDPR-83-4-a, GDPR-83-4-b, GDPR-83-4-c, GDPR-83-5-a, GDPR-83-5-b, GDPR-83-5-c, GDPR-83-5-d, GDPR-83-5-e, GDPR-83-6]
+- id: GDPR-83-2-a
+  provision: GDPR 83(2)(a)
+  summary: 'Fine criterion: Nature, gravity and duration of the infringement, nature, scope or purpose of the processing, number of data subjects affected and level of damage suffered'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-b
+  provision: GDPR 83(2)(b)
+  summary: 'Fine criterion: Intentional or negligent character of the infringement'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-c
+  provision: GDPR 83(2)(c)
+  summary: 'Fine criterion: Action taken to mitigate the damage suffered by data subjects'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-d
+  provision: GDPR 83(2)(d)
+  summary: 'Fine criterion: Degree of responsibility, taking into account the measures implemented under arts 25 and 32'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  cites: [GDPR-25-1-1, GDPR-32-1-1]
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-e
+  provision: GDPR 83(2)(e)
+  summary: 'Fine criterion: Relevant previous infringements'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-f
+  provision: GDPR 83(2)(f)
+  summary: 'Fine criterion: Degree of cooperation with the supervisory authority to remedy the infringement and mitigate its effects'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-g
+  provision: GDPR 83(2)(g)
+  summary: 'Fine criterion: Categories of personal data affected'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-h
+  provision: GDPR 83(2)(h)
+  summary: 'Fine criterion: Manner in which the infringement became known to the authority, in particular whether and to what extent it was notified'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-i
+  provision: GDPR 83(2)(i)
+  summary: 'Fine criterion: Compliance with measures previously ordered under art. 58(2) for the same subject-matter'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-j
+  provision: GDPR 83(2)(j)
+  summary: 'Fine criterion: Adherence to approved codes of conduct or certification mechanisms'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  cites: [GDPR-40-1, GDPR-42-1]
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-2-k
+  provision: GDPR 83(2)(k)
+  summary: 'Fine criterion: Any other aggravating or mitigating factor, such as financial benefits gained or losses avoided'
+  concept: CRITERION
+  test: ASSESSMENT
+  level: ADMINISTRATIVE_FINES
+  layer: ASSESSMENT
+  input_to: [GDPR-83-2-1]
+- id: GDPR-83-3
+  provision: GDPR 83(3)
+  summary: For intentional or negligent infringement of several provisions in the same or linked processing operations, the total fine does not exceed the amount set for the gravest infringement
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: ADMINISTRATIVE_FINES
+  layer: CONSEQUENCE
+  limits: [GDPR-83-4-a, GDPR-83-4-b, GDPR-83-4-c, GDPR-83-5-a, GDPR-83-5-b, GDPR-83-5-c, GDPR-83-5-d, GDPR-83-5-e, GDPR-83-6]
+levels:
+- {level: SCOPE_OF_APPLICATION, number: '1'}
+- {level: MATERIAL_SCOPE, number: '1.1', parent: SCOPE_OF_APPLICATION}
+- {level: TERRITORIAL_SCOPE, number: '1.2', parent: SCOPE_OF_APPLICATION}
+- {level: DEFINITIONS, number: '2'}
+- {level: PRINCIPLES, number: '3'}
+- {level: PROCESSING_PRINCIPLES, number: '3.1', parent: PRINCIPLES}
+- {level: LAWFULNESS_OF_PROCESSING, number: '3.2', parent: PRINCIPLES}
+- {level: CONSENT, number: '3.3', parent: PRINCIPLES}
+- {level: SPECIAL_CATEGORIES, number: '3.4', parent: PRINCIPLES}
+- {level: NO_IDENTIFICATION, number: '3.5', parent: PRINCIPLES}
+- {level: DATA_SUBJECT_RIGHTS, number: '4'}
+- {level: TRANSPARENCY_AND_MODALITIES, number: '4.1', parent: DATA_SUBJECT_RIGHTS}
+- {level: INFORMATION_AND_ACCESS, number: '4.2', parent: DATA_SUBJECT_RIGHTS}
+- {level: RECTIFICATION_AND_ERASURE, number: '4.3', parent: DATA_SUBJECT_RIGHTS}
+- {level: OBJECTION_AND_AUTOMATED_DECISIONS, number: '4.4', parent: DATA_SUBJECT_RIGHTS}
+- {level: RESTRICTIONS, number: '4.5', parent: DATA_SUBJECT_RIGHTS}
+- {level: CONTROLLER_AND_PROCESSOR, number: '5'}
+- {level: GENERAL_OBLIGATIONS, number: '5.1', parent: CONTROLLER_AND_PROCESSOR}
+- {level: SECURITY_OF_PERSONAL_DATA, number: '5.2', parent: CONTROLLER_AND_PROCESSOR}
+- {level: IMPACT_ASSESSMENT, number: '5.3', parent: CONTROLLER_AND_PROCESSOR}
+- {level: DATA_PROTECTION_OFFICER, number: '5.4', parent: CONTROLLER_AND_PROCESSOR}
+- {level: CODES_AND_CERTIFICATION, number: '5.5', parent: CONTROLLER_AND_PROCESSOR}
+- {level: TRANSFERS, number: '6'}
+- {level: TRANSFER_PRINCIPLES, number: '6.1', parent: TRANSFERS}
+- {level: TRANSFER_DEROGATIONS, number: '6.2', parent: TRANSFERS}
+- {level: ADMINISTRATIVE_FINES, number: '7'}

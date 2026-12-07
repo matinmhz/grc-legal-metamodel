@@ -1,0 +1,384 @@
+# Labels of FADP_units_v26.xlsx (sheet Labels)
+columns:
+  Unit:
+    type: Column
+    meaning: Identifier of one smallest unit of the law, built from the provision. The letters and numbers of the provision are kept; where a unit splits a provision that has no letter or number at that point, a running number is added.
+  Provision:
+    type: Column
+    meaning: Article, paragraph and letter of the unit.
+    source: FADP SR 235.1; OPDo SR 235.11
+  Summary:
+    type: Column
+    meaning: Short phrase summarising the unit. It is not a quotation.
+  Concept:
+    type: Column
+    meaning: Role of the unit in the GRC model. One code per unit.
+  Test:
+    type: Column
+    meaning: How a company can check the unit. One code per unit.
+  Level:
+    type: Column (sheet Levels and Layers)
+    meaning: Part of the law that contains the unit, as a code. A unit that cites several articles is in the level of the first article cited in the Provision column. An OPDo unit is in the level of the FADP unit it implements, or of the FADP article it details when it implements none. The hierarchy between levels is on the Level structure sheet.
+    source: FADP SR 235.1 headings
+  Layer:
+    type: Column (sheet Levels and Layers)
+    meaning: 'Position of the unit in the structure of the model: the rule itself, what belongs to it, or what surrounds it. See the LAYERS block.'
+    source: Derived from the Relations sheet
+  Level structure:
+    type: Sheet
+    meaning: 'Levels with their number and parent level. The number gives the order of the levels in the law and their place in the tree: a sub-level carries the number of its parent followed by a point and its own rank.'
+    source: FADP SR 235.1 headings
+  Overlaps:
+    type: Sheet
+    meaning: 'Units that rules of two or more articles use as a condition, exception, alternative or citation. One row per shared unit, one column per article that uses it; the cell gives the relation (codes below). An OPDo unit counts under the FADP article it implements, or under its own article when it implements none. Not counted: use by FADP art. 2 (scope) and by FADP art. 5 (definitions that build on each other).'
+    source: Relations sheet
+concepts:
+  REQUIREMENT:
+    type: Concept
+    meaning: Rule the company must follow, condition for it to apply, or exception to it.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, p. 206
+  CONTROL_NAMED:
+    type: Concept
+    meaning: 'Control mechanism named or described in the law. The company must put it in place. Examples: OPDo arts 1 to 5, FADP arts 7, 12 and 22.'
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 2, p. 208; OPDo arts 1 to 5
+  CONTROL_DEDUCED:
+    type: Concept
+    meaning: Control mechanism not named in the law, derived from a duty it helps to meet and to evidence.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 2, p. 208
+  RISK:
+    type: Concept
+    meaning: Risk named in the law (a high risk, a risk factor) or a fine.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 3
+  RISK_DERIVED_DUTY:
+    type: Concept
+    meaning: 'Sub-category of RISK. Fine whose duty is not set out in another unit: the duty arises from the offence provision itself (art. 62) or from an FDPIC ruling (art. 63).'
+    source: FADP arts 62-63; onlinekommentar.ch, Art. 62 DSG and Art. 63 DSG
+  CRITERION:
+    type: Concept
+    meaning: Factor that the law lists for an assessment. It is not itself a risk.
+    source: FADP arts 6(5), 22(2); OPDo art. 1(2)-(3)
+  LEGAL_EFFECT:
+    type: Concept
+    meaning: Legal effect that the law attaches to a fact or to a violation. It is neither a risk level nor a sanction.
+    source: FADP arts 24(6), 30(2), 32(2)
+  FACT:
+    type: Concept
+    meaning: Situation or event stated in the law that switches a rule on, such as the use of a processor or the appointment of an officer. Rules point to it as a condition. A request that switches a duty on is recorded in the attribute TRIGGER, not as a FACT.
+    source: Provision shown in the Provision column
+  ROLE:
+    type: Concept
+    meaning: Person or body that is accountable or must be named, such as the controller, the processor or the data protection officer.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 2
+  ISSUE:
+    type: Concept
+    meaning: Event that triggers duties, such as a breach of data security.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, p. 206
+  EVIDENCE:
+    type: Concept
+    meaning: Document or record that an auditor can inspect, such as the record of processing activities or the breach documentation.
+    source: Vicente, Mira da Silva (2011), LNCS 6741, Fig. 4
+  DEFINITION:
+    type: Concept
+    meaning: Legal term defined in the law. A definition orders nothing. It is a condition for the rules that use the term.
+    source: FADP art. 5
+tests:
+  BOOLEAN:
+    type: Test
+    meaning: Answer is yes or no, found from facts such as a date, a number or the existence of a document.
+  PARTLY:
+    type: Test
+    meaning: Part of the answer is a fact, part needs a judgment.
+  ASSESSMENT:
+    type: Test
+    meaning: Answer needs a judgment. Terms such as appropriate, proportionate or high risk have no numeric value.
+  UNDEFINED:
+    type: Test
+    meaning: The law gives no fixed value, for example as quickly as possible.
+  NONE:
+    type: Test
+    meaning: Not a test for the company. The unit states a consequence.
+relations:
+  Gate:
+    type: Relation
+    meaning: FADP-2-1-a is the gate for every unit. It is not repeated for each unit.
+    source: FADP art. 2(1)
+  APPLIES_IF_ALL:
+    type: Relation
+    meaning: The From unit applies only if all To units linked by this relation are true. Where a unit has both APPLIES_IF_ALL and APPLIES_IF_ANY rows, every set is required.
+  APPLIES_IF_ANY:
+    type: Relation
+    meaning: The From unit applies if at least one To unit linked by this relation is true.
+  EXCEPTION_TO:
+    type: Relation
+    meaning: If the From unit is true, the To unit does not apply.
+  ALTERNATIVE_TO:
+    type: Relation
+    meaning: The From unit is another way to meet the same condition as the To unit. One of them is enough.
+    source: FADP arts 16(2), 17(1)
+  SERVES:
+    type: Relation
+    meaning: The From unit is a deduced control that helps to meet the To unit. Used for CONTROL_DEDUCED, and for the named controls of OPDo art. 3 that the text assigns to a security objective.
+    source: OPDo art. 3(1)-(3)
+  EVIDENCES:
+    type: Relation
+    meaning: The From unit is a record that documents the To unit.
+  PART_OF:
+    type: Relation
+    meaning: The From unit is a content element or a feature of the To unit. It inherits the SANCTIONED_BY, IMPLEMENTS, ADDRESSEE and APPLIES_IF of the To unit and of the parents of the To unit; it carries its own row only where it differs. Where the To unit is a DEFINITION that lists categories, it is true if any From unit is true.
+    source: 'FADP art. 5(c) (categories); inheritance: modelling rule'
+  INPUT_TO:
+    type: Relation
+    meaning: The From unit is a factor taken into account in the To unit, or in the assessment of the To unit.
+    source: FADP arts 6(5), 22(2); OPDo art. 1(2)-(3)
+  IMPLEMENTS:
+    type: Relation
+    meaning: The OPDo From unit details the FADP To unit.
+    source: OPDo preamble (FADP arts 8(3), 12(5), 16(3), 25(6), 28(3)); OPDo arts 9 to 11 (cite FADP art. 16(2))
+  EXAMPLE_OF:
+    type: Relation
+    meaning: The From unit is a case that the law lists for the To unit with the words in particular.
+    source: FADP arts 22(2), 30(2), 31(2)
+  LIMITS:
+    type: Relation
+    meaning: The From unit narrows or qualifies the To unit. A deadline that qualifies a duty is linked to the duty by LIMITS. LIMITS is not inherited through PART_OF.
+  CITES:
+    type: Relation
+    meaning: The text of the From unit refers expressly to the To unit.
+  LEADS_TO:
+    type: Relation
+    meaning: The To unit states what follows from the From unit.
+    source: FADP arts 30 and 32(2)
+  SANCTIONED_BY:
+    type: Relation
+    meaning: A breach of the From unit is sanctioned by the To unit.
+    source: FADP arts 60 to 61
+attributes:
+  ADDRESSEE:
+    type: Attribute
+    meaning: 'Person bound by the unit, as the text names it. Values: CONTROLLER, PROCESSOR, CONTROLLER_PROCESSOR, REPRESENTATIVE, ANY_PERSON, PRIVATE_PERSON, BUSINESS, NOT_STATED. NOT_STATED means the text does not name who must act.'
+    source: 'CONTROLLER and PROCESSOR: FADP art. 5(j) and 5(k)'
+  DEADLINE:
+    type: Attribute
+    meaning: Maximum time to act. UNDEFINED means the law gives no fixed value.
+  DEADLINE_START:
+    type: Attribute
+    meaning: Event that starts the deadline. NOT_STATED means the text does not say.
+  RETENTION_MIN:
+    type: Attribute
+    meaning: Minimum time to keep a record.
+  RETENTION_START:
+    type: Attribute
+    meaning: Event that starts the retention time.
+  THRESHOLD:
+    type: Attribute
+    meaning: Numeric cut-off that decides whether the unit applies.
+  REFERENCE_DATE:
+    type: Attribute
+    meaning: Date at which a threshold or rule is assessed.
+  MAX_AMOUNT:
+    type: Attribute
+    meaning: Upper limit of a sum of money, such as a cost share or a fine.
+  FAULT:
+    type: Attribute
+    meaning: Degree of fault the offence requires.
+    source: FADP arts 60 to 63
+  PROSECUTION:
+    type: Attribute
+    meaning: 'ON_COMPLAINT: prosecuted only on complaint. NOT_STATED: the text does not say.'
+    source: FADP arts 60 to 63
+  FORM:
+    type: Attribute
+    meaning: 'Form in which the law admits the unit to be carried out. Values: WRITTEN, ORAL, ELECTRONIC. One row per admitted form; conditions on a form are in the unit summary.'
+    source: OPDo art. 16(1)-(3); OPDo art. 21(1); FADP art. 28(1)
+  TRIGGER:
+    type: Attribute
+    meaning: 'Request that switches the duty on, as the text states it. Values: REQUEST_OF_FDPIC, REQUEST_OF_DATA_SUBJECT, REQUEST_OF_ANY_PERSON, REQUEST_OF_APPLICANT, REQUEST_NOT_STATED (the text says "on request" without naming who asks).'
+    source: FADP arts 15(2)-(3), 17(2), 21(2), 24(4), 25(1), 28(1)-(2), 32(1), 32(4)
+levels:
+  SCOPE_OF_APPLICATION:
+    type: Level
+    meaning: Persons, matters and places to which the Act applies, and the exceptions.
+    source: FADP SR 235.1 art. 2-3
+  PERSONAL_SCOPE:
+    type: Level
+    meaning: Private persons to which the Act applies.
+    source: FADP SR 235.1 art. 2(1); onlinekommentar.ch, Art. 2 DSG, part II (Persönlicher Geltungsbereich)
+  SCOPE_EXCEPTIONS:
+    type: Level
+    meaning: 'Processing the Act does not cover: personal use, parliamentary deliberations, institutional beneficiaries with immunity, pending proceedings, public registers.'
+    source: FADP SR 235.1 art. 2(2)-(4); onlinekommentar.ch, Art. 2 DSG, part IV (Ausnahmen)
+  TERRITORIAL_SCOPE:
+    type: Level
+    meaning: Application to circumstances that have an effect in Switzerland.
+    source: FADP SR 235.1 art. 3
+  DEFINITIONS:
+    type: Level
+    meaning: Terms the Act defines.
+    source: FADP SR 235.1 art. 5
+  PRINCIPLES:
+    type: Level
+    meaning: Rules on how personal data must be processed.
+    source: FADP SR 235.1 art. 6-8
+  PROCESSING_PRINCIPLES:
+    type: Level
+    meaning: Lawfulness, good faith, proportionality, purpose limitation, accuracy, retention and consent.
+    source: FADP SR 235.1 art. 6
+  DESIGN_AND_DEFAULT:
+    type: Level
+    meaning: Technical and organisational arrangements from the planning stage and default settings.
+    source: FADP SR 235.1 art. 7
+  DATA_SECURITY:
+    type: Level
+    meaning: 'Security appropriate to the risk; OPDo: security measures, logging and processing policy.'
+    source: FADP SR 235.1 art. 8; OPDo 1-5
+  PROCESSORS:
+    type: Level
+    meaning: Assignment of processing to a processor and sub-assignment.
+    source: FADP SR 235.1 art. 9; OPDo 7
+  DATA_PROTECTION_OFFICER:
+    type: Level
+    meaning: Appointment, tasks and position of the officer.
+    source: FADP SR 235.1 art. 10; OPDo 23
+  CODE_OF_CONDUCT:
+    type: Level
+    meaning: Optional code of conduct reviewed by the FDPIC.
+    source: FADP SR 235.1 art. 11
+  RECORD_OF_PROCESSING:
+    type: Level
+    meaning: Records kept by controller and processor, and the exemption for small enterprises.
+    source: FADP SR 235.1 art. 12; OPDo 24
+  CERTIFICATION:
+    type: Level
+    meaning: Optional certified system, product or service.
+    source: FADP SR 235.1 art. 13
+  PRIVATE_CONTROLLERS_ABROAD:
+    type: Level
+    meaning: Controllers established abroad and their representative.
+    source: FADP SR 235.1 art. 14-15
+  REPRESENTATIVE:
+    type: Level
+    meaning: Duty to appoint a representative in Switzerland.
+    source: FADP SR 235.1 art. 14
+  REPRESENTATIVE_DUTIES:
+    type: Level
+    meaning: Duties of the representative towards the FDPIC and data subjects.
+    source: FADP SR 235.1 art. 15
+  CROSS_BORDER_DISCLOSURE:
+    type: Level
+    meaning: Disclosure of personal data abroad.
+    source: FADP SR 235.1 art. 16-18
+  DISCLOSURE_PRINCIPLES:
+    type: Level
+    meaning: 'Conditions for disclosure abroad; OPDo: guarantees, standard clauses, binding corporate rules, codes and certifications.'
+    source: FADP SR 235.1 art. 16; OPDo 9-12
+  DISCLOSURE_EXCEPTIONS:
+    type: Level
+    meaning: Cases in which disclosure abroad is allowed without those conditions.
+    source: FADP SR 235.1 art. 17
+  ONLINE_PUBLICATION:
+    type: Level
+    meaning: Publication online is not a disclosure abroad.
+    source: FADP SR 235.1 art. 18
+  CONTROLLER_PROCESSOR_DUTIES:
+    type: Level
+    meaning: Information, automated decisions, impact assessment, consultation of the FDPIC and breach notification; OPDo details.
+    source: FADP SR 235.1 art. 19-24; OPDo 13-15
+  DATA_SUBJECT_RIGHTS:
+    type: Level
+    meaning: Right to information, limitations, data portability and its restrictions; OPDo procedure.
+    source: FADP SR 235.1 art. 25-29; OPDo 16-22
+  PERSONALITY_BREACHES:
+    type: Level
+    meaning: Unlawful breaches of personality rights.
+    source: FADP SR 235.1 art. 30
+  JUSTIFICATION_GROUNDS:
+    type: Level
+    meaning: Grounds that justify a breach.
+    source: FADP SR 235.1 art. 31
+  LEGAL_RIGHTS:
+    type: Level
+    meaning: 'Claims of the data subject: correction, prohibition, marking, communication.'
+    source: FADP SR 235.1 art. 32
+  INVESTIGATION:
+    type: Level
+    meaning: Duty to cooperate in FDPIC investigations.
+    source: FADP SR 235.1 art. 49
+  CRIMINAL_PROVISIONS:
+    type: Level
+    meaning: Offences and fines.
+    source: FADP SR 235.1 art. 60-64
+  TRANSITIONAL_PROVISIONS:
+    type: Level
+    meaning: Processing begun before the Act came into force.
+    source: FADP SR 235.1 art. 69
+layers:
+  CORE:
+    type: Layer
+    meaning: Requirement that stands by itself and has no relation of the kinds below.
+    source: Relations sheet
+  PROPERTY:
+    type: Layer
+    meaning: Requirement that is a content element, feature, example or qualification of another requirement (PART_OF, EXAMPLE_OF, LIMITS). A unit that also has or inherits IMPLEMENTS is in IMPLEMENTATION.
+    source: Relations sheet
+  EXCEPTION:
+    type: Layer
+    meaning: Requirement that is an exception or an alternative to another requirement (EXCEPTION_TO, ALTERNATIVE_TO). A unit that also has or inherits IMPLEMENTS is in IMPLEMENTATION.
+    source: Relations sheet
+  IMPLEMENTATION:
+    type: Layer
+    meaning: Requirement of the OPDo that details a FADP unit (IMPLEMENTS, own or inherited through PART_OF).
+    source: Relations sheet
+  CONDITION:
+    type: Layer
+    meaning: Definition, fact, role or event that switches a rule on, or a requirement listed within the provision only as a condition of another unit of the same provision.
+    source: Relations sheet
+  ASSESSMENT:
+    type: Layer
+    meaning: Risk or criterion used in an assessment.
+    source: Relations sheet
+  CONTROL:
+    type: Layer
+    meaning: Control mechanism, named in the law or deduced.
+    source: Relations sheet
+  EVIDENCE:
+    type: Layer
+    meaning: Record that documents a requirement or a control.
+    source: Relations sheet
+  CONSEQUENCE:
+    type: Layer
+    meaning: Legal effect, or fine of the criminal provisions.
+    source: Relations sheet
+scope:
+  Provisions covered:
+    type: Scope
+    meaning: FADP arts 2 to 32, 49(3), 60 to 64 and 69. OPDo arts 1 to 5, 7 and 9 to 24. Duties and rights of private controllers and processors. OPDo art. 16(3) as the attribute FORM.
+    source: FADP SR 235.1 (English text of 25 Sept 2020, amended 7 July 2025); OPDo SR 235.11 (French text of 31 Aug 2022, RO 2022 568)
+  Provisions not covered:
+    type: Scope
+    meaning: 'Provisions for federal bodies (FADP arts 33 to 42 and 5(i); OPDo arts 4(2), 6 and 25 to 43). Media provisions (FADP arts 27 and 31(2)(d)). Provisions describing an authority or addressed to it (FADP arts 4, 23(2)-(3), 43 to 59, 65 and 67; OPDo arts 8, 10(2) and 11(3)). Parts of otherwise covered articles that concern federal bodies or the Federal Assembly (FADP art. 2(2)(b): processing by the Federal Assembly and parliamentary committees in their deliberations; FADP art. 6(7)(c): profiling by a federal body). FADP art. 66 (limitation period for prosecution). FADP arts 3(2), 9(4), 16(3), 24(5bis), 25(3). OPDo art. 4(3) (logging of publicly accessible data) and OPDo art. 9(3). OPDo art. 16(5), second sentence (duty of the data subject to cooperate in the identification). Final provisions (FADP arts 68 and 70 to 74).'
+    source: FADP SR 235.1; OPDo SR 235.11
+  Fine without linked duty:
+    type: Scope
+    meaning: FADP-61-c has no incoming SANCTIONED_BY link. Art. 61(c) sanctions non-compliance with the minimum data security requirements that the Federal Council stipulates under art. 8(3). Whether the OPDo provisions on data security (arts 1 to 5) are such minimum requirements is disputed in doctrine, so no OPDo unit is linked to FADP-61-c.
+    source: 'FADP SR 235.1, arts 8(3), 61(c); onlinekommentar.ch, Art. 61 DSG; datenrecht.ch, "DSV: keine Mindestanforderungen an die Datensicherheit"'
+overlap_codes:
+  ALL:
+    type: Overlap code
+    meaning: 'Relation APPLIES_IF_ALL: the unit is a condition that must be met.'
+    source: Relations sheet
+  ANY:
+    type: Overlap code
+    meaning: 'Relation APPLIES_IF_ANY: the unit is one of several alternative conditions.'
+    source: Relations sheet
+  EXC:
+    type: Overlap code
+    meaning: 'Relation EXCEPTION_TO: the unit is an exception to a rule of the article.'
+    source: Relations sheet
+  ALT:
+    type: Overlap code
+    meaning: 'Relation ALTERNATIVE_TO: the unit is an alternative to a rule of the article.'
+    source: Relations sheet
+  CIT:
+    type: Overlap code
+    meaning: 'Relation CITES: a rule of the article refers to the unit.'
+    source: Relations sheet
