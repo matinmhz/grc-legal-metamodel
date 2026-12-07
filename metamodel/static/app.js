@@ -292,9 +292,9 @@ function render() {
   const start = matches.length ? pageOffset + 1 : 0;
   const end = Math.min(pageOffset + pageSize, matches.length);
   $('status').textContent = `${data.law} · ${data.units.length} units · ${data.levels.length} levels · ${data.edges.length} explicit relations · ${matches.length} matching units${$('view').value === 'units' ? ` · showing ${start}–${end}` : ''}`;
-  $('clear-filters').hidden = !activeFilters().length;
+  $('clear-filters').disabled = isDefaultState();
   if (lines.length === 1) {
-    $('diagram').textContent = `No units match ${activeFilters().join(' + ') || 'the filters'}. Use Clear filters to start again.`;
+    $('diagram').textContent = `No units match ${activeFilters().join(' + ') || 'the filters'}. Use Reset all filters to start again.`;
     return;
   }
   if (!mermaid) { $('diagram').textContent = 'Mermaid could not load. Check internet access to cdn.jsdelivr.net, then refresh. The unit table and source remain available.'; return; }
@@ -519,13 +519,29 @@ function changeZoom(step) {
   // Start from the size the diagram is drawn at now, so the first step is smooth.
   const current = zoom || (svg ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width : 1);
   zoom = step ? Math.min(3, Math.max(0.25, Math.round((current + step) * 4) / 4)) : 0;
-  applyZoom();
+  applyZoom();  $('clear-filters').disabled = isDefaultState();
 }
 
 function activeFilters() {
   const active = filters.filter(([field]) => $(field).value).map(([field]) => `${field} ${$(field).value}`);
   if ($('search').value.trim()) active.push(`search "${$('search').value.trim()}"`);
   return active;
+}
+
+// True when everything except the law is at its default, so there is nothing to reset.
+function isDefaultState() {
+  return !activeFilters().length && $('view').value === 'units' && $('page-size').value === '24' && !zoom && pageOffset === 0;
+}
+
+// Reset every control except the law: view, units per page, filters, search, page and zoom.
+function resetAll() {
+  clearFilters();
+  $('view').value = 'units';
+  $('page-size').value = '24';
+  pageSize = 24;
+  zoom = 0;
+  applyZoom();
+  render();
 }
 
 function clearFilters() {
@@ -604,7 +620,7 @@ try {
     pageSize = Number($('page-size').value);
     render();
   });
-  $('clear-filters').addEventListener('click', () => { clearFilters(); render(); });
+  $('clear-filters').addEventListener('click', resetAll);
   $('zoom-in').addEventListener('click', () => changeZoom(0.25));
   $('zoom-out').addEventListener('click', () => changeZoom(-0.25));
   $('zoom-fit').addEventListener('click', () => changeZoom(0));

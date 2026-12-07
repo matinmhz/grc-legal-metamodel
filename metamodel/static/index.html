@@ -60,6 +60,7 @@
     .zoom #zoom-fit {min-width:64px}
     .tooltip .tooltip-more {margin:.6rem 0 0;color:var(--accent);font-weight:650}
     .controls button.ghost {min-height:44px}
+    button.ghost:disabled {opacity:.5;cursor:default;background:#fff}
     button.ghost {min-height:36px;padding:.4rem .75rem;border-color:var(--border);background:#fff;color:var(--accent)}
     button.ghost:hover {background:var(--accent-soft)}
     button.small {min-height:30px;padding:.2rem .6rem;font-size:.8rem}
@@ -149,9 +150,9 @@
     <label>Concept<select id="concept"><option value="">All concepts</option></select></label>
     <label>Test<select id="test"><option value="">All tests</option></select></label>
     <label>Search units<input id="search" type="search" placeholder="ID, provision or summary"></label>
-    <button id="clear-filters" class="ghost" type="button" hidden>Clear filters</button>
     <button id="previous" type="button" aria-label="Previous diagram units">Previous</button>
     <button id="next" type="button" aria-label="Next diagram units">Next</button>
+    <button id="clear-filters" class="ghost" type="button" title="Reset view, units per page, filters, search and zoom; keep the law">Reset all filters</button>
     <button id="download" type="button">Download Mermaid</button>
     <a id="download-png" class="download-button" download="legal-metamodel.png" aria-disabled="true" tabindex="-1">Download PNG</a>
   </div>

@@ -36,8 +36,10 @@ from `pyproject.toml`.
   Selecting a code shows its meaning from the labels file below the controls.
   A level includes its sub-levels, so choosing a chapter such as
   `SCOPE_OF_APPLICATION` shows the units of all its sections; the count next to
-  each level includes them too. **Clear filters** resets every filter and the
-  search. Searches ignore leading and trailing spaces.
+  each level includes them too. **Reset all filters** (after **Next**) puts the
+  view, units per page, every filter, the search and the zoom back to their
+  defaults; only the chosen law stays. It is greyed out when there is nothing
+  to reset. Searches ignore leading and trailing spaces.
 - Use **−**, **+** and **Fit** above the diagram to zoom between 25% and 300%;
   at a zoom above the box size, scroll the diagram area. The zoom is kept while
   you page through units.
