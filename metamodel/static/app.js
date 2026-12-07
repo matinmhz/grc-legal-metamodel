@@ -355,7 +355,9 @@ function renderLabels() {
   $('labels-title').textContent = `Labels · ${data.law}`;
   const container = $('label-groups');
   container.replaceChildren();
-  for (const [group, entries] of Object.entries(data.labels || {})) {
+  // Layers is open by default, so list it last: the closed categories stay visible above it.
+  const groups = Object.entries(data.labels || {}).sort(([a], [b]) => (a === 'layers') - (b === 'layers'));
+  for (const [group, entries] of groups) {
     if (!entries || typeof entries !== 'object') continue;
     const details = document.createElement('details');
     details.className = 'label-group';
