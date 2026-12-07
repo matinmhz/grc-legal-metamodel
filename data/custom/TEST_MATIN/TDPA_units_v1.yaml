@@ -1,0 +1,619 @@
+law:
+  code: TDPA
+  title: Test Data Protection Act (TDPA)
+  reference: No official number stated (fictional text for testing only)
+  version: Version of 1 January 2026
+  language: en
+  scope:
+    articles:
+    - 1-6
+    addressees:
+    - CONTROLLER
+    - PRIVATE_PERSON
+    not_covered:
+    - provision: TDPA 7
+      reason: Addressed to the Authority (annual report on its activities), not to private persons
+levels:
+- level: L1
+  number: 'Chapter 1: General provisions'
+  parent: null
+- level: L2
+  number: 'Chapter 2: Duties of the controller'
+  parent: null
+- level: L3
+  number: 'Chapter 3: Penal provisions'
+  parent: null
+units:
+- id: TDPA-1
+  provision: TDPA 1
+  summary: The Act applies only to private persons who process personal data of natural persons, where the processing takes
+    place in Testland or has effects in Testland.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: L1
+  layer: CORE
+  attributes:
+    ADDRESSEE:
+    - PRIVATE_PERSON
+- id: FACT-1-1-1
+  provision: TDPA 1(1)
+  summary: The person is a private person (personal scope).
+  concept: FACT
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: FACT-1-1-2
+  provision: TDPA 1(1)
+  summary: The person processes personal data of natural persons (material scope).
+  concept: FACT
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: FACT-1-2-1
+  provision: TDPA 1(2)
+  summary: The processing takes place in Testland.
+  concept: FACT
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: FACT-1-2-2
+  provision: TDPA 1(2)
+  summary: The processing has effects in Testland.
+  concept: FACT
+  test: ASSESSMENT
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-a
+  provision: TDPA 2(a)
+  summary: Personal data means any information relating to an identified or identifiable natural person.
+  concept: DEFINITION
+  test: PARTLY
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-b
+  provision: TDPA 2(b)
+  summary: Controller means a private person who, alone or jointly with others, decides on the purpose and means of the processing.
+  concept: DEFINITION
+  test: PARTLY
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-c
+  provision: TDPA 2(c)
+  summary: Sensitive personal data means data on any of the categories listed in numbers 1 and 2.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-c-1
+  provision: TDPA 2(c)(1)
+  summary: Data on health is sensitive personal data.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-c-2
+  provision: TDPA 2(c)(2)
+  summary: Data on religious views is sensitive personal data.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: FACT-3-1
+  provision: TDPA 3(1)
+  summary: Personal data about the data subject is collected.
+  concept: FACT
+  test: BOOLEAN
+  level: L2
+  layer: CONDITION
+- id: TDPA-3-1
+  provision: TDPA 3(1)
+  summary: The controller shall inform the data subject when personal data about the data subject is collected.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: CORE
+  attributes:
+    ADDRESSEE:
+    - CONTROLLER
+- id: TDPA-3-2
+  provision: TDPA 3(2)
+  summary: The information shall include at least the elements listed in letters a and b.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+- id: TDPA-3-2-a
+  provision: TDPA 3(2)(a)
+  summary: The information shall include the identity and contact details of the controller.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+- id: TDPA-3-2-b
+  provision: TDPA 3(2)(b)
+  summary: The information shall include the purpose of the processing.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+- id: TDPA-3-3
+  provision: TDPA 3(3)
+  summary: The information shall be given at the latest one month after the data is collected.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  attributes:
+    ADDRESSEE:
+    - NOT_STATED
+    DEADLINE:
+    - 1 MONTH
+    DEADLINE_START:
+    - DATA_COLLECTED
+- id: TDPA-3-4
+  provision: TDPA 3(4)
+  summary: The duty to inform does not apply if the data subject already has the information.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: L2
+  layer: EXCEPTION
+- id: TDPA-4-1
+  provision: TDPA 4(1)
+  summary: Any person may request information from the controller on whether personal data about them is being processed.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: CORE
+  attributes:
+    ADDRESSEE:
+    - ANY_PERSON
+- id: TDPA-4-2-1
+  provision: TDPA 4(2)
+  summary: The controller shall provide the requested information (request under Art. 4(1)).
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: CORE
+  attributes:
+    ADDRESSEE:
+    - CONTROLLER
+    TRIGGER:
+    - REQUEST_OF_ANY_PERSON
+- id: TDPA-4-2-2
+  provision: TDPA 4(2)
+  summary: The controller shall provide the requested information within 30 days; the text does not state when the period
+    starts.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  attributes:
+    ADDRESSEE:
+    - CONTROLLER
+    DEADLINE:
+    - 30 DAYS
+    DEADLINE_START:
+    - NOT_STATED
+- id: TDPA-4-2-3
+  provision: TDPA 4(2)
+  summary: The controller shall provide the requested information in writing or electronically.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  attributes:
+    ADDRESSEE:
+    - CONTROLLER
+    FORM:
+    - WRITTEN
+    - ELECTRONIC
+- id: TDPA-5-1-1
+  provision: TDPA 5(1)
+  summary: The controller shall notify the Authority of a data breach that is likely to result in a high risk to the personality
+    of the data subject.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: CORE
+  attributes:
+    ADDRESSEE:
+    - CONTROLLER
+- id: TDPA-5-1-2
+  provision: TDPA 5(1)
+  summary: A data breach occurs.
+  concept: ISSUE
+  test: PARTLY
+  level: L2
+  layer: CONDITION
+- id: TDPA-5-1-3
+  provision: TDPA 5(1)
+  summary: The data breach is likely to result in a high risk to the personality of the data subject.
+  concept: RISK
+  test: ASSESSMENT
+  level: L2
+  layer: ASSESSMENT
+- id: TDPA-5-2
+  provision: TDPA 5(2)
+  summary: The notification shall be made as soon as possible.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: L2
+  layer: PROPERTY
+  attributes:
+    ADDRESSEE:
+    - NOT_STATED
+    DEADLINE:
+    - UNDEFINED
+    DEADLINE_START:
+    - NOT_STATED
+- id: TDPA-6-1
+  provision: TDPA 6(1)
+  summary: Private persons who wilfully breach their duties under Articles 3 and 4 are liable to a fine of up to 100,000 francs;
+    this is the only limit stated (no turnover-based limit).
+  concept: RISK
+  test: NONE
+  level: L3
+  layer: CONSEQUENCE
+  attributes:
+    ADDRESSEE:
+    - PRIVATE_PERSON
+    MAX_AMOUNT:
+    - 100,000 francs
+    FAULT:
+    - WILFUL
+- id: TDPA-6-2
+  provision: TDPA 6(2)
+  summary: Breaches are prosecuted only on complaint.
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: L3
+  layer: CONSEQUENCE
+  attributes:
+    PROSECUTION:
+    - ON_COMPLAINT
+relations:
+- from: TDPA-1
+  relation: APPLIES_IF_ALL
+  to: FACT-1-1-1
+- from: TDPA-1
+  relation: APPLIES_IF_ALL
+  to: FACT-1-1-2
+- from: TDPA-1
+  relation: APPLIES_IF_ANY
+  to: FACT-1-2-1
+- from: TDPA-1
+  relation: APPLIES_IF_ANY
+  to: FACT-1-2-2
+- from: TDPA-2-c-1
+  relation: PART_OF
+  to: TDPA-2-c
+- from: TDPA-2-c-2
+  relation: PART_OF
+  to: TDPA-2-c
+- from: TDPA-3-1
+  relation: APPLIES_IF_ALL
+  to: FACT-3-1
+- from: TDPA-3-1
+  relation: SANCTIONED_BY
+  to: TDPA-6-1
+- from: TDPA-3-2
+  relation: PART_OF
+  to: TDPA-3-1
+- from: TDPA-3-2-a
+  relation: PART_OF
+  to: TDPA-3-2
+- from: TDPA-3-2-b
+  relation: PART_OF
+  to: TDPA-3-2
+- from: TDPA-3-3
+  relation: LIMITS
+  to: TDPA-3-1
+- from: TDPA-3-3
+  relation: SANCTIONED_BY
+  to: TDPA-6-1
+- from: TDPA-3-4
+  relation: EXCEPTION_TO
+  to: TDPA-3-1
+- from: TDPA-4-2-1
+  relation: CITES
+  to: TDPA-4-1
+- from: TDPA-4-2-1
+  relation: SANCTIONED_BY
+  to: TDPA-6-1
+- from: TDPA-4-2-2
+  relation: LIMITS
+  to: TDPA-4-2-1
+- from: TDPA-4-2-2
+  relation: SANCTIONED_BY
+  to: TDPA-6-1
+- from: TDPA-4-2-3
+  relation: LIMITS
+  to: TDPA-4-2-1
+- from: TDPA-4-2-3
+  relation: SANCTIONED_BY
+  to: TDPA-6-1
+- from: TDPA-5-1-1
+  relation: APPLIES_IF_ALL
+  to: TDPA-5-1-2
+- from: TDPA-5-1-1
+  relation: APPLIES_IF_ALL
+  to: TDPA-5-1-3
+- from: TDPA-5-2
+  relation: LIMITS
+  to: TDPA-5-1-1
+- from: TDPA-6-1
+  relation: CITES
+  to: TDPA-3-1
+- from: TDPA-6-1
+  relation: CITES
+  to: TDPA-4-2-1
+- from: TDPA-6-2
+  relation: LIMITS
+  to: TDPA-6-1
+overlaps:
+- unit: TDPA-3-1
+  articles:
+    TDPA-3: EXC
+    TDPA-6: CIT
+labels:
+- term: Unit
+  kind: column
+  definition: Unique ID of the unit, built from the article, paragraph and letter; FACT- prefix for a condition that is a
+    fact; running number where a provision without letter is split.
+  source: Units prompt
+- term: Provision
+  kind: column
+  definition: Article, paragraph, letter and number of the text, e.g. TDPA 3(2)(a).
+  source: Units prompt
+- term: Summary
+  kind: column
+  definition: One short sentence in the terms of the text; not the provision itself, adds nothing and omits no condition that
+    changes the meaning.
+  source: Units prompt
+- term: Concept
+  kind: column
+  definition: Type of the unit (one value from the concept list).
+  source: Units prompt
+- term: Test
+  kind: column
+  definition: How compliance with the unit is checked. The Test is a modelling judgment, not a statement of the law.
+  source: Units prompt
+- term: From / Relation / To
+  kind: column
+  definition: A directed relation between two units (Relations sheet).
+  source: Units prompt
+- term: Attribute / Value
+  kind: column
+  definition: One attribute value per row (Attributes sheet).
+  source: Units prompt
+- term: Level
+  kind: column
+  definition: Code of the chapter of the Act that contains the unit.
+  source: Units prompt; TDPA chapter headings
+- term: Layer
+  kind: column
+  definition: Computed position of the unit in the model, from concept and relations.
+  source: Units prompt
+- term: Number / Parent level
+  kind: column
+  definition: Heading of the level in the text and the level above it (none for chapters).
+  source: Units prompt; TDPA chapter headings
+- term: REQUIREMENT
+  kind: concept
+  definition: A rule the company must follow, a condition for it to apply, or an exception to it.
+  source: Units prompt
+- term: CONTROL_NAMED
+  kind: concept
+  definition: A control mechanism named or described in the law. Not used in this model.
+  source: Units prompt
+- term: CONTROL_DEDUCED
+  kind: concept
+  definition: A control not named by the law, derived from a duty it helps to meet. Not used in this model.
+  source: Units prompt
+- term: RISK
+  kind: concept
+  definition: A risk named in the law, or a fine.
+  source: Units prompt; TDPA 5(1), 6(1)
+- term: CRITERION
+  kind: concept
+  definition: A factor the law lists for an assessment. Not used in this model.
+  source: Units prompt
+- term: LEGAL_EFFECT
+  kind: concept
+  definition: A legal effect the law attaches to a fact or a violation; neither a risk level nor a sanction.
+  source: Units prompt; TDPA 6(2)
+- term: FACT
+  kind: concept
+  definition: A situation or event stated in the law that switches a rule on. A request is not a FACT; it is a TRIGGER attribute.
+  source: Units prompt
+- term: ROLE
+  kind: concept
+  definition: A person or body that is accountable or must be named. Not used in this model; the controller is modelled as
+    a DEFINITION.
+  source: Units prompt
+- term: ISSUE
+  kind: concept
+  definition: An event that triggers duties.
+  source: Units prompt; TDPA 5(1)
+- term: EVIDENCE
+  kind: concept
+  definition: A document or record that an auditor can inspect. Not used in this model.
+  source: Units prompt
+- term: DEFINITION
+  kind: concept
+  definition: A legal term the law defines; it orders nothing.
+  source: Units prompt; TDPA 2
+- term: BOOLEAN
+  kind: test
+  definition: Yes or no, found from facts such as a date, a number or a document.
+  source: Units prompt
+- term: PARTLY
+  kind: test
+  definition: Part is a fact, part needs a judgment.
+  source: Units prompt
+- term: ASSESSMENT
+  kind: test
+  definition: The answer needs a judgment.
+  source: Units prompt
+- term: UNDEFINED
+  kind: test
+  definition: The law gives no fixed value (e.g. as soon as possible).
+  source: Units prompt; TDPA 5(2)
+- term: NONE
+  kind: test
+  definition: Not a test for the company; the unit states a consequence.
+  source: Units prompt
+- term: APPLIES_IF_ALL
+  kind: relation
+  definition: The From unit applies only if all the To units are true. If a unit has both ALL and ANY sets, every set is required.
+  source: Units prompt
+- term: APPLIES_IF_ANY
+  kind: relation
+  definition: The From unit applies if at least one of the To units is true.
+  source: Units prompt
+- term: EXCEPTION_TO
+  kind: relation
+  definition: If the From unit is true, the To unit does not apply.
+  source: Units prompt
+- term: ALTERNATIVE_TO
+  kind: relation
+  definition: Another way to meet the same condition; one is enough. Not used in this model.
+  source: Units prompt
+- term: PART_OF
+  kind: relation
+  definition: The From unit is a content element or feature of the To unit and inherits SANCTIONED_BY, ADDRESSEE and APPLIES_IF
+    from it. For a DEFINITION listing categories (TDPA 2(c)) the To unit is true if any From unit is true; the content list
+    of TDPA 3(2) is cumulative (at least).
+  source: Units prompt; TDPA 2(c), 3(2)
+- term: INPUT_TO
+  kind: relation
+  definition: A factor taken into account in the To unit. Not used in this model.
+  source: Units prompt
+- term: EXAMPLE_OF
+  kind: relation
+  definition: A case the law lists with in particular. Not used in this model.
+  source: Units prompt
+- term: LIMITS
+  kind: relation
+  definition: The From unit narrows or qualifies the To unit (deadlines, form, prosecution). Not inherited.
+  source: Units prompt
+- term: CITES
+  kind: relation
+  definition: The text of the From unit refers to the To unit.
+  source: Units prompt; TDPA 4(2), 6(1)
+- term: SANCTIONED_BY
+  kind: relation
+  definition: A breach of the From unit is sanctioned by the To fine unit; set only for duties of the articles named in the
+    fine provision.
+  source: Units prompt; TDPA 6(1)
+- term: SERVES / EVIDENCES / LEADS_TO / IMPLEMENTS
+  kind: relation
+  definition: Used only where an earlier workbook uses them. Not used in this model (no earlier workbook, no ordinance).
+  source: Units prompt
+- term: ADDRESSEE
+  kind: attribute
+  definition: The addressee the text names (CONTROLLER, PRIVATE_PERSON, ANY_PERSON) or NOT_STATED where the sentence names
+    none; never inferred.
+  source: Units prompt
+- term: DEADLINE
+  kind: attribute
+  definition: The period the text gives (1 MONTH, 30 DAYS) or UNDEFINED.
+  source: Units prompt; TDPA 3(3), 4(2), 5(2)
+- term: DEADLINE_START
+  kind: attribute
+  definition: When the period starts as the text states it (DATA_COLLECTED), or NOT_STATED.
+  source: Units prompt; TDPA 3(3), 4(2), 5(2)
+- term: MAX_AMOUNT
+  kind: attribute
+  definition: Maximum amount of a fine as the text states it.
+  source: Units prompt; TDPA 6(1)
+- term: FORM
+  kind: attribute
+  definition: 'Admitted form: WRITTEN or ELECTRONIC; one row per form.'
+  source: Units prompt; TDPA 4(2)
+- term: TRIGGER
+  kind: attribute
+  definition: A request stated in the text that switches a duty on (REQUEST_OF_ANY_PERSON, from the text term any person).
+  source: Units prompt; TDPA 4(1)
+- term: FAULT
+  kind: attribute
+  definition: The required fault for a sanction (WILFUL, from the text term wilfully).
+  source: Units prompt; TDPA 6(1)
+- term: PROSECUTION
+  kind: attribute
+  definition: How breaches are prosecuted (ON_COMPLAINT).
+  source: Units prompt; TDPA 6(2)
+- term: L1
+  kind: level
+  definition: 'Chapter 1: General provisions (Arts 1-2).'
+  source: TDPA Chapter 1
+- term: L2
+  kind: level
+  definition: 'Chapter 2: Duties of the controller (Arts 3-5).'
+  source: TDPA Chapter 2
+- term: L3
+  kind: level
+  definition: 'Chapter 3: Penal provisions (Art. 6).'
+  source: TDPA Chapter 3
+- term: CORE
+  kind: layer
+  definition: REQUIREMENT that is not a property, exception, implementation or same-article condition.
+  source: Units prompt
+- term: PROPERTY
+  kind: layer
+  definition: REQUIREMENT with PART_OF, EXAMPLE_OF or LIMITS.
+  source: Units prompt
+- term: EXCEPTION
+  kind: layer
+  definition: REQUIREMENT with EXCEPTION_TO or ALTERNATIVE_TO.
+  source: Units prompt
+- term: IMPLEMENTATION
+  kind: layer
+  definition: REQUIREMENT with IMPLEMENTS. Not used in this model.
+  source: Units prompt
+- term: CONDITION
+  kind: layer
+  definition: FACT, ROLE, ISSUE, DEFINITION, or a REQUIREMENT referenced only as an APPLIES_IF condition within its article.
+  source: Units prompt
+- term: ASSESSMENT
+  kind: layer
+  definition: RISK or CRITERION that is not a fine.
+  source: Units prompt
+- term: CONTROL
+  kind: layer
+  definition: CONTROL_NAMED or CONTROL_DEDUCED. Not used in this model.
+  source: Units prompt
+- term: EVIDENCE
+  kind: layer
+  definition: EVIDENCE units. Not used in this model.
+  source: Units prompt
+- term: CONSEQUENCE
+  kind: layer
+  definition: LEGAL_EFFECT, or RISK/CRITERION that is a fine (has MAX_AMOUNT).
+  source: Units prompt
+- term: Text read
+  kind: scope
+  definition: TDPA, fictional text for testing only, authoritative English version of 1 January 2026; read directly, no translation
+    or commentary used.
+  source: TDPA title note
+- term: Articles covered
+  kind: scope
+  definition: TDPA 1-6, all paragraphs, letters and numbers.
+  source: TDPA 1-6
+- term: Addressees covered
+  kind: scope
+  definition: Private persons, in particular controllers.
+  source: TDPA 1(1), 2(b)
+- term: 'Not covered: TDPA 7'
+  kind: scope
+  definition: Annual report; addressed to the Authority, not to private persons.
+  source: TDPA 7
+- term: Fines not reaching any duty
+  kind: scope
+  definition: 'None: the only fine (TDPA 6(1)) reaches the duties of Arts 3 and 4. The duty of Art. 5 is not in the list of
+    Art. 6 and has no fine.'
+  source: TDPA 6(1)
+- term: Overlaps
+  kind: scope
+  definition: Computed from the Relations sheet; uses by TDPA-1 (scope) and TDPA-2 (definitions) are not counted.
+  source: Units prompt

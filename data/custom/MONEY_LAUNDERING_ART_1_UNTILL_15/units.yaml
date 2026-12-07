@@ -1,0 +1,2287 @@
+# Generated from GWG_units_v1.xlsx by the Extract Compliance Units feature.
+units:
+- id: GwG-1-1
+  provision: GwG 1
+  summary: The Act regulates combating money laundering within the meaning of Art. 305bis StGB.
+  concept: REQUIREMENT
+  test: NONE
+  level: CH1
+  layer: CORE
+- id: GwG-1-2
+  provision: GwG 1
+  summary: The Act regulates combating terrorist financing within the meaning of Art. 260quinquies para. 1 StGB.
+  concept: REQUIREMENT
+  test: NONE
+  level: CH1
+  layer: CORE
+- id: GwG-1-3
+  provision: GwG 1
+  summary: The Act regulates ensuring due diligence in financial transactions, including preventing breaches of coercive measures
+    under the Embargo Act (EmbG).
+  concept: REQUIREMENT
+  test: NONE
+  level: CH1
+  layer: CORE
+- id: GwG-2-1
+  provision: GwG 2(1)
+  summary: The Act applies to financial intermediaries, to dealers and to advisers.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH1
+  layer: CORE
+- id: GwG-2-1-a
+  provision: GwG 2(1)(a)
+  summary: The Act applies to financial intermediaries (as defined in art. 2(2) and (3)).
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH1
+  layer: PROPERTY
+  part_of:
+  - GwG-2-1
+  cites:
+  - GwG-2-2
+  - GwG-2-3
+- id: GwG-2-1-b
+  provision: GwG 2(1)(b)
+  summary: The Act applies to natural and legal persons who commercially trade in goods and thereby accept cash (dealers).
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH1
+  layer: PROPERTY
+  part_of:
+  - GwG-2-1
+- id: GwG-2-1-c
+  provision: GwG 2(1)(c)
+  summary: The Act applies to advisers (as defined in art. 2(3bis) and (3ter)).
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH1
+  layer: PROPERTY
+  part_of:
+  - GwG-2-1
+  cites:
+  - GwG-2-3bis
+  - GwG-2-3ter
+- id: GwG-2-2
+  provision: GwG 2(2)
+  summary: Financial intermediaries are the persons and institutions listed in letters a to g.
+  concept: DEFINITION
+  test: PARTLY
+  level: CH1
+  layer: CONDITION
+- id: GwG-2-2-a
+  provision: GwG 2(2)(a)
+  summary: Banks under Art. 1a BankG and persons under Art. 1b BankG.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-abis
+  provision: GwG 2(2)(abis)
+  summary: Asset managers and trustees under Art. 2(1)(a) and (b) FINIG.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-b
+  provision: GwG 2(2)(b)
+  summary: Fund management companies under Art. 2(1)(d) FINIG.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-bbis
+  provision: GwG 2(2)(bbis)
+  summary: Licence holders under Art. 13(2)(b) to (d) KAG and managers of collective assets under Art. 2(1)(c) FINIG.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-c
+  provision: GwG 2(2)(c)
+  summary: Insurance institutions under the Insurance Supervision Act that conduct direct life insurance or offer or distribute
+    units of a collective investment scheme.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+  applies_if_any:
+  - FACT-2-2-c-1
+  - FACT-2-2-c-2
+- id: FACT-2-2-c-1
+  provision: GwG 2(2)(c)
+  summary: The insurance institution conducts direct life insurance.
+  concept: FACT
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+- id: FACT-2-2-c-2
+  provision: GwG 2(2)(c)
+  summary: The insurance institution offers or distributes units of a collective investment scheme.
+  concept: FACT
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+- id: GwG-2-2-d
+  provision: GwG 2(2)(d)
+  summary: Securities firms under Art. 2(1)(e) FINIG.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-dbis
+  provision: GwG 2(2)(dbis)
+  summary: Central counterparties and central securities depositories under the FinfraG.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-dter
+  provision: GwG 2(2)(dter)
+  summary: Payment systems, provided they need a FINMA licence under Art. 4(2) FinfraG.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+  applies_if_all:
+  - FACT-2-2-dter
+- id: FACT-2-2-dter
+  provision: GwG 2(2)(dter)
+  summary: The payment system needs a licence of FINMA under Art. 4(2) FinfraG.
+  concept: FACT
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+- id: GwG-2-2-dquater
+  provision: GwG 2(2)(dquater)
+  summary: Trading systems for DLT securities under Art. 73a FinfraG (DLT trading systems).
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-e
+  provision: GwG 2(2)(e)
+  summary: Casinos under the Gambling Act (BGS).
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-f
+  provision: GwG 2(2)(f)
+  summary: Organisers of large-scale games under the BGS.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-2-g
+  provision: GwG 2(2)(g)
+  summary: Commercial assayers and group companies under Art. 42bis EMKG.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-2
+- id: GwG-2-3
+  provision: GwG 2(3)
+  summary: Financial intermediaries also include persons who professionally accept or hold third-party assets or help to invest
+    or transfer them; in particular persons listed in letters a to g.
+  concept: DEFINITION
+  test: PARTLY
+  level: CH1
+  layer: CONDITION
+- id: GwG-2-3-a
+  provision: GwG 2(3)(a)
+  summary: Persons who engage in lending, namely consumer or mortgage credit, factoring, trade finance or financial leasing.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  example_of:
+  - GwG-2-3
+- id: GwG-2-3-b
+  provision: GwG 2(3)(b)
+  summary: Persons who provide payment services, namely executing electronic transfers for third parties or issuing or managing
+    payment instruments such as credit cards and traveller's cheques.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  example_of:
+  - GwG-2-3
+- id: GwG-2-3-c
+  provision: GwG 2(3)(c)
+  summary: Persons who trade for own or third-party account in banknotes and coins, money market instruments, foreign exchange,
+    precious metals, commodities and securities and their derivatives.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  example_of:
+  - GwG-2-3
+- id: GwG-2-3-f
+  provision: GwG 2(3)(f)
+  summary: Persons who make investments as investment advisers.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  example_of:
+  - GwG-2-3
+- id: GwG-2-3-g
+  provision: GwG 2(3)(g)
+  summary: Persons who hold or manage securities.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  example_of:
+  - GwG-2-3
+- id: GwG-2-3bis
+  provision: GwG 2(3bis)
+  summary: Advisers are natural and legal persons who professionally, for third parties, participate in financial transactions
+    including raising funds in connection with the specific legal transactions in letters a to e.
+  concept: DEFINITION
+  test: PARTLY
+  level: CH1
+  layer: CONDITION
+- id: GwG-2-3bis-a
+  provision: GwG 2(3bis)(a)
+  summary: Purchase and sale of real estate.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-3bis
+- id: GwG-2-3bis-b
+  provision: GwG 2(3bis)(b)
+  summary: Formation and setting up of non-operating legal entities domiciled in Switzerland or of legal entities domiciled
+    abroad.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-3bis
+  cites:
+  - GwG-2a-6
+- id: GwG-2-3bis-c
+  provision: GwG 2(3bis)(c)
+  summary: Management and administration of non-operating legal entities.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-3bis
+  cites:
+  - GwG-2a-6
+- id: GwG-2-3bis-d
+  provision: GwG 2(3bis)(d)
+  summary: Contributions and distributions of non-operating legal entities.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-3bis
+  cites:
+  - GwG-2a-6
+- id: GwG-2-3bis-e
+  provision: GwG 2(3bis)(e)
+  summary: Purchase and sale of legal entities, provided the purchase or sale is made by a non-operating legal entity.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2-3bis
+  cites:
+  - GwG-2a-6
+  applies_if_all:
+  - FACT-2-3bis-e
+- id: FACT-2-3bis-e
+  provision: GwG 2(3bis)(e)
+  summary: The purchase or sale of the legal entity is made by a non-operating legal entity.
+  concept: FACT
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+- id: GwG-2-3ter
+  provision: GwG 2(3ter)
+  summary: Advisers also include natural and legal persons who professionally provide addresses or premises as domicile or
+    seat for legal entities for more than six months.
+  concept: DEFINITION
+  test: PARTLY
+  level: CH1
+  layer: CONDITION
+  threshold: MORE_THAN 6 MONTHS
+- id: GwG-2-4-a
+  provision: GwG 2(4)(a)
+  summary: The Swiss National Bank is excluded from the scope of the Act.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4-b
+  provision: GwG 2(4)(b)
+  summary: Tax-exempt occupational pension institutions are excluded from the scope of the Act.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4-c
+  provision: GwG 2(4)(c)
+  summary: Persons who provide their services exclusively to tax-exempt occupational pension institutions are excluded.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4-d
+  provision: GwG 2(4)(d)
+  summary: Financial intermediaries under para. 3 that provide their services exclusively to financial intermediaries under
+    para. 2 or to foreign financial intermediaries under equivalent supervision are excluded.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+  cites:
+  - GwG-2-2
+  - GwG-2-3
+- id: GwG-2-4-e
+  provision: GwG 2(4)(e)
+  summary: L-QIF in the legal form of SICAV or KmGK are excluded where the institute responsible for management under Art.
+    118h(1), (2) or (4) KAG takes over the performance of the duties of the Act.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+  applies_if_all:
+  - FACT-2-4-e
+- id: FACT-2-4-e
+  provision: GwG 2(4)(e)
+  summary: The institute responsible for management under Art. 118h(1), (2) or (4) KAG takes over the performance of the duties
+    contained in the Act.
+  concept: FACT
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+- id: GwG-2-4-f
+  provision: GwG 2(4)(f)
+  summary: Lawyers and notaries carrying out an activity in connection with court, criminal, administrative or arbitration
+    proceedings (representation, advice on preparing and conducting proceedings, establishing facts, assessing litigation
+    risks, preventing such proceedings, enforcing their results) are excluded.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4bis
+  provision: GwG 2(4bis)
+  summary: Natural and legal persons admitted or supervised by the Federal Audit Oversight Authority are excluded as advisers
+    for their audit and examination activity.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1-c
+- id: GwG-2-4ter-a
+  provision: GwG 2(4ter)(a)
+  summary: Transactions in real estate and legal entities arising from family, marriage or matrimonial property law, inheritance
+    law or gift, or between related persons under Art. 2(2)(a) FINIG, are excluded given the low risk.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4ter-b
+  provision: GwG 2(4ter)(b)
+  summary: Transfers of real estate and legal entities worth less than CHF 5 million are excluded, to the extent the price
+    is paid and received exclusively via banks or other financial intermediaries subject to the Act.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  threshold: LESS_THAN 5000000 CHF
+  exception_to:
+  - GwG-2-1
+  applies_if_all:
+  - FACT-2-4ter-b
+- id: FACT-2-4ter-b
+  provision: GwG 2(4ter)(b)
+  summary: The purchase price is paid and received exclusively via banks or other financial intermediaries subject to the
+    Act.
+  concept: FACT
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+- id: GwG-2-4ter-c
+  provision: GwG 2(4ter)(c)
+  summary: Purchase of owner-occupied residential property in Switzerland, or of residential property serving as replacement
+    property under Art. 12(3)(e) StHG, is excluded.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4ter-d
+  provision: GwG 2(4ter)(d)
+  summary: Transfer of agricultural holdings or land under the Federal Act on Rural Land Law to persons who intend to farm
+    them themselves is excluded.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4ter-e
+  provision: GwG 2(4ter)(e)
+  summary: Transfer of land for land consolidation and similar processes is excluded.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4ter-f
+  provision: GwG 2(4ter)(f)
+  summary: Corporate-body activity for operating legal entities and for charitable foundations and operating associations
+    domiciled in Switzerland is excluded.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4ter-g
+  provision: GwG 2(4ter)(g)
+  summary: Establishment of foundations by testamentary disposition is excluded.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2-4ter-h
+  provision: GwG 2(4ter)(h)
+  summary: Pure notarisation without ancillary advisory activity is excluded.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: EXCEPTION
+  exception_to:
+  - GwG-2-1
+- id: GwG-2a-1
+  provision: GwG 2a(1)
+  summary: Politically exposed persons are the persons listed in letters a to c.
+  concept: DEFINITION
+  test: ASSESSMENT
+  level: CH1
+  layer: CONDITION
+- id: GwG-2a-1-a
+  provision: GwG 2a(1)(a)
+  summary: Persons who hold or held leading public functions abroad, in particular heads of state and government, senior national
+    politicians, senior national officials in administration, judiciary, military and parties, and top bodies of state-owned
+    enterprises of national importance (foreign PEPs).
+  concept: DEFINITION
+  test: ASSESSMENT
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2a-1
+- id: GwG-2a-1-b
+  provision: GwG 2a(1)(b)
+  summary: Persons who hold or held leading public functions in Switzerland at national level in politics, administration,
+    military and judiciary, and members of the board of directors or executive management of state-owned enterprises of national
+    importance (domestic PEPs).
+  concept: DEFINITION
+  test: ASSESSMENT
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2a-1
+- id: GwG-2a-1-c
+  provision: GwG 2a(1)(c)
+  summary: Persons who hold or held a leading function in intergovernmental organisations and international sports federations,
+    in particular secretaries general, directors, deputy directors, members of governing bodies and persons with equivalent
+    functions (PEPs at international organisations).
+  concept: DEFINITION
+  test: ASSESSMENT
+  level: CH1
+  layer: CONDITION
+  part_of:
+  - GwG-2a-1
+- id: GwG-2a-2
+  provision: GwG 2a(2)
+  summary: Persons close to PEPs are natural persons who are recognisably close to persons under para. 1 for family, personal
+    or business reasons.
+  concept: DEFINITION
+  test: ASSESSMENT
+  level: CH1
+  layer: CONDITION
+  cites:
+  - GwG-2a-1
+- id: GwG-2a-3
+  provision: GwG 2a(3)
+  summary: Beneficial owners of an operating legal person are the natural persons who ultimately control it by holding, directly
+    or indirectly, alone or in concert with third parties, at least 25 percent of capital or votes, or who control it in another
+    way.
+  concept: DEFINITION
+  test: PARTLY
+  level: CH1
+  layer: CONDITION
+  threshold: AT_LEAST 25 PERCENT OF CAPITAL OR VOTES
+- id: FACT-2a-3-2
+  provision: GwG 2a(3) second sentence
+  summary: The beneficial owners of the operating legal person cannot be established.
+  concept: FACT
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+- id: GwG-2a-3-2
+  provision: GwG 2a(3) second sentence
+  summary: If the beneficial owners cannot be established, the identity of the highest member of the governing body must be
+    established.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: PROPERTY
+  addressee: NOT_STATED
+  part_of:
+  - GwG-2a-3
+  applies_if_all:
+  - FACT-2a-3-2
+- id: GwG-2a-4-1
+  provision: GwG 2a(4) first sentence
+  summary: Domestic PEPs no longer count as politically exposed under the Act once 18 months have passed after giving up the
+    function.
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: CH1
+  layer: CONSEQUENCE
+  cites:
+  - GwG-2a-1-b
+- id: GwG-2a-4-deadline
+  provision: GwG 2a(4) first sentence
+  summary: Period of 18 months after the domestic PEP gives up the function.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: PROPERTY
+  deadline: 18 MONTHS
+  deadline_start: CESSATION_OF_FUNCTION
+  limits:
+  - GwG-2a-4-1
+- id: GwG-2a-4-2
+  provision: GwG 2a(4) second sentence
+  summary: The general due diligence duties of financial intermediaries remain reserved.
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: CH1
+  layer: CONSEQUENCE
+  addressee: FINANCIAL_INTERMEDIARY
+  limits:
+  - GwG-2a-4-1
+- id: GwG-2a-5
+  provision: GwG 2a(5)
+  summary: International sports federations under para. 1(c) are the International Olympic Committee and the non-governmental
+    organisations it recognises that regulate one or more official sports at global level.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+  cites:
+  - GwG-2a-1-c
+- id: GwG-2a-6
+  provision: GwG 2a(6)
+  summary: Non-operating legal entities are legal persons, companies, institutions, foundations, trusts, fiduciary enterprises
+    and similar associations not founded or maintained to operate or support the operating activities of an enterprise or
+    group, in particular domiciliary companies.
+  concept: DEFINITION
+  test: ASSESSMENT
+  level: CH1
+  layer: CONDITION
+- id: FACT-2b-1
+  provision: GwG 2b(1)
+  summary: The same activity qualifies both as financial intermediation and as advisory under art. 2(3bis) or (3ter).
+  concept: FACT
+  test: PARTLY
+  level: CH1
+  layer: CONDITION
+- id: GwG-2b-1
+  provision: GwG 2b(1)
+  summary: For such an activity, the provisions applicable to financial intermediaries apply.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all:
+  - FACT-2b-1
+  cites:
+  - GwG-2-3bis
+  - GwG-2-3ter
+- id: FACT-2b-2
+  provision: GwG 2b(2)
+  summary: A person is active both as financial intermediary and as adviser.
+  concept: FACT
+  test: BOOLEAN
+  level: CH1
+  layer: CONDITION
+- id: GwG-2b-2-1
+  provision: GwG 2b(2) first sentence
+  summary: Such a person is subject to the provisions relevant to each individual activity.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: CORE
+  addressee:
+  - FINANCIAL_INTERMEDIARY
+  - ADVISER
+  applies_if_all:
+  - FACT-2b-2
+- id: GwG-2b-2-2
+  provision: GwG 2b(2) second sentence
+  summary: Such a person may declare that all his or her activities are subject to the provisions applicable to financial
+    intermediaries.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH1
+  layer: PROPERTY
+  addressee:
+  - FINANCIAL_INTERMEDIARY
+  - ADVISER
+  applies_if_all:
+  - FACT-2b-2
+  limits:
+  - GwG-2b-2-1
+- id: FACT-3-1
+  provision: GwG 3(1)
+  summary: A financial intermediary enters into a business relationship.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-3-1-1
+  provision: GwG 3(1) first sentence
+  summary: When entering into a business relationship, the financial intermediary must identify the contracting party on the
+    basis of a document with probative value.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-3-1
+- id: FACT-3-1-b
+  provision: GwG 3(1) second sentence
+  summary: The contracting party is a legal person.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-3-1-2
+  provision: GwG 3(1) second sentence
+  summary: If the contracting party is a legal person, the financial intermediary must take note of its power-of-attorney
+    provisions.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-3-1
+  - FACT-3-1-b
+- id: GwG-3-1-3
+  provision: GwG 3(1) second sentence
+  summary: If the contracting party is a legal person, the financial intermediary must verify the identity of the persons
+    who enter into the business relationship in its name.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-3-1
+  - FACT-3-1-b
+- id: FACT-3-2-a
+  provision: GwG 3(2)
+  summary: A cash transaction takes place with a contracting party not yet identified.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-3-2-b
+  provision: GwG 3(2)
+  summary: One or more transactions that appear linked reach a considerable value (the Act gives no fixed amount).
+  concept: FACT
+  test: UNDEFINED
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-3-2
+  provision: GwG 3(2)
+  summary: In cash transactions with a contracting party not yet identified, the duty to identify exists only if one or more
+    apparently linked transactions reach a considerable value.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-3-2-a
+  - FACT-3-2-b
+- id: FACT-3-3
+  provision: GwG 3(3)
+  summary: The amounts of a single premium, of periodic premiums or of the total premium volume reach a considerable value
+    (the Act gives no fixed amount).
+  concept: FACT
+  test: UNDEFINED
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-3-3
+  provision: GwG 3(3)
+  summary: Insurance institutions must identify the contracting party when the premium amounts reach a considerable value.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1
+  layer: CORE
+  addressee: INSURANCE_INSTITUTION
+  applies_if_all:
+  - FACT-3-3
+- id: FACT-3-4
+  provision: GwG 3(4)
+  summary: There are suspicions of possible money laundering or terrorist financing.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-3-4
+  provision: GwG 3(4)
+  summary: In the cases of paras 2 and 3, identification must also be carried out where there are suspicions, even if the
+    relevant amounts are not reached.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1
+  layer: PROPERTY
+  addressee: NOT_STATED
+  applies_if_all:
+  - FACT-3-4
+  limits:
+  - GwG-3-2
+  - GwG-3-3
+  cites:
+  - GwG-3-2
+  - GwG-3-3
+- id: GwG-4-1-1
+  provision: GwG 4(1) first sentence
+  summary: The financial intermediary must establish the beneficial owner with the care required by the circumstances and
+    verify the owner's identity to be sure who the beneficial owner is.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+- id: FACT-4-1-a
+  provision: GwG 4(1) second sentence
+  summary: The contracting party is a listed company.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-4-1-b
+  provision: GwG 4(1) second sentence
+  summary: The contracting party is a subsidiary majority-controlled by a listed company.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-4-1-2
+  provision: GwG 4(1) second sentence
+  summary: If the contracting party is a listed company or a subsidiary majority-controlled by one, establishing the beneficial
+    owner may be waived.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: EXCEPTION
+  addressee: FINANCIAL_INTERMEDIARY
+  exception_to:
+  - GwG-4-1-1
+  applies_if_any:
+  - FACT-4-1-a
+  - FACT-4-1-b
+- id: FACT-4-2-a
+  provision: GwG 4(2)(a)
+  summary: The contracting party is not identical with the beneficial owner, or doubts exist about this.
+  concept: FACT
+  test: PARTLY
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-4-2-b
+  provision: GwG 4(2)(b)
+  summary: The contracting party is a domiciliary company or an operating legal person.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-4-2-c
+  provision: GwG 4(2)(c)
+  summary: A cash transaction of considerable value under art. 3(2) is carried out.
+  concept: FACT
+  test: UNDEFINED
+  level: CH2-S1
+  layer: CONDITION
+  cites:
+  - GwG-3-2
+- id: GwG-4-2
+  provision: GwG 4(2)
+  summary: In the cases of letters a to c, the financial intermediary must obtain from the contracting party a written declaration,
+    or one provable in another form by text, on who the beneficial natural person is.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  form:
+  - WRITTEN
+  - OTHER_FORM_PROVABLE_BY_TEXT
+  applies_if_any:
+  - FACT-4-2-a
+  - FACT-4-2-b
+  - FACT-4-2-c
+- id: FACT-4-3
+  provision: GwG 4(3)
+  summary: The contracting party holds collective accounts or collective deposits with the financial intermediary.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-4-3
+  provision: GwG 4(3)
+  summary: The financial intermediary must require such contracting parties to provide a complete list of the beneficial owners
+    and to report every change.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-4-3
+- id: GwG-4-3-deadline
+  provision: GwG 4(3)
+  summary: Changes to the list of beneficial owners must be reported without delay.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: CH2-S1
+  layer: PROPERTY
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits:
+  - GwG-4-3
+- id: FACT-5-1-a
+  provision: GwG 5(1)
+  summary: Doubts arise in the course of the business relationship about the identity of the contracting party.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-5-1-b
+  provision: GwG 5(1)
+  summary: Doubts arise in the course of the business relationship about the beneficial ownership.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-5-1
+  provision: GwG 5(1)
+  summary: Where such doubts arise, the identification or the establishment of the beneficial owner under arts 3 and 4 must
+    be repeated.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_any:
+  - FACT-5-1-a
+  - FACT-5-1-b
+  cites:
+  - GwG-3-1-1
+  - GwG-3-1-2
+  - GwG-3-1-3
+  - GwG-3-2
+  - GwG-3-3
+  - GwG-3-4
+  - GwG-4-1-1
+  - GwG-4-2
+  - GwG-4-3
+- id: FACT-5-2-a
+  provision: GwG 5(2)
+  summary: The insurance is a surrender-value insurance.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-5-2-b
+  provision: GwG 5(2)
+  summary: On the insured event or on surrender, the person entitled to benefits is not identical with the one at the time
+    the contract was concluded.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-5-2
+  provision: GwG 5(2)
+  summary: In addition, insurance institutions must establish the beneficial owner again.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CORE
+  addressee: INSURANCE_INSTITUTION
+  applies_if_all:
+  - FACT-5-2-a
+  - FACT-5-2-b
+- id: GwG-6-1-1
+  provision: GwG 6(1) first sentence
+  summary: The financial intermediary must identify the nature and purpose of the business relationship desired by the contracting
+    party.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+- id: GwG-6-1-2
+  provision: GwG 6(1) second sentence
+  summary: The extent of information to obtain, the hierarchy level of the decision to enter into or continue a relationship,
+    and the periodicity of controls depend on the risk the contracting party represents.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: PROPERTY
+  addressee: NOT_STATED
+  limits:
+  - GwG-6-1-1
+- id: FACT-6-2-a
+  provision: GwG 6(2)(a)
+  summary: The transaction or business relationship appears unusual.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-6-2-a-1
+  provision: GwG 6(2)(a)
+  summary: The lawfulness of the transaction or business relationship is recognisable.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+  exception_to:
+  - FACT-6-2-a
+- id: FACT-6-2-b-1
+  provision: GwG 6(2)(b)
+  summary: There are indications that assets stem from a felony or a qualified tax offence under Art. 305bis no. 1bis StGB.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-6-2-b-2
+  provision: GwG 6(2)(b)
+  summary: There are indications that assets are subject to the power of disposal of a criminal or terrorist organisation
+    (Art. 260ter StGB).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-6-2-b-3
+  provision: GwG 6(2)(b)
+  summary: There are indications that assets serve terrorist financing (Art. 260quinquies para. 1 StGB).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-6-2-c
+  provision: GwG 6(2)(c)
+  summary: The transaction or business relationship carries an increased risk.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-6-2-d
+  provision: GwG 6(2)(d)
+  summary: The data of a contracting party, beneficial owner or authorised signatory of a business relationship or transaction
+    match, or are very similar to, data forwarded to the financial intermediary under Art. 22a(2) or (3).
+  concept: FACT
+  test: PARTLY
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-6-2
+  provision: GwG 6(2)
+  summary: The financial intermediary must clarify the background and purpose of a transaction or business relationship in
+    the cases of letters a to d.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_any:
+  - FACT-6-2-a
+  - FACT-6-2-b-1
+  - FACT-6-2-b-2
+  - FACT-6-2-b-3
+  - FACT-6-2-c
+  - FACT-6-2-d
+- id: FACT-6-3-a
+  provision: GwG 6(3)
+  summary: A business relationship exists with a foreign PEP.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-6-3-b
+  provision: GwG 6(3)
+  summary: A business relationship exists with a person close to a foreign PEP within the meaning of art. 2a(2).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-6-3
+  provision: GwG 6(3)
+  summary: Business relationships with foreign PEPs and persons close to them count in every case as business relationships
+    with increased risk.
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: CH2-S1
+  layer: CONSEQUENCE
+  addressee: NOT_STATED
+  applies_if_any:
+  - FACT-6-3-a
+  - FACT-6-3-b
+  cites:
+  - GwG-2a-1-a
+  - GwG-2a-2
+  input_to:
+  - FACT-6-2-c
+- id: FACT-6-4-a
+  provision: GwG 6(4)
+  summary: A business relationship exists with a domestic PEP or a PEP at an international organisation.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-6-4-b
+  provision: GwG 6(4)
+  summary: A business relationship exists with a person close to a domestic PEP or a PEP at an international organisation
+    within the meaning of art. 2a(2).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-6-4-c
+  provision: GwG 6(4)
+  summary: One or more further risk criteria exist.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-6-4
+  provision: GwG 6(4)
+  summary: Business relationships with domestic PEPs, PEPs at international organisations and persons close to them count
+    as relationships with increased risk in connection with one or more further risk criteria.
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: CH2-S1
+  layer: CONSEQUENCE
+  addressee: NOT_STATED
+  applies_if_any:
+  - FACT-6-4-a
+  - FACT-6-4-b
+  applies_if_all:
+  - FACT-6-4-c
+  cites:
+  - GwG-2a-1-b
+  - GwG-2a-1-c
+  - GwG-2a-2
+  input_to:
+  - FACT-6-2-c
+- id: GwG-7-1
+  provision: GwG 7(1)
+  summary: The financial intermediary must create records on executed transactions and on the clarifications required by the
+    Act so that expert third parties can form a reliable judgment on the transactions, the business relationships and compliance
+    with the Act.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+- id: GwG-7-1-1
+  provision: GwG 7(1)
+  summary: Records on executed transactions and on the clarifications required by the Act.
+  concept: EVIDENCE
+  test: BOOLEAN
+  level: CH2-S1
+  layer: EVIDENCE
+  part_of:
+  - GwG-7-1
+- id: GwG-7-1bis-1
+  provision: GwG 7(1bis) first sentence
+  summary: The financial intermediary periodically reviews the required records for currency and updates them where needed.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+- id: GwG-7-1bis-2
+  provision: GwG 7(1bis) second sentence
+  summary: The periodicity, extent and type of review and update depend on the risk the contracting party represents.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: PROPERTY
+  addressee: NOT_STATED
+  limits:
+  - GwG-7-1bis-1
+- id: GwG-7-2
+  provision: GwG 7(2)
+  summary: The financial intermediary retains the records so that it can comply with information and seizure requests of the
+    criminal prosecution authorities within a reasonable period.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+- id: GwG-7-2-deadline
+  provision: GwG 7(2)
+  summary: Information and seizure requests must be met within a reasonable period.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: CH2-S1
+  layer: PROPERTY
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits:
+  - GwG-7-2
+- id: GwG-7-3
+  provision: GwG 7(3)
+  summary: After the end of the business relationship or the completion of the transaction, the financial intermediary retains
+    the records for at least ten years.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  retention_min: 10 YEARS
+  retention_start:
+  - END_OF_BUSINESS_RELATIONSHIP
+  - COMPLETION_OF_TRANSACTION
+- id: FACT-7a-1
+  provision: GwG 7a
+  summary: The business relationship concerns only assets of low value (the Act gives no fixed amount).
+  concept: FACT
+  test: UNDEFINED
+  level: CH2-S1
+  layer: CONDITION
+- id: FACT-7a-2
+  provision: GwG 7a
+  summary: There are no suspicions of possible money laundering or terrorist financing.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONDITION
+- id: GwG-7a
+  provision: GwG 7a
+  summary: The financial intermediary may waive compliance with the due diligence duties of arts 3 to 7 if the business relationship
+    concerns only assets of low value and there are no suspicions of possible money laundering or terrorist financing.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1
+  layer: EXCEPTION
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-7a-1
+  - FACT-7a-2
+  exception_to:
+  - GwG-3-1-1
+  - GwG-3-1-2
+  - GwG-3-1-3
+  - GwG-3-2
+  - GwG-3-3
+  - GwG-3-4
+  - GwG-4-1-1
+  - GwG-4-2
+  - GwG-4-3
+  - GwG-5-1
+  - GwG-5-2
+  - GwG-6-1-1
+  - GwG-6-2
+  - GwG-7-1
+  - GwG-7-1bis-1
+  - GwG-7-2
+  - GwG-7-3
+- id: GwG-8-1
+  provision: GwG 8 first sentence
+  summary: Financial intermediaries take, in their area, the organisational measures necessary to prevent money laundering,
+    terrorist financing and breaches of coercive measures under the EmbG.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+- id: GwG-8-2
+  provision: GwG 8 second sentence
+  summary: Financial intermediaries ensure in particular sufficient training of staff.
+  concept: CONTROL_NAMED
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONTROL
+  addressee: FINANCIAL_INTERMEDIARY
+  example_of:
+  - GwG-8-1
+- id: GwG-8-3
+  provision: GwG 8 second sentence
+  summary: Financial intermediaries ensure in particular controls.
+  concept: CONTROL_NAMED
+  test: ASSESSMENT
+  level: CH2-S1
+  layer: CONTROL
+  addressee: FINANCIAL_INTERMEDIARY
+  example_of:
+  - GwG-8-1
+- id: FACT-8a-1
+  provision: GwG 8a(1)
+  summary: A dealer accepts more than CHF 100,000 in cash in a commercial transaction.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: CONDITION
+  threshold: MORE_THAN 100000 CHF
+- id: GwG-8a-1
+  provision: GwG 8a(1)
+  summary: Dealers under art. 2(1)(b) must fulfil the duties in letters a to c when they accept more than CHF 100,000 in cash
+    in a commercial transaction.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: CORE
+  addressee: DEALER
+  applies_if_all:
+  - FACT-8a-1
+- id: GwG-8a-1-a
+  provision: GwG 8a(1)(a)
+  summary: Identification of the contracting party (art. 3(1)).
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1a
+  layer: PROPERTY
+  part_of:
+  - GwG-8a-1
+  cites:
+  - GwG-3-1-1
+  - GwG-3-1-2
+  - GwG-3-1-3
+- id: GwG-8a-1-b
+  provision: GwG 8a(1)(b)
+  summary: Establishing the beneficial owner (art. 4(1) and (2)(a) and (b)).
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1a
+  layer: PROPERTY
+  part_of:
+  - GwG-8a-1
+  cites:
+  - GwG-4-1-1
+  - GwG-4-1-2
+  - GwG-4-2
+  - FACT-4-2-a
+  - FACT-4-2-b
+- id: GwG-8a-1-c
+  provision: GwG 8a(1)(c)
+  summary: Documentation duty (art. 7).
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1a
+  layer: PROPERTY
+  part_of:
+  - GwG-8a-1
+  cites:
+  - GwG-7-1
+  - GwG-7-1bis-1
+  - GwG-7-2
+  - GwG-7-3
+- id: FACT-8a-2-a
+  provision: GwG 8a(2)(a)
+  summary: The transaction appears unusual.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1a
+  layer: CONDITION
+- id: FACT-8a-2-a-1
+  provision: GwG 8a(2)(a)
+  summary: The lawfulness of the transaction is recognisable.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1a
+  layer: CONDITION
+  exception_to:
+  - FACT-8a-2-a
+- id: FACT-8a-2-b-1
+  provision: GwG 8a(2)(b)
+  summary: There are indications that assets stem from a felony or a qualified tax offence under Art. 305bis no. 1bis StGB.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1a
+  layer: CONDITION
+- id: FACT-8a-2-b-2
+  provision: GwG 8a(2)(b)
+  summary: There are indications that assets are subject to the power of disposal of a criminal or terrorist organisation
+    (Art. 260ter StGB).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1a
+  layer: CONDITION
+- id: FACT-8a-2-b-3
+  provision: GwG 8a(2)(b)
+  summary: There are indications that assets serve terrorist financing (Art. 260quinquies para. 1 StGB).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1a
+  layer: CONDITION
+- id: GwG-8a-2
+  provision: GwG 8a(2)
+  summary: Dealers must clarify the background and purpose of a transaction in the cases of letters a and b.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1a
+  layer: CORE
+  addressee: DEALER
+  applies_if_any:
+  - FACT-8a-2-a
+  - FACT-8a-2-b-1
+  - FACT-8a-2-b-2
+  - FACT-8a-2-b-3
+- id: FACT-8a-2bis
+  provision: GwG 8a(2bis)
+  summary: The commercial transaction involves precious metals within the meaning of Art. 1(1) EMKG or precious stones.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: CONDITION
+- id: GwG-8a-2bis
+  provision: GwG 8a(2bis)
+  summary: For commercial transactions with precious metals or precious stones, the relevant threshold under para. 1 is CHF
+    15,000.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: PROPERTY
+  addressee: DEALER
+  threshold: 15000 CHF
+  applies_if_all:
+  - FACT-8a-2bis
+  limits:
+  - FACT-8a-1
+  - GwG-8a-1
+- id: FACT-8a-2ter
+  provision: GwG 8a(2ter)
+  summary: Financial intermediaries professionally trade in bank precious metals within the meaning of the precious metals
+    legislation.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: CONDITION
+- id: GwG-8a-2ter
+  provision: GwG 8a(2ter)
+  summary: Financial intermediaries that professionally trade in bank precious metals are not subject to paras 1 to 2bis.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: EXCEPTION
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-8a-2ter
+  exception_to:
+  - GwG-8a-1
+  - GwG-8a-2
+  - GwG-8a-2bis
+- id: FACT-8a-3-a
+  provision: GwG 8a(3)
+  summary: The cash payment is made in several tranches.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: CONDITION
+- id: FACT-8a-3-b
+  provision: GwG 8a(3)
+  summary: The individual tranches are below the applicable threshold.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: CONDITION
+- id: FACT-8a-3-c
+  provision: GwG 8a(3)
+  summary: Added together, the tranches exceed the applicable threshold.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: CONDITION
+- id: GwG-8a-3
+  provision: GwG 8a(3)
+  summary: Dealers are subject to the duties of paras 1 and 2 also where cash is paid in several tranches that are each below
+    the threshold but together exceed it.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: PROPERTY
+  addressee: DEALER
+  applies_if_all:
+  - FACT-8a-3-a
+  - FACT-8a-3-b
+  - FACT-8a-3-c
+  limits:
+  - GwG-8a-1
+  - GwG-8a-2
+- id: FACT-8a-4
+  provision: GwG 8a(4)
+  summary: A dealer in real estate accepts cash in a commercial transaction.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: CONDITION
+- id: GwG-8a-4
+  provision: GwG 8a(4)
+  summary: Dealers in real estate are also subject to the duties of paras 1 and 2 when they accept cash in a commercial transaction.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1a
+  layer: PROPERTY
+  addressee: DEALER
+  applies_if_all:
+  - FACT-8a-4
+  limits:
+  - GwG-8a-1
+  - GwG-8a-2
+- id: GwG-8b-1
+  provision: GwG 8b(1)
+  summary: Advisers must fulfil the duties in letters a to c.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1b
+  layer: CORE
+  addressee: ADVISER
+- id: GwG-8b-1-a
+  provision: GwG 8b(1)(a)
+  summary: Identification of the customer (art. 3(1)).
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1b
+  layer: PROPERTY
+  part_of:
+  - GwG-8b-1
+  cites:
+  - GwG-3-1-1
+  - GwG-3-1-2
+  - GwG-3-1-3
+- id: GwG-8b-1-b
+  provision: GwG 8b(1)(b)
+  summary: Establishing the beneficial owner (art. 4(1) and (2)(a) and (b)).
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: PROPERTY
+  part_of:
+  - GwG-8b-1
+  cites:
+  - GwG-4-1-1
+  - GwG-4-1-2
+  - GwG-4-2
+  - FACT-4-2-a
+  - FACT-4-2-b
+- id: GwG-8b-1-c
+  provision: GwG 8b(1)(c)
+  summary: Documentation duty (art. 7).
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: PROPERTY
+  part_of:
+  - GwG-8b-1
+  cites:
+  - GwG-7-1
+  - GwG-7-1bis-1
+  - GwG-7-2
+  - GwG-7-3
+- id: GwG-8b-2
+  provision: GwG 8b(2)
+  summary: Advisers must identify the subject and purpose of the business or service the customer wants.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S1b
+  layer: CORE
+  addressee: ADVISER
+- id: FACT-8b-3
+  provision: GwG 8b(3)
+  summary: Clarification is justified in view of the high risks arising from the business, the service or the customer.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: CONDITION
+- id: GwG-8b-3
+  provision: GwG 8b(3)
+  summary: Advisers must clarify the background and purpose of a business or service when this is justified in view of the
+    high risks arising from it or from the customer.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: CORE
+  addressee: ADVISER
+  applies_if_all:
+  - FACT-8b-3
+- id: GwG-8c-1
+  provision: GwG 8c(1)
+  summary: The extent of the due diligence duties depends on the risks arising from the business, the service or the customer.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: CORE
+  addressee: NOT_STATED
+- id: GwG-8c-2-1
+  provision: GwG 8c(2) first sentence
+  summary: The self-regulatory organisation regulates the extent of the due diligence duties for the advisers affiliated with
+    it.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1b
+  layer: CORE
+  addressee: SELF_REGULATORY_ORGANISATION
+- id: GwG-8c-2-2
+  provision: GwG 8c(2) second sentence
+  summary: The self-regulatory organisation provides for simplified or enhanced due diligence duties to take account of low
+    or high risks of a business, service or customer.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: CORE
+  addressee: SELF_REGULATORY_ORGANISATION
+- id: GwG-8c-2-3
+  provision: GwG 8c(2) third sentence
+  summary: The self-regulatory organisation sets in particular the circumstances under which advisers must clarify background
+    and purpose under art. 8b(3).
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S1b
+  layer: PROPERTY
+  addressee: SELF_REGULATORY_ORGANISATION
+  example_of:
+  - GwG-8c-2-1
+  limits:
+  - GwG-8b-3
+  cites:
+  - GwG-8b-3
+- id: GwG-8d-1
+  provision: GwG 8d first sentence
+  summary: Advisers take, in their area, the organisational measures necessary to prevent money laundering, terrorist financing
+    and breaches of coercive measures under the EmbG.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: CORE
+  addressee: ADVISER
+- id: GwG-8d-2
+  provision: GwG 8d second sentence
+  summary: Advisers ensure in particular sufficient training of staff.
+  concept: CONTROL_NAMED
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: CONTROL
+  addressee: ADVISER
+  example_of:
+  - GwG-8d-1
+- id: GwG-8d-3
+  provision: GwG 8d second sentence
+  summary: Advisers ensure in particular controls.
+  concept: CONTROL_NAMED
+  test: ASSESSMENT
+  level: CH2-S1b
+  layer: CONTROL
+  addressee: ADVISER
+  example_of:
+  - GwG-8d-1
+- id: GwG-9-1
+  provision: GwG 9(1)
+  summary: A financial intermediary must report to the Reporting Office (art. 23) without delay in the cases of letters a
+    to c.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+- id: GwG-9-1-deadline
+  provision: GwG 9(1)
+  summary: The report must be made without delay.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: CH2-S2
+  layer: PROPERTY
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits:
+  - GwG-9-1
+- id: GwG-9-1-a
+  provision: GwG 9(1)(a)
+  summary: The financial intermediary knows or has a reasonable suspicion that the assets involved in the business relationship
+    fall in one of the categories 1 to 4.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: PROPERTY
+  part_of:
+  - GwG-9-1
+- id: FACT-9-1-a-1
+  provision: GwG 9(1)(a)(1)
+  summary: The assets are connected with a criminal offence under Art. 260ter or 305bis StGB.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1-a
+- id: FACT-9-1-a-2
+  provision: GwG 9(1)(a)(2)
+  summary: The assets stem from a felony or a qualified tax offence under Art. 305bis no. 1bis StGB.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1-a
+- id: FACT-9-1-a-3
+  provision: GwG 9(1)(a)(3)
+  summary: The assets are subject to the power of disposal of a criminal or terrorist organisation.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1-a
+- id: FACT-9-1-a-4
+  provision: GwG 9(1)(a)(4)
+  summary: The assets serve terrorist financing (Art. 260quinquies para. 1 StGB).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1-a
+- id: FACT-9-1-b
+  provision: GwG 9(1)(b)
+  summary: The financial intermediary breaks off negotiations to enter into a business relationship because of a reasonable
+    suspicion under letter a.
+  concept: FACT
+  test: PARTLY
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9-1-b
+  provision: GwG 9(1)(b)
+  summary: Report required where the financial intermediary breaks off negotiations to enter into a business relationship
+    because of a reasonable suspicion under letter a.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S2
+  layer: PROPERTY
+  part_of:
+  - GwG-9-1
+  applies_if_all:
+  - FACT-9-1-b
+  cites:
+  - GwG-9-1-a
+- id: FACT-9-1-c
+  provision: GwG 9(1)(c)
+  summary: On the basis of clarifications under art. 6(2)(d), the financial intermediary knows or has reason to assume that
+    data forwarded under Art. 22a(2) or (3) of a person or organisation correspond to data of a contracting party, beneficial
+    owner or authorised signatory of a business relationship or transaction.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  cites:
+  - FACT-6-2-d
+- id: GwG-9-1-c
+  provision: GwG 9(1)(c)
+  summary: Report required where clarifications under art. 6(2)(d) show or give reason to assume that forwarded data correspond
+    to data of a contracting party, beneficial owner or authorised signatory.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: PROPERTY
+  part_of:
+  - GwG-9-1
+  applies_if_all:
+  - FACT-9-1-c
+- id: GwG-9-1bis
+  provision: GwG 9(1bis)
+  summary: A dealer must report to the Reporting Office without delay if he or she knows or has a reasonable suspicion that
+    the cash means of payment in a commercial transaction fall in one of letters a to d.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CORE
+  addressee: DEALER
+- id: GwG-9-1bis-deadline
+  provision: GwG 9(1bis)
+  summary: The dealer's report must be made without delay.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: CH2-S2
+  layer: PROPERTY
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits:
+  - GwG-9-1bis
+- id: FACT-9-1bis-a
+  provision: GwG 9(1bis)(a)
+  summary: The cash means of payment are connected with a criminal offence under Art. 260ter or 305bis StGB.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1bis
+- id: FACT-9-1bis-b
+  provision: GwG 9(1bis)(b)
+  summary: The cash means of payment stem from a felony or a qualified tax offence under Art. 305bis no. 1bis StGB.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1bis
+- id: FACT-9-1bis-c
+  provision: GwG 9(1bis)(c)
+  summary: The cash means of payment are subject to the power of disposal of a criminal or terrorist organisation.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1bis
+- id: FACT-9-1bis-d
+  provision: GwG 9(1bis)(d)
+  summary: The cash means of payment serve terrorist financing (Art. 260quinquies para. 1 StGB).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1bis
+- id: GwG-9-1ter
+  provision: GwG 9(1ter)
+  summary: An adviser must report to the Reporting Office without delay in the cases of letters a to c.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CORE
+  addressee: ADVISER
+- id: GwG-9-1ter-deadline
+  provision: GwG 9(1ter)
+  summary: The adviser's report must be made without delay.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: CH2-S2
+  layer: PROPERTY
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits:
+  - GwG-9-1ter
+- id: GwG-9-1ter-a
+  provision: GwG 9(1ter)(a)
+  summary: The adviser knows or has a reasonable suspicion that the assets involved in the business or service fall in one
+    of the categories 1 to 4.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: PROPERTY
+  part_of:
+  - GwG-9-1ter
+- id: FACT-9-1ter-a-1
+  provision: GwG 9(1ter)(a)(1)
+  summary: The assets are connected with a criminal offence under Art. 260ter or 305bis StGB.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1ter-a
+- id: FACT-9-1ter-a-2
+  provision: GwG 9(1ter)(a)(2)
+  summary: The assets stem from a felony or a qualified tax offence under Art. 305bis no. 1bis StGB.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1ter-a
+- id: FACT-9-1ter-a-3
+  provision: GwG 9(1ter)(a)(3)
+  summary: The assets are subject to the power of disposal of a criminal or terrorist organisation.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1ter-a
+- id: FACT-9-1ter-a-4
+  provision: GwG 9(1ter)(a)(4)
+  summary: The assets serve terrorist financing (Art. 260quinquies para. 1 StGB).
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  part_of:
+  - GwG-9-1ter-a
+- id: FACT-9-1ter-b
+  provision: GwG 9(1ter)(b)
+  summary: The adviser breaks off negotiations about his or her services because of a reasonable suspicion under letter a.
+  concept: FACT
+  test: PARTLY
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9-1ter-b
+  provision: GwG 9(1ter)(b)
+  summary: Report required where the adviser breaks off negotiations about his or her services because of a reasonable suspicion
+    under letter a.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S2
+  layer: PROPERTY
+  part_of:
+  - GwG-9-1ter
+  applies_if_all:
+  - FACT-9-1ter-b
+  cites:
+  - GwG-9-1ter-a
+- id: FACT-9-1ter-c
+  provision: GwG 9(1ter)(c)
+  summary: On the basis of clarifications under art. 8b(3), the adviser knows or has reason to assume that data forwarded
+    under Art. 22a(2) of a person or organisation correspond to data of a customer, beneficial owner or authorised signatory
+    of a business relationship, business or service.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+  cites:
+  - GwG-8b-3
+- id: GwG-9-1ter-c
+  provision: GwG 9(1ter)(c)
+  summary: Report required where clarifications under art. 8b(3) show or give reason to assume that forwarded data correspond
+    to data of a customer, beneficial owner or authorised signatory.
+  concept: REQUIREMENT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: PROPERTY
+  part_of:
+  - GwG-9-1ter
+  applies_if_all:
+  - FACT-9-1ter-c
+- id: GwG-9-1quater-1
+  provision: GwG 9(1quater) first sentence
+  summary: Reports under paras 1, 1bis and 1ter must show the name of the financial intermediary, dealer or adviser.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CORE
+  addressee:
+  - FINANCIAL_INTERMEDIARY
+  - DEALER
+  - ADVISER
+  cites:
+  - GwG-9-1
+  - GwG-9-1bis
+  - GwG-9-1ter
+- id: FACT-9-1quater-2
+  provision: GwG 9(1quater) second sentence
+  summary: The possibility of the Reporting Office and the competent prosecution authority to make immediate contact remains
+    guaranteed.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9-1quater-2
+  provision: GwG 9(1quater) second sentence
+  summary: The staff handling the case may be anonymised in the report, provided the Reporting Office and the prosecution
+    authority can still make immediate contact.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S2
+  layer: PROPERTY
+  addressee:
+  - FINANCIAL_INTERMEDIARY
+  - DEALER
+  - ADVISER
+  limits:
+  - GwG-9-1quater-1
+  applies_if_all:
+  - FACT-9-1quater-2
+- id: GwG-9-1quinquies
+  provision: GwG 9(1quinquies)
+  summary: In the cases of para. 1, a reasonable suspicion exists where the financial intermediary has a concrete indication
+    or several indications that para. 1(a) could be met for the assets involved, and the suspicion cannot be dispelled by
+    additional clarifications under art. 6.
+  concept: DEFINITION
+  test: PARTLY
+  level: CH2-S2
+  layer: CONDITION
+  limits:
+  - GwG-9-1
+  cites:
+  - GwG-9-1-a
+  - GwG-6-1-1
+  - GwG-6-1-2
+  - GwG-6-2
+- id: GwG-9-1sexies
+  provision: GwG 9(1sexies)
+  summary: In the cases of paras 1bis and 1ter, the definition of reasonable suspicion in para. 1quinquies applies by analogy.
+  concept: DEFINITION
+  test: PARTLY
+  level: CH2-S2
+  layer: CONDITION
+  cites:
+  - GwG-9-1quinquies
+  limits:
+  - GwG-9-1bis
+  - GwG-9-1ter
+- id: FACT-9-2-a
+  provision: GwG 9(2)(a)
+  summary: The lawyer or notary carries out a financial transaction in the name or for the account of a client.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+- id: FACT-9-2-b
+  provision: GwG 9(2)(b)
+  summary: The information held by the lawyer or notary is not protected by professional secrecy under Art. 321 StGB.
+  concept: FACT
+  test: PARTLY
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9-2
+  provision: GwG 9(2)
+  summary: A person acting as lawyer or notary must report suspicion only if both conditions in letters a and b are met.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S2
+  layer: PROPERTY
+  addressee: LAWYER_NOTARY
+  applies_if_all:
+  - FACT-9-2-a
+  - FACT-9-2-b
+  limits:
+  - GwG-9-1
+  - GwG-9-1bis
+  - GwG-9-1ter
+- id: FACT-9a-1-a
+  provision: GwG 9a(1)
+  summary: The Reporting Office is carrying out its analysis under art. 23(2).
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+- id: FACT-9a-1-b
+  provision: GwG 9a(1)
+  summary: A customer order concerns assets reported under art. 9(1)(a) or under Art. 305ter(2) StGB.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+  cites:
+  - GwG-9-1-a
+- id: GwG-9a-1
+  provision: GwG 9a(1)
+  summary: During the analysis by the Reporting Office, the financial intermediary executes customer orders concerning assets
+    reported under art. 9(1)(a) or Art. 305ter(2) StGB.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-9a-1-a
+  - FACT-9a-1-b
+- id: FACT-9a-2
+  provision: GwG 9a(2)
+  summary: The customer order concerns significant assets.
+  concept: FACT
+  test: ASSESSMENT
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9a-2
+  provision: GwG 9a(2)
+  summary: Customer orders concerning significant assets are executed only in a form that allows the prosecution authorities
+    to follow the paper trail.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S2
+  layer: PROPERTY
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-9a-2
+  limits:
+  - GwG-9a-1
+- id: FACT-9b-1-a
+  provision: GwG 9b(1)
+  summary: The financial intermediary has made a report under art. 9(1)(a) or under Art. 305ter(2) StGB.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+  cites:
+  - GwG-9-1-a
+- id: FACT-9b-1-b
+  provision: GwG 9b(1)
+  summary: The Reporting Office has not informed the financial intermediary within 40 working days that it forwards the reported
+    information to a prosecution authority.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9b-1
+  provision: GwG 9b(1)
+  summary: If the Reporting Office does not inform the financial intermediary within 40 working days that it forwards the
+    reported information to a prosecution authority, the financial intermediary may break off the business relationship.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-9b-1-a
+  - FACT-9b-1-b
+- id: GwG-9b-1-deadline
+  provision: GwG 9b(1)
+  summary: Period of 40 working days after the report.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: PROPERTY
+  deadline: 40 ARBEITSTAGE
+  deadline_start: REPORT
+  limits:
+  - GwG-9b-1
+  - FACT-9b-1-b
+- id: FACT-9b-2
+  provision: GwG 9b(2)
+  summary: The financial intermediary wants to break off the business relationship.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9b-2
+  provision: GwG 9b(2)
+  summary: A financial intermediary who wants to break off the business relationship may allow the withdrawal of significant
+    assets only in a form that allows the prosecution authorities to follow the paper trail.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: CH2-S2
+  layer: PROPERTY
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-9b-2
+  limits:
+  - GwG-9b-1
+- id: FACT-9b-2bis
+  provision: GwG 9b(2bis)
+  summary: An adviser has filed a report.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9b-2bis
+  provision: GwG 9b(2bis)
+  summary: An adviser who files a report may break off the business relationship at any time.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CORE
+  addressee: ADVISER
+  applies_if_all:
+  - FACT-9b-2bis
+  cites:
+  - GwG-9-1ter
+- id: FACT-9b-3
+  provision: GwG 9b(3)
+  summary: The business relationship is broken off.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-9b-3
+  provision: GwG 9b(3)
+  summary: The break-off of the business relationship and the date of the break-off must be communicated to the Reporting
+    Office without delay.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all:
+  - FACT-9b-3
+- id: GwG-9b-3-deadline
+  provision: GwG 9b(3)
+  summary: The communication to the Reporting Office must be made without delay.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: CH2-S2
+  layer: PROPERTY
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits:
+  - GwG-9b-3
+- id: GwG-9b-4
+  provision: GwG 9b(4)
+  summary: After the break-off, the prohibition of information under art. 10a(1) must continue to be observed.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CORE
+  addressee: NOT_STATED
+  applies_if_all:
+  - FACT-9b-3
+- id: FACT-10-1
+  provision: GwG 10(1)
+  summary: The Reporting Office informs the financial intermediary that it forwards the reported information to a prosecution
+    authority.
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-10-1
+  provision: GwG 10(1)
+  summary: The financial intermediary freezes the assets entrusted to it that are connected with a report under art. 9(1)(a)
+    or Art. 305ter(2) StGB as soon as the Reporting Office informs it of the forwarding.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-10-1
+  cites:
+  - GwG-9-1-a
+- id: GwG-10-1-deadline
+  provision: GwG 10(1)
+  summary: The freeze must be made as soon as the Reporting Office informs the financial intermediary of the forwarding.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: PROPERTY
+  deadline: AS_SOON_AS
+  deadline_start: COMMUNICATION_BY_REPORTING_OFFICE
+  limits:
+  - GwG-10-1
+- id: FACT-10-1bis
+  provision: GwG 10(1bis)
+  summary: The financial intermediary has made a report under art. 9(1)(c).
+  concept: FACT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CONDITION
+- id: GwG-10-1bis
+  provision: GwG 10(1bis)
+  summary: The financial intermediary freezes without delay the assets entrusted to it that are connected with a report under
+    art. 9(1)(c).
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: CORE
+  addressee: FINANCIAL_INTERMEDIARY
+  applies_if_all:
+  - FACT-10-1bis
+  cites:
+  - GwG-9-1-c
+- id: GwG-10-1bis-deadline
+  provision: GwG 10(1bis)
+  summary: The freeze must be made without delay.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: CH2-S2
+  layer: PROPERTY
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits:
+  - GwG-10-1bis
+- id: GwG-10-2
+  provision: GwG 10(2)
+  summary: The financial intermediary maintains the freeze until an order of the competent prosecution authority arrives,
+    but at most five working days.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: PROPERTY
+  addressee: FINANCIAL_INTERMEDIARY
+  limits:
+  - GwG-10-1
+  - GwG-10-1bis
+- id: GwG-10-2-deadline
+  provision: GwG 10(2)
+  summary: Maximum freeze period of five working days (Werktage), counted from the Reporting Office's communication of the
+    forwarding (para. 1) or from the financial intermediary's report (para. 1bis).
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: CH2-S2
+  layer: PROPERTY
+  deadline: 5 WERKTAGE
+  deadline_start:
+  - COMMUNICATION_BY_REPORTING_OFFICE (para. 1)
+  - REPORT_TO_REPORTING_OFFICE (para. 1bis)
+  limits:
+  - GwG-10-2
+levels:
+- level: CH1
+  number: 'Chapter 1: General provisions'
+- level: CH2
+  number: 'Chapter 2: Duties'
+- level: CH2-S1
+  number: 'Chapter 2, Section 1: Due diligence duties of financial intermediaries'
+  parent: CH2
+- level: CH2-S1a
+  number: 'Chapter 2, Section 1a: Due diligence duties of dealers'
+  parent: CH2
+- level: CH2-S1b
+  number: 'Chapter 2, Section 1b: Due diligence duties of advisers'
+  parent: CH2
+- level: CH2-S2
+  number: 'Chapter 2, Section 2: Duties in case of suspicion of money laundering'
+  parent: CH2

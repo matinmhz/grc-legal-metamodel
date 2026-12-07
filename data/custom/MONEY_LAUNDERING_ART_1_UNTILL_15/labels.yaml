@@ -1,0 +1,346 @@
+# Generated from GWG_units_v1.xlsx by the Extract Compliance Units feature.
+columns:
+  Unit:
+    type: Column
+    meaning: Unique ID of a unit; keeps the letters and numbers of the provision, prefix FACT- for fact conditions, suffix
+      -deadline for deadline units.
+    source: Prompt v1
+  Provision:
+    type: Column
+    meaning: Article, paragraph, letter or sentence of the GwG that the unit models.
+    source: Prompt v1
+  Summary:
+    type: Column
+    meaning: One short English sentence per unit. The authoritative German text was read; the English wording is the modeller's
+      own summary, not an official translation.
+    source: GwG (German text); prompt v1
+  Concept:
+    type: Column
+    meaning: Kind of unit; one value from the concept list.
+    source: Prompt v1
+  Test:
+    type: Column
+    meaning: How the unit is checked; one value from the test list. It is a modelling judgment, not a legal finding.
+    source: Prompt v1
+  From:
+    type: Column
+    meaning: Unit where a relation starts.
+    source: Prompt v1
+  Relation:
+    type: Column
+    meaning: Type of the link between two units.
+    source: Prompt v1
+  To:
+    type: Column
+    meaning: Unit where a relation ends.
+    source: Prompt v1
+  Attribute:
+    type: Column
+    meaning: Name of an attribute attached to a unit.
+    source: Prompt v1
+  Value:
+    type: Column
+    meaning: Value of an attribute, in the terms of the text or the allowed values.
+    source: Prompt v1
+  Level:
+    type: Column
+    meaning: Code of the part of the law that contains the unit.
+    source: Prompt v1
+  Layer:
+    type: Column
+    meaning: Role of the unit in the model, computed from concept and relations.
+    source: Prompt v1
+concepts:
+  REQUIREMENT:
+    type: Concept
+    meaning: A rule the company must follow, a condition for it to apply, or an exception to it.
+    source: Prompt v1
+  CONTROL_NAMED:
+    type: Concept
+    meaning: 'A control mechanism named or described in the law (here: staff training and controls in arts 8 and 8d).'
+    source: Prompt v1; GwG 8, 8d
+  CONTROL_DEDUCED:
+    type: Concept
+    meaning: A control the law does not name, derived from a duty it helps to meet. Not used.
+    source: Prompt v1
+  RISK:
+    type: Concept
+    meaning: 'A risk named in the law, or a fine. Not used: no fine lies in the supplied range.'
+    source: Prompt v1
+  CRITERION:
+    type: Concept
+    meaning: A factor the law lists for an assessment. Not used.
+    source: Prompt v1
+  LEGAL_EFFECT:
+    type: Concept
+    meaning: A legal effect the law attaches to a fact; neither a risk level nor a sanction.
+    source: Prompt v1
+  FACT:
+    type: Concept
+    meaning: A situation or event stated in the law that switches a rule on.
+    source: Prompt v1
+  ROLE:
+    type: Concept
+    meaning: A person or body that is accountable or must be named. Not used.
+    source: Prompt v1
+  ISSUE:
+    type: Concept
+    meaning: An event that triggers duties. Not used.
+    source: Prompt v1
+  EVIDENCE:
+    type: Concept
+    meaning: A document or record that an auditor can inspect.
+    source: Prompt v1
+  DEFINITION:
+    type: Concept
+    meaning: A legal term the law defines. It orders nothing.
+    source: Prompt v1
+tests:
+  BOOLEAN:
+    type: Test
+    meaning: Yes or no, found from facts such as a date, a number or a document.
+    source: Prompt v1
+  PARTLY:
+    type: Test
+    meaning: Part is a fact, part needs a judgment.
+    source: Prompt v1
+  ASSESSMENT:
+    type: Test
+    meaning: The answer needs a judgment.
+    source: Prompt v1
+  UNDEFINED:
+    type: Test
+    meaning: The law gives no fixed value (for example without delay, considerable value).
+    source: Prompt v1
+  NONE:
+    type: Test
+    meaning: Not a test for the company; the unit states a consequence or the subject matter.
+    source: Prompt v1
+relations:
+  APPLIES_IF_ALL:
+    type: Relation
+    meaning: The unit applies only if all the To units are true.
+    source: Prompt v1
+  APPLIES_IF_ANY:
+    type: Relation
+    meaning: The unit applies if at least one To unit is true; if a unit has both kinds, every set is required.
+    source: Prompt v1
+  EXCEPTION_TO:
+    type: Relation
+    meaning: If the From unit is true, the To unit does not apply.
+    source: Prompt v1
+  ALTERNATIVE_TO:
+    type: Relation
+    meaning: Another way to meet the same condition. Not used.
+    source: Prompt v1
+  PART_OF:
+    type: Relation
+    meaning: The From unit is a content element of the To unit; where the To unit lists categories or alternative grounds,
+      it is true if any From unit is true.
+    source: Prompt v1
+  INPUT_TO:
+    type: Relation
+    meaning: A factor taken into account in the To unit.
+    source: Prompt v1
+  EXAMPLE_OF:
+    type: Relation
+    meaning: A case the law lists with in particular (insbesondere, namentlich).
+    source: Prompt v1
+  LIMITS:
+    type: Relation
+    meaning: The From unit narrows or qualifies the To unit; a deadline is its own unit linked by LIMITS. Not inherited.
+    source: Prompt v1
+  CITES:
+    type: Relation
+    meaning: The text of the From unit expressly refers to the To unit, or uses a term defined by it.
+    source: Prompt v1
+  SANCTIONED_BY:
+    type: Relation
+    meaning: A breach is sanctioned by a fine unit. Not used in the supplied range.
+    source: Prompt v1
+  SERVES:
+    type: Relation
+    meaning: 'Not used: no earlier workbook.'
+    source: Prompt v1
+  EVIDENCES:
+    type: Relation
+    meaning: 'Not used: no earlier workbook.'
+    source: Prompt v1
+  LEADS_TO:
+    type: Relation
+    meaning: 'Not used: no earlier workbook.'
+    source: Prompt v1
+  IMPLEMENTS:
+    type: Relation
+    meaning: 'Links an ordinance unit to the statute unit it implements. Not used: no ordinance modelled.'
+    source: Prompt v1
+attributes:
+  ADDRESSEE:
+    type: Attribute
+    meaning: 'Addressee named by the text. Values used are official terms of the GwG: FINANCIAL_INTERMEDIARY (Finanzintermediär),
+      DEALER (Händlerin oder Händler), ADVISER (Beraterin oder Berater), INSURANCE_INSTITUTION (Versicherungseinrichtung),
+      SELF_REGULATORY_ORGANISATION (Selbstregulierungsorganisation), LAWYER_NOTARY (Anwältin, Anwalt, Notarin, Notar), or
+      NOT_STATED. Given on duty units only; children of PART_OF inherit it; deadline units take the addressee of the unit
+      they limit.'
+    source: GwG 2, 3-10; prompt v1
+  DEADLINE:
+    type: Attribute
+    meaning: Period as stated in the text (for example 40 ARBEITSTAGE, 5 WERKTAGE, 18 MONTHS) or UNDEFINED for without delay.
+    source: Prompt v1
+  DEADLINE_START:
+    type: Attribute
+    meaning: Event from which a period runs, or NOT_STATED where the text does not say.
+    source: Prompt v1
+  THRESHOLD:
+    type: Attribute
+    meaning: Numeric cut-off as the text states it.
+    source: Prompt v1
+  MAX_AMOUNT:
+    type: Attribute
+    meaning: Limit of a fine. Not used.
+    source: Prompt v1
+  FORM:
+    type: Attribute
+    meaning: Admitted form; WRITTEN, plus OTHER_FORM_PROVABLE_BY_TEXT for the text term in anderer Form durch Text nachweisbar
+      (art. 4(2)).
+    source: GwG 4(2); prompt v1
+  TRIGGER:
+    type: Attribute
+    meaning: Request that switches a duty on. Not used.
+    source: Prompt v1
+  RETENTION_MIN:
+    type: Attribute
+    meaning: 'Minimum retention period (art. 7(3): 10 YEARS).'
+    source: GwG 7(3)
+  RETENTION_START:
+    type: Attribute
+    meaning: Event from which retention runs (end of business relationship or completion of transaction).
+    source: GwG 7(3)
+  REFERENCE_DATE:
+    type: Attribute
+    meaning: Reference date used by the law. Not used.
+    source: Prompt v1
+  FAULT:
+    type: Attribute
+    meaning: Degree of fault for an offence. Not used.
+    source: Prompt v1
+  PROSECUTION:
+    type: Attribute
+    meaning: Prosecution rule. Not used.
+    source: Prompt v1
+levels:
+  CH1:
+    type: Level
+    meaning: 'Chapter 1: General provisions (arts 1 to 2b).'
+    source: GwG heading
+  CH2:
+    type: Level
+    meaning: 'Chapter 2: Duties; parent of the sections below; no unit sits directly at this level.'
+    source: GwG heading
+  CH2-S1:
+    type: Level
+    meaning: 'Section 1: Due diligence duties of financial intermediaries (arts 3 to 8).'
+    source: GwG heading
+  CH2-S1a:
+    type: Level
+    meaning: 'Section 1a: Due diligence duties of dealers (art. 8a).'
+    source: GwG heading
+  CH2-S1b:
+    type: Level
+    meaning: 'Section 1b: Due diligence duties of advisers (arts 8b to 8d).'
+    source: GwG heading
+  CH2-S2:
+    type: Level
+    meaning: 'Section 2: Duties in case of suspicion of money laundering (arts 9 to 10 in the supplied text).'
+    source: GwG heading
+layers:
+  CORE:
+    type: Layer
+    meaning: A main rule of the law, not an exception, property or condition.
+    source: Prompt v1
+  PROPERTY:
+    type: Layer
+    meaning: A requirement that is part of, an example of, or a limit on another unit.
+    source: Prompt v1
+  EXCEPTION:
+    type: Layer
+    meaning: A requirement that is an exception or an alternative to another unit.
+    source: Prompt v1
+  IMPLEMENTATION:
+    type: Layer
+    meaning: A requirement that implements a statute unit. Not used.
+    source: Prompt v1
+  CONDITION:
+    type: Layer
+    meaning: Fact, role, issue or definition that switches a rule on.
+    source: Prompt v1
+  ASSESSMENT:
+    type: Layer
+    meaning: Risk or criterion that is not a fine. Not used.
+    source: Prompt v1
+  CONTROL:
+    type: Layer
+    meaning: A control mechanism.
+    source: Prompt v1
+  EVIDENCE:
+    type: Layer
+    meaning: A record an auditor can inspect.
+    source: Prompt v1
+  CONSEQUENCE:
+    type: Layer
+    meaning: A legal effect or a fine.
+    source: Prompt v1
+scope:
+  Scope covered:
+    type: Scope
+    meaning: 'GwG arts 1, 2, 2a, 2b, 3, 4, 5, 6, 7, 7a, 8, 8a, 8b, 8c, 8d, 9, 9a, 9b and 10, German text, version in force
+      as of 1 October 2026. Addressees: financial intermediaries, dealers, advisers, insurance institutions, self-regulatory
+      organisations, lawyers and notaries.'
+    source: User request; GwG
+  Scope not covered:
+    type: Scope
+    meaning: Arts 10a to 15 (text not supplied); art. 2(5), 2b(2) third sentence, 3(5) and 8a(5) (addressed to authorities);
+      arts 22a and 23 (only mentioned); preamble and footnotes.
+    source: User request; GwG
+  Fines:
+    type: Scope
+    meaning: No fine or penalty provision lies in the supplied range, so no RISK unit and no SANCTIONED_BY relation exist.
+    source: GwG 1-10
+  External references:
+    type: Scope
+    meaning: References to StGB, EmbG, BankG, FINIG, KAG, FinfraG, BGS, EMKG, StHG and other statutes are kept in summaries
+      and not modelled as units.
+    source: GwG 1-10
+  Repealed provisions:
+    type: Scope
+    meaning: Art. 2(3)(d) and (e) are repealed and not modelled.
+    source: GwG 2(3)
+  Provisions covered:
+    type: Scope
+    meaning: 1, 2, 2a, 2b, 3, 4, 5, 6, 7, 7a, 8, 8a, 8b, 8c, 8d, 9, 9a, 9b, 10
+    source: Federal Act of 10 October 1997 (SR number not stated in the supplied text)
+  Provisions not covered:
+    type: Scope
+    meaning: GwG 10a to 15 (Requested range was art. 1 to 15, but the supplied text ends at art. 10. Arts 10a to 15 were not
+      supplied and are not modelled from memory.); GwG 2(5) (Empowers the Federal Council to provide further exceptions by
+      ordinance; addressed to an authority.); GwG 2b(2) third sentence (The Federal Council regulates the details of the declaration;
+      addressed to an authority.); GwG 3(5) (FINMA, ESBK, EJPD, BAZG and SROs set the considerable values; addressed mainly
+      to authorities.); GwG 8a(5) (The Federal Council specifies the dealer duties and determines the precious metals and
+      stones; addressed to an authority.); GwG 22a and 23 (Referenced in arts 6, 9, 9a, 9b but outside the supplied range;
+      only mentioned in summaries.); Preamble and footnotes (Not operative provisions.)
+overlap_codes:
+  ALL:
+    type: Overlap code
+    meaning: 'Relation APPLIES_IF_ALL: the unit is a condition that must be met.'
+  ANY:
+    type: Overlap code
+    meaning: 'Relation APPLIES_IF_ANY: the unit is one of several alternative conditions.'
+  EXC:
+    type: Overlap code
+    meaning: 'Relation EXCEPTION_TO: the unit is an exception to a rule of the article.'
+  ALT:
+    type: Overlap code
+    meaning: 'Relation ALTERNATIVE_TO: the unit is an alternative to a rule of the article.'
+  CIT:
+    type: Overlap code
+    meaning: 'Relation CITES: a rule of the article refers to the unit.'

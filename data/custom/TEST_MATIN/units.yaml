@@ -1,0 +1,273 @@
+# Generated from TDPA_units_v1.xlsx by the Extract Compliance Units feature.
+units:
+- id: TDPA-1
+  provision: TDPA 1
+  summary: The Act applies only to private persons who process personal data of natural persons, where the processing takes
+    place in Testland or has effects in Testland.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: L1
+  layer: CORE
+  addressee: PRIVATE_PERSON
+  applies_if_all:
+  - FACT-1-1-1
+  - FACT-1-1-2
+  applies_if_any:
+  - FACT-1-2-1
+  - FACT-1-2-2
+- id: FACT-1-1-1
+  provision: TDPA 1(1)
+  summary: The person is a private person (personal scope).
+  concept: FACT
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: FACT-1-1-2
+  provision: TDPA 1(1)
+  summary: The person processes personal data of natural persons (material scope).
+  concept: FACT
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: FACT-1-2-1
+  provision: TDPA 1(2)
+  summary: The processing takes place in Testland.
+  concept: FACT
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: FACT-1-2-2
+  provision: TDPA 1(2)
+  summary: The processing has effects in Testland.
+  concept: FACT
+  test: ASSESSMENT
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-a
+  provision: TDPA 2(a)
+  summary: Personal data means any information relating to an identified or identifiable natural person.
+  concept: DEFINITION
+  test: PARTLY
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-b
+  provision: TDPA 2(b)
+  summary: Controller means a private person who, alone or jointly with others, decides on the purpose and means of the processing.
+  concept: DEFINITION
+  test: PARTLY
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-c
+  provision: TDPA 2(c)
+  summary: Sensitive personal data means data on any of the categories listed in numbers 1 and 2.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+- id: TDPA-2-c-1
+  provision: TDPA 2(c)(1)
+  summary: Data on health is sensitive personal data.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+  part_of:
+  - TDPA-2-c
+- id: TDPA-2-c-2
+  provision: TDPA 2(c)(2)
+  summary: Data on religious views is sensitive personal data.
+  concept: DEFINITION
+  test: BOOLEAN
+  level: L1
+  layer: CONDITION
+  part_of:
+  - TDPA-2-c
+- id: FACT-3-1
+  provision: TDPA 3(1)
+  summary: Personal data about the data subject is collected.
+  concept: FACT
+  test: BOOLEAN
+  level: L2
+  layer: CONDITION
+- id: TDPA-3-1
+  provision: TDPA 3(1)
+  summary: The controller shall inform the data subject when personal data about the data subject is collected.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all:
+  - FACT-3-1
+  sanctioned_by:
+  - TDPA-6-1
+- id: TDPA-3-2
+  provision: TDPA 3(2)
+  summary: The information shall include at least the elements listed in letters a and b.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  part_of:
+  - TDPA-3-1
+- id: TDPA-3-2-a
+  provision: TDPA 3(2)(a)
+  summary: The information shall include the identity and contact details of the controller.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  part_of:
+  - TDPA-3-2
+- id: TDPA-3-2-b
+  provision: TDPA 3(2)(b)
+  summary: The information shall include the purpose of the processing.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  part_of:
+  - TDPA-3-2
+- id: TDPA-3-3
+  provision: TDPA 3(3)
+  summary: The information shall be given at the latest one month after the data is collected.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  addressee: NOT_STATED
+  deadline: 1 MONTH
+  deadline_start: DATA_COLLECTED
+  limits:
+  - TDPA-3-1
+  sanctioned_by:
+  - TDPA-6-1
+- id: TDPA-3-4
+  provision: TDPA 3(4)
+  summary: The duty to inform does not apply if the data subject already has the information.
+  concept: REQUIREMENT
+  test: PARTLY
+  level: L2
+  layer: EXCEPTION
+  exception_to:
+  - TDPA-3-1
+- id: TDPA-4-1
+  provision: TDPA 4(1)
+  summary: Any person may request information from the controller on whether personal data about them is being processed.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: CORE
+  addressee: ANY_PERSON
+- id: TDPA-4-2-1
+  provision: TDPA 4(2)
+  summary: The controller shall provide the requested information (request under Art. 4(1)).
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: CORE
+  addressee: CONTROLLER
+  trigger: REQUEST_OF_ANY_PERSON
+  cites:
+  - TDPA-4-1
+  sanctioned_by:
+  - TDPA-6-1
+- id: TDPA-4-2-2
+  provision: TDPA 4(2)
+  summary: The controller shall provide the requested information within 30 days; the text does not state when the period
+    starts.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  addressee: CONTROLLER
+  deadline: 30 DAYS
+  deadline_start: NOT_STATED
+  limits:
+  - TDPA-4-2-1
+  sanctioned_by:
+  - TDPA-6-1
+- id: TDPA-4-2-3
+  provision: TDPA 4(2)
+  summary: The controller shall provide the requested information in writing or electronically.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: PROPERTY
+  addressee: CONTROLLER
+  form:
+  - WRITTEN
+  - ELECTRONIC
+  limits:
+  - TDPA-4-2-1
+  sanctioned_by:
+  - TDPA-6-1
+- id: TDPA-5-1-1
+  provision: TDPA 5(1)
+  summary: The controller shall notify the Authority of a data breach that is likely to result in a high risk to the personality
+    of the data subject.
+  concept: REQUIREMENT
+  test: BOOLEAN
+  level: L2
+  layer: CORE
+  addressee: CONTROLLER
+  applies_if_all:
+  - TDPA-5-1-2
+  - TDPA-5-1-3
+- id: TDPA-5-1-2
+  provision: TDPA 5(1)
+  summary: A data breach occurs.
+  concept: ISSUE
+  test: PARTLY
+  level: L2
+  layer: CONDITION
+- id: TDPA-5-1-3
+  provision: TDPA 5(1)
+  summary: The data breach is likely to result in a high risk to the personality of the data subject.
+  concept: RISK
+  test: ASSESSMENT
+  level: L2
+  layer: ASSESSMENT
+- id: TDPA-5-2
+  provision: TDPA 5(2)
+  summary: The notification shall be made as soon as possible.
+  concept: REQUIREMENT
+  test: UNDEFINED
+  level: L2
+  layer: PROPERTY
+  addressee: NOT_STATED
+  deadline: UNDEFINED
+  deadline_start: NOT_STATED
+  limits:
+  - TDPA-5-1-1
+- id: TDPA-6-1
+  provision: TDPA 6(1)
+  summary: Private persons who wilfully breach their duties under Articles 3 and 4 are liable to a fine of up to 100,000 francs;
+    this is the only limit stated (no turnover-based limit).
+  concept: RISK
+  test: NONE
+  level: L3
+  layer: CONSEQUENCE
+  addressee: PRIVATE_PERSON
+  max_amount: 100,000 francs
+  fault: WILFUL
+  cites:
+  - TDPA-3-1
+  - TDPA-4-2-1
+- id: TDPA-6-2
+  provision: TDPA 6(2)
+  summary: Breaches are prosecuted only on complaint.
+  concept: LEGAL_EFFECT
+  test: NONE
+  level: L3
+  layer: CONSEQUENCE
+  prosecution: ON_COMPLAINT
+  limits:
+  - TDPA-6-1
+levels:
+- level: L1
+  number: 'Chapter 1: General provisions'
+- level: L2
+  number: 'Chapter 2: Duties of the controller'
+- level: L3
+  number: 'Chapter 3: Penal provisions'

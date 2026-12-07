@@ -1,0 +1,293 @@
+# Generated from TDPA_units_v1.xlsx by the Extract Compliance Units feature.
+columns:
+  Unit:
+    type: Column
+    meaning: Unique ID of the unit, built from the article, paragraph and letter; FACT- prefix for a condition that is a fact;
+      running number where a provision without letter is split.
+    source: Units prompt
+  Provision:
+    type: Column
+    meaning: Article, paragraph, letter and number of the text, e.g. TDPA 3(2)(a).
+    source: Units prompt
+  Summary:
+    type: Column
+    meaning: One short sentence in the terms of the text; not the provision itself, adds nothing and omits no condition that
+      changes the meaning.
+    source: Units prompt
+  Concept:
+    type: Column
+    meaning: Type of the unit (one value from the concept list).
+    source: Units prompt
+  Test:
+    type: Column
+    meaning: How compliance with the unit is checked. The Test is a modelling judgment, not a statement of the law.
+    source: Units prompt
+  From / Relation / To:
+    type: Column
+    meaning: A directed relation between two units (Relations sheet).
+    source: Units prompt
+  Attribute / Value:
+    type: Column
+    meaning: One attribute value per row (Attributes sheet).
+    source: Units prompt
+  Level:
+    type: Column
+    meaning: Code of the chapter of the Act that contains the unit.
+    source: Units prompt; TDPA chapter headings
+  Layer:
+    type: Column
+    meaning: Computed position of the unit in the model, from concept and relations.
+    source: Units prompt
+  Number / Parent level:
+    type: Column
+    meaning: Heading of the level in the text and the level above it (none for chapters).
+    source: Units prompt; TDPA chapter headings
+concepts:
+  REQUIREMENT:
+    type: Concept
+    meaning: A rule the company must follow, a condition for it to apply, or an exception to it.
+    source: Units prompt
+  CONTROL_NAMED:
+    type: Concept
+    meaning: A control mechanism named or described in the law. Not used in this model.
+    source: Units prompt
+  CONTROL_DEDUCED:
+    type: Concept
+    meaning: A control not named by the law, derived from a duty it helps to meet. Not used in this model.
+    source: Units prompt
+  RISK:
+    type: Concept
+    meaning: A risk named in the law, or a fine.
+    source: Units prompt; TDPA 5(1), 6(1)
+  CRITERION:
+    type: Concept
+    meaning: A factor the law lists for an assessment. Not used in this model.
+    source: Units prompt
+  LEGAL_EFFECT:
+    type: Concept
+    meaning: A legal effect the law attaches to a fact or a violation; neither a risk level nor a sanction.
+    source: Units prompt; TDPA 6(2)
+  FACT:
+    type: Concept
+    meaning: A situation or event stated in the law that switches a rule on. A request is not a FACT; it is a TRIGGER attribute.
+    source: Units prompt
+  ROLE:
+    type: Concept
+    meaning: A person or body that is accountable or must be named. Not used in this model; the controller is modelled as
+      a DEFINITION.
+    source: Units prompt
+  ISSUE:
+    type: Concept
+    meaning: An event that triggers duties.
+    source: Units prompt; TDPA 5(1)
+  EVIDENCE:
+    type: Concept
+    meaning: A document or record that an auditor can inspect. Not used in this model.
+    source: Units prompt
+  DEFINITION:
+    type: Concept
+    meaning: A legal term the law defines; it orders nothing.
+    source: Units prompt; TDPA 2
+tests:
+  BOOLEAN:
+    type: Test
+    meaning: Yes or no, found from facts such as a date, a number or a document.
+    source: Units prompt
+  PARTLY:
+    type: Test
+    meaning: Part is a fact, part needs a judgment.
+    source: Units prompt
+  ASSESSMENT:
+    type: Test
+    meaning: The answer needs a judgment.
+    source: Units prompt
+  UNDEFINED:
+    type: Test
+    meaning: The law gives no fixed value (e.g. as soon as possible).
+    source: Units prompt; TDPA 5(2)
+  NONE:
+    type: Test
+    meaning: Not a test for the company; the unit states a consequence.
+    source: Units prompt
+relations:
+  APPLIES_IF_ALL:
+    type: Relation
+    meaning: The From unit applies only if all the To units are true. If a unit has both ALL and ANY sets, every set is required.
+    source: Units prompt
+  APPLIES_IF_ANY:
+    type: Relation
+    meaning: The From unit applies if at least one of the To units is true.
+    source: Units prompt
+  EXCEPTION_TO:
+    type: Relation
+    meaning: If the From unit is true, the To unit does not apply.
+    source: Units prompt
+  ALTERNATIVE_TO:
+    type: Relation
+    meaning: Another way to meet the same condition; one is enough. Not used in this model.
+    source: Units prompt
+  PART_OF:
+    type: Relation
+    meaning: The From unit is a content element or feature of the To unit and inherits SANCTIONED_BY, ADDRESSEE and APPLIES_IF
+      from it. For a DEFINITION listing categories (TDPA 2(c)) the To unit is true if any From unit is true; the content list
+      of TDPA 3(2) is cumulative (at least).
+    source: Units prompt; TDPA 2(c), 3(2)
+  INPUT_TO:
+    type: Relation
+    meaning: A factor taken into account in the To unit. Not used in this model.
+    source: Units prompt
+  EXAMPLE_OF:
+    type: Relation
+    meaning: A case the law lists with in particular. Not used in this model.
+    source: Units prompt
+  LIMITS:
+    type: Relation
+    meaning: The From unit narrows or qualifies the To unit (deadlines, form, prosecution). Not inherited.
+    source: Units prompt
+  CITES:
+    type: Relation
+    meaning: The text of the From unit refers to the To unit.
+    source: Units prompt; TDPA 4(2), 6(1)
+  SANCTIONED_BY:
+    type: Relation
+    meaning: A breach of the From unit is sanctioned by the To fine unit; set only for duties of the articles named in the
+      fine provision.
+    source: Units prompt; TDPA 6(1)
+  SERVES / EVIDENCES / LEADS_TO / IMPLEMENTS:
+    type: Relation
+    meaning: Used only where an earlier workbook uses them. Not used in this model (no earlier workbook, no ordinance).
+    source: Units prompt
+attributes:
+  ADDRESSEE:
+    type: Attribute
+    meaning: The addressee the text names (CONTROLLER, PRIVATE_PERSON, ANY_PERSON) or NOT_STATED where the sentence names
+      none; never inferred.
+    source: Units prompt
+  DEADLINE:
+    type: Attribute
+    meaning: The period the text gives (1 MONTH, 30 DAYS) or UNDEFINED.
+    source: Units prompt; TDPA 3(3), 4(2), 5(2)
+  DEADLINE_START:
+    type: Attribute
+    meaning: When the period starts as the text states it (DATA_COLLECTED), or NOT_STATED.
+    source: Units prompt; TDPA 3(3), 4(2), 5(2)
+  MAX_AMOUNT:
+    type: Attribute
+    meaning: Maximum amount of a fine as the text states it.
+    source: Units prompt; TDPA 6(1)
+  FORM:
+    type: Attribute
+    meaning: 'Admitted form: WRITTEN or ELECTRONIC; one row per form.'
+    source: Units prompt; TDPA 4(2)
+  TRIGGER:
+    type: Attribute
+    meaning: A request stated in the text that switches a duty on (REQUEST_OF_ANY_PERSON, from the text term any person).
+    source: Units prompt; TDPA 4(1)
+  FAULT:
+    type: Attribute
+    meaning: The required fault for a sanction (WILFUL, from the text term wilfully).
+    source: Units prompt; TDPA 6(1)
+  PROSECUTION:
+    type: Attribute
+    meaning: How breaches are prosecuted (ON_COMPLAINT).
+    source: Units prompt; TDPA 6(2)
+levels:
+  L1:
+    type: Level
+    meaning: 'Chapter 1: General provisions (Arts 1-2).'
+    source: TDPA Chapter 1
+  L2:
+    type: Level
+    meaning: 'Chapter 2: Duties of the controller (Arts 3-5).'
+    source: TDPA Chapter 2
+  L3:
+    type: Level
+    meaning: 'Chapter 3: Penal provisions (Art. 6).'
+    source: TDPA Chapter 3
+layers:
+  CORE:
+    type: Layer
+    meaning: REQUIREMENT that is not a property, exception, implementation or same-article condition.
+    source: Units prompt
+  PROPERTY:
+    type: Layer
+    meaning: REQUIREMENT with PART_OF, EXAMPLE_OF or LIMITS.
+    source: Units prompt
+  EXCEPTION:
+    type: Layer
+    meaning: REQUIREMENT with EXCEPTION_TO or ALTERNATIVE_TO.
+    source: Units prompt
+  IMPLEMENTATION:
+    type: Layer
+    meaning: REQUIREMENT with IMPLEMENTS. Not used in this model.
+    source: Units prompt
+  CONDITION:
+    type: Layer
+    meaning: FACT, ROLE, ISSUE, DEFINITION, or a REQUIREMENT referenced only as an APPLIES_IF condition within its article.
+    source: Units prompt
+  ASSESSMENT:
+    type: Layer
+    meaning: RISK or CRITERION that is not a fine.
+    source: Units prompt
+  CONTROL:
+    type: Layer
+    meaning: CONTROL_NAMED or CONTROL_DEDUCED. Not used in this model.
+    source: Units prompt
+  EVIDENCE:
+    type: Layer
+    meaning: EVIDENCE units. Not used in this model.
+    source: Units prompt
+  CONSEQUENCE:
+    type: Layer
+    meaning: LEGAL_EFFECT, or RISK/CRITERION that is a fine (has MAX_AMOUNT).
+    source: Units prompt
+scope:
+  Text read:
+    type: Scope
+    meaning: TDPA, fictional text for testing only, authoritative English version of 1 January 2026; read directly, no translation
+      or commentary used.
+    source: TDPA title note
+  Articles covered:
+    type: Scope
+    meaning: TDPA 1-6, all paragraphs, letters and numbers.
+    source: TDPA 1-6
+  Addressees covered:
+    type: Scope
+    meaning: Private persons, in particular controllers.
+    source: TDPA 1(1), 2(b)
+  'Not covered: TDPA 7':
+    type: Scope
+    meaning: Annual report; addressed to the Authority, not to private persons.
+    source: TDPA 7
+  Fines not reaching any duty:
+    type: Scope
+    meaning: 'None: the only fine (TDPA 6(1)) reaches the duties of Arts 3 and 4. The duty of Art. 5 is not in the list of
+      Art. 6 and has no fine.'
+    source: TDPA 6(1)
+  Overlaps:
+    type: Scope
+    meaning: Computed from the Relations sheet; uses by TDPA-1 (scope) and TDPA-2 (definitions) are not counted.
+    source: Units prompt
+  Provisions covered:
+    type: Scope
+    meaning: 1-6
+    source: No official number stated (fictional text for testing only)
+  Provisions not covered:
+    type: Scope
+    meaning: TDPA 7 (Addressed to the Authority (annual report on its activities), not to private persons)
+overlap_codes:
+  ALL:
+    type: Overlap code
+    meaning: 'Relation APPLIES_IF_ALL: the unit is a condition that must be met.'
+  ANY:
+    type: Overlap code
+    meaning: 'Relation APPLIES_IF_ANY: the unit is one of several alternative conditions.'
+  EXC:
+    type: Overlap code
+    meaning: 'Relation EXCEPTION_TO: the unit is an exception to a rule of the article.'
+  ALT:
+    type: Overlap code
+    meaning: 'Relation ALTERNATIVE_TO: the unit is an alternative to a rule of the article.'
+  CIT:
+    type: Overlap code
+    meaning: 'Relation CITES: a rule of the article refers to the unit.'
