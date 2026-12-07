@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extract Compliance Units · GRC Legal Metamodel</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <p class="eyebrow">Structured legal knowledge</p>
+  <div class="intro-row">
+    <h1>Extract Compliance Units</h1>
+    <a class="download-button ghost-link" href="/">← Back to explorer</a>
+  </div>
+  <p class="intro">Paste a legal text and say what to cover. Claude reads it with the rules of the extraction prompt (<code>data/Prompt_norm_to_excel_v2.md</code>) and returns the units workbook and YAML file. Check the result as a table, then approve it to explore it like FADP and GDPR.</p>
+
+  <p id="key-notice" class="notice warning" hidden>No Claude credentials found. Run <code>ant auth login</code> in a terminal, or put <code>ANTHROPIC_API_KEY=…</code> in the <code>.env</code> file at the project root; both are read on every run, so no restart is needed.</p>
+
+  <form id="extract-form" class="panel form-panel">
+    <label>Model name
+      <input id="name" name="name" required maxlength="80" placeholder="e.g. Swiss AI ordinance 2026" autocomplete="off">
+    </label>
+    <label>Legal text and instructions
+      <textarea id="text" name="text" rows="14" placeholder="Scope: arts 1–12, duties of private controllers and processors. Language of the text: English.
+
+Art. 1 Purpose
+1 This Act aims to …
+
+(Paste the text here, or upload it below. You can write the scope, addressees and anything else the prompt asks for as Inputs.)"></textarea>
+    </label>
+    <div class="form-row">
+      <label>Or upload the legal text <span class="hint-inline">(PDF or text, up to 32 MB)</span>
+        <input id="file" name="file" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain">
+      </label>
+      <button id="submit" type="submit">Extract with Claude</button>
+    </div>
+    <details>
+      <summary>What is sent to Claude</summary>
+      <p class="hint">The whole extraction prompt as instructions (role, unit fields, concepts, tests, relations, attributes, levels and layers, review), the model name, your text and the uploaded file. Claude must answer in a fixed format that allows only the prompt's codes; the application builds the workbook and YAML file from that one answer, so both match. Model: <span id="model-name">…</span>.</p>
+    </details>
+  </form>
+
+  <section id="progress" class="panel progress" hidden aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <div>
+      <strong id="progress-title">Claude is reading the text…</strong>
+      <p id="progress-detail" class="hint">A whole law can take several minutes. You can leave this page open; reloading it keeps the run.</p>
+    </div>
+  </section>
+
+  <p id="error" class="notice error" role="alert" hidden></p>
+
+  <section id="result" hidden>
+    <div class="section-heading">
+      <h2 id="result-title">Result</h2>
+      <p id="result-counts" class="hint"></p>
+    </div>
+    <div id="problems" class="notice warning" hidden></div>
+    <details id="reply-box" open>
+      <summary>Claude's notes</summary>
+      <div id="reply" class="reply"></div>
+    </details>
+    <div class="result-actions">
+      <a id="dl-xlsx" class="download-button" href="#">Download Excel</a>
+      <a id="dl-yaml" class="download-button" href="#">Download YAML</a>
+      <a id="dl-review" class="download-button" href="#">Download review</a>
+      <span class="spacer"></span>
+      <button id="discard" class="ghost danger" type="button">Discard</button>
+      <button id="approve" type="button">Approve and open in explorer</button>
+    </div>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Workbook sheets"></div>
+    <p id="sheet-hint" class="hint"></p>
+    <div class="table-wrap sheet-table"><table><thead id="sheet-head"></thead><tbody id="sheet-rows"></tbody></table></div>
+  </section>
+
+  <script type="module" src="/static/extract.js"></script>
+</body>
+</html>

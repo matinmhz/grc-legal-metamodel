@@ -7,6 +7,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from . import extract
+
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = Path(__file__).resolve().parent / "static"
 DATA_DIR = ROOT / "data"
@@ -26,6 +28,12 @@ LAWS = {
 
 app = FastAPI(title="GRC Legal Metamodel")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.include_router(extract.router)
+
+
+def all_laws() -> dict:
+    """Built-in laws first, then the models approved in Extract Compliance Units."""
+    return {**LAWS, **{model["id"]: model for model in extract.custom_models()}}
 
 
 def load(path: Path):
@@ -38,19 +46,25 @@ def index():
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/extract")
+def extract_page():
+    return FileResponse(STATIC / "extract.html")
+
+
 @app.get("/api/laws")
 def laws():
-    return [{"id": key, "name": law["name"]} for key, law in LAWS.items()]
+    return [{"id": key, "name": law["name"], "custom": law.get("custom", False)} for key, law in all_laws().items()]
 
 
 @app.get("/api/model")
 def model(law: str = "FADP"):
     law = law.upper()
-    if law not in LAWS:
+    sources = all_laws()
+    if law not in sources:
         raise HTTPException(status_code=404, detail=f"Unknown law: {law}")
     # Read on request so edits to the YAML are visible on browser refresh.
-    data = load(LAWS[law]["units"])
-    labels = load(LAWS[law]["labels"])
+    data = load(sources[law]["units"])
+    labels = load(sources[law]["labels"])
     # Relation fields are the labels' relation codes; "Gate" is not a unit field.
     relations = [key.lower() for key in labels.get("relations", {}) if key != "Gate"]
     edges = [
@@ -62,7 +76,8 @@ def model(law: str = "FADP"):
     return {
         **data,
         "law": law,
-        "name": LAWS[law]["name"],
+        "name": sources[law]["name"],
+        "custom": sources[law].get("custom", False),
         "labels": labels,
         "edges": edges,
         "relation_types": relations,

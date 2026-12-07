@@ -4,3 +4,9 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Secrets: the Claude API key lives here
+.env
+
+# Extraction drafts not yet approved
+data/custom/.drafts/

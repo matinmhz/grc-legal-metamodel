@@ -77,11 +77,46 @@ Mermaid is loaded from jsDelivr, so browser internet access is required for
 diagrams. The API and table are served locally; if Mermaid cannot load, the
 unit table and Mermaid source text remain available.
 
+## Extract Compliance Units
+
+**Extract Compliance Units** (top right of the explorer, or
+**http://localhost:8000/extract**) turns a new legal text into a model you can
+explore like FADP and GDPR.
+
+1. **Credentials.** Either sign in once with `ant auth login`, or copy
+   `.env.example` to `.env` and set `ANTHROPIC_API_KEY=...`. `.env` is in
+   `.gitignore`. Both are read on every run, so no restart is needed. The Claude
+   API is billed to the Console organization, so it needs credits there.
+2. **Extract.** Give the model a name, paste the legal text and your
+   instructions (scope, addressees, language, …), or upload a PDF or text file.
+   Claude (`claude-sonnet-5-5` by default) gets the whole of `data/Prompt_norm_to_excel_v2.md`
+   as its instructions. It must answer in a fixed JSON format that allows only the
+   prompt's codes. A whole law can take several minutes; reloading the page keeps
+   the run.
+3. **Check.** The result is shown as the workbook's sheets (Units, Relations,
+   Attributes, Levels and Layers, Level structure, Overlaps, Labels, plus Review
+   and Limits), with Claude's notes and the application's own checks (duplicate
+   IDs, relations to missing units, unknown levels). Download the Excel workbook,
+   the YAML file and the review workbook. All of them are built from the same
+   answer, so they always match. Overlaps are computed from the relations.
+4. **Approve.** The model is saved to `data/custom/<NAME>/` (the viewer files
+   `units.yaml` and `labels.yaml`, the workbook, the YAML and the review) and opens
+   in the explorer. It is listed under **My models** in the **Law** list, with the
+   same filters, diagram and labels. **Delete this model** removes it.
+
+Unapproved drafts are kept in `data/custom/.drafts/` (ignored by git) until you
+approve or discard them. Optional settings in `.env`: `EXTRACT_MODEL` (`claude-sonnet-5-5` by default;
+`claude-opus-5-5` is more careful and twice the price, `claude-haiku-5-5` is the
+cheapest and weakest),
+`EXTRACT_EFFORT` (default `high`) and `EXTRACT_MAX_TOKENS` (default 128000).
+
 ## Packages and isolation
 
 - Python 3.12 runs in a Debian-based development container.
 - `fastapi` serves the web UI and JSON model; `uvicorn[standard]` runs the server.
 - `PyYAML` reads the source data.
+- `anthropic` calls Claude for Extract Compliance Units; `openpyxl` writes the
+  workbooks; `python-dotenv` reads `.env`; `python-multipart` receives uploads.
 - The `dev` extra adds `pytest` and `httpx` for API checks.
 - Mermaid **11.4.1** is a JavaScript library loaded in the browser from jsDelivr;
   it is not a Python package. This initial viewer needs no Node.js installation.

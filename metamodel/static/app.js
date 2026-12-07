@@ -587,6 +587,25 @@ function fillFilters() {
   }
 }
 
+// Built-in laws, then the models approved in Extract Compliance Units.
+async function fillLaws() {
+  const response = await fetch('/api/laws');
+  if (!response.ok) return;
+  const laws = await response.json();
+  const select = $('law');
+  const builtIn = document.createElement('optgroup'); builtIn.label = 'Built-in laws';
+  const mine = document.createElement('optgroup'); mine.label = 'My models';
+  const shortNames = {FADP: 'FADP / DSG', GDPR: 'GDPR'};
+  for (const law of laws) {
+    const option = document.createElement('option');
+    option.value = law.id;
+    option.textContent = shortNames[law.id] || law.name;
+    option.title = law.name;
+    (law.custom ? mine : builtIn).append(option);
+  }
+  select.replaceChildren(builtIn, ...(mine.children.length ? [mine] : []));
+}
+
 async function loadLaw(law) {
   const token = ++loadToken;
   $('status').textContent = `Loading ${law}…`;
@@ -597,6 +616,7 @@ async function loadLaw(law) {
   if (token !== loadToken) return;
   data = loaded;
   $('eyebrow').textContent = `${data.name} · Structured legal knowledge`;
+  $('delete-model').hidden = !data.custom;
   $('search').value = '';
   pageOffset = 0;
   fillFilters();
@@ -647,6 +667,15 @@ try {
     const url = URL.createObjectURL(new Blob([$('source').textContent], {type:'text/plain'}));
     const a = document.createElement('a'); a.href = url; a.download = `${data.law}-metamodel.mmd`; a.click(); URL.revokeObjectURL(url);
   });
+  $('delete-model').addEventListener('click', async () => {
+    if (!data?.custom || !confirm(`Delete the model "${data.name}"? Its files in data/custom/${data.law} are removed.`)) return;
+    const response = await fetch(`/api/models/${encodeURIComponent(data.law)}`, {method: 'DELETE'});
+    if (!response.ok) { $('status').textContent = `Delete failed (${response.status})`; return; }
+    await fillLaws();
+    $('law').value = 'FADP';
+    await loadLaw('FADP');
+  });
+  await fillLaws().catch(error => console.error(error));
   const requested = new URL(location.href).searchParams.get('law')?.toUpperCase();
   if ([...$('law').options].some(option => option.value === requested)) $('law').value = requested;
   await loadLaw($('law').value);
