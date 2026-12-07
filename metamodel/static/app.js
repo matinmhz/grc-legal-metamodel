@@ -407,7 +407,7 @@ function selectUnit(unit) {
     for (const details of document.querySelectorAll('.label-group')) details.open = openGroups.has(details.dataset.group);
   }
   renderSelectedUnit();
-  if (unit) $('labels-panel').scrollTo({top: 0, behavior: 'smooth'});
+  if (unit) $('labels-scroll').scrollTop = 0;
 }
 
 function revealLabel(group, code) {

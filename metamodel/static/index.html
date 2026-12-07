@@ -49,7 +49,11 @@
     button.ghost:hover {background:#eef6f5}
     button.small {min-height:30px;padding:.2rem .6rem;font-size:.8rem}
     button.icon {min-height:32px;width:32px;padding:0;font-size:1.3rem;line-height:1}
-    .labels-panel {position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;padding:1rem}
+    /* The panel takes the diagram's height; only the list inside it scrolls. */
+    .panel.labels-panel {position:relative;align-self:stretch;min-height:480px;padding:0;overflow:hidden}
+    .labels-inner {position:absolute;inset:0;display:flex;flex-direction:column;padding:1rem}
+    .labels-scroll {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -.4rem;padding:0 .4rem}
+    .labels-scroll:focus-visible {outline:3px solid #72c8c0}
     .labels-head {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
     .labels-panel input[type=search] {width:100%;min-width:0;margin:.7rem 0 .5rem}
     .labels-actions {display:flex;gap:.5rem;margin-bottom:.4rem}
@@ -76,7 +80,7 @@
     #rows tr.selected td {background:#eef8f6}
     @media(max-width:1000px) {
       .workspace {grid-template-columns:minmax(0,1fr)}
-      .labels-panel {position:static;max-height:none}
+      .panel.labels-panel {height:75vh}
     }
     .section-heading {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:2rem 0 .8rem}
     #status {margin:.6rem 0;color:var(--muted);font-size:.88rem}
@@ -151,6 +155,7 @@
     <p class="diagram-hint">Hover over or focus a diagram unit to preview its attributes; click it (or a table row) to show its labels on the right. Choose how many units to show, then use Previous/Next to browse.</p>
   </section>
   <aside id="labels-panel" class="panel labels-panel" aria-label="Labels and explanations">
+    <div class="labels-inner">
     <div class="labels-head">
       <h2 id="labels-title">Labels</h2>
       <button id="labels-close" class="ghost icon" type="button" aria-label="Hide labels panel">×</button>
@@ -160,8 +165,11 @@
       <button id="labels-expand" class="ghost small" type="button">Open all</button>
       <button id="labels-collapse" class="ghost small" type="button">Close all</button>
     </div>
-    <section id="selected-unit" class="selected-unit" aria-live="polite" hidden></section>
-    <div id="label-groups"></div>
+    <div id="labels-scroll" class="labels-scroll" tabindex="0" aria-label="Labels list">
+      <section id="selected-unit" class="selected-unit" aria-live="polite" hidden></section>
+      <div id="label-groups"></div>
+    </div>
+    </div>
   </aside>
   </div>
   <div id="tooltip" class="tooltip" role="tooltip" aria-live="polite" hidden></div>
